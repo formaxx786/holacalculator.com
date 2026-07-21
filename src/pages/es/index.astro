@@ -1,0 +1,400 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StandardCalculator from '../../components/StandardCalculator.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench } from 'lucide-astro';
+
+const url = Astro.url;
+const currentLang = getLangFromUrl(url);
+const t = useTranslations(currentLang);
+
+const popularChips = [
+  { name: 'Hipotecas', path: '/es/finance/mortgage/' },
+  { name: 'Interés Compuesto', path: '/es/finance/compound-interest/' },
+  { name: 'Porcentajes', path: '/es/math/percentage/' },
+  { name: 'Calculadora de IMC', path: '/es/health/bmi/' },
+  { name: 'Préstamo Auto', path: '/es/finance/auto-loan/' },
+  { name: 'Calorías', path: '/es/health/calorie/' },
+  { name: 'Calificaciones / GPA', path: '/es/other/gpa/' },
+  { name: 'Científica', path: '/es/math/scientific/' },
+];
+
+const financialCategories = [
+  {
+    subcategory: 'Bienes Raíces e Hipotecas',
+    tools: [
+      { name: 'Calculadora de Hipotecas', path: '/es/finance/mortgage/', active: true },
+      { name: 'Calculadora de Amortización', path: '/es/finance/amortization/' },
+      { name: 'Pago Anticipado de Hipoteca', path: '/es/finance/mortgage-payoff/' },
+      { name: 'Asequibilidad de Vivienda', path: '/es/finance/house-affordability/' },
+      { name: 'Calculadora de Alquiler', path: '/es/finance/rent/' },
+      { name: 'Relación Deuda-Ingreso (DTI)', path: '/es/finance/dti/' },
+      { name: 'Calculadora Inmobiliaria', path: '/es/finance/real-estate/' },
+      { name: 'Refinanciación de Hipoteca', path: '/es/finance/refinance/' },
+      { name: 'Propiedades de Alquiler', path: '/es/finance/rental-property/' },
+      { name: 'Calculadora de APR', path: '/es/finance/apr/' },
+      { name: 'Préstamo FHA', path: '/es/finance/fha-loan/' },
+      { name: 'Hipoteca VA', path: '/es/finance/va-mortgage/' },
+      { name: 'Préstamo sobre Valor Acumulado', path: '/es/finance/home-equity/' },
+      { name: 'Calculadora HELOC', path: '/es/finance/heloc/' },
+      { name: 'Pago Inicial / Enganche', path: '/es/finance/down-payment/' },
+      { name: 'Alquilar vs. Comprar', path: '/es/finance/rent-vs-buy/' },
+    ]
+  },
+  {
+    subcategory: 'Vehículos y Préstamos Auto',
+    tools: [
+      { name: 'Calculadora de Préstamo Auto', path: '/es/finance/auto-loan/' },
+      { name: 'Calculadora de Arrendamiento Auto', path: '/es/finance/auto-lease/' },
+      { name: 'Reembolso vs. Bajo Interés', path: '/es/finance/cash-back-vs-low-interest/' },
+    ]
+  },
+  {
+    subcategory: 'Inversión y Jubilación',
+    tools: [
+      { name: 'Calculadora de Interés Compuesto', path: '/es/finance/compound-interest/', active: true },
+      { name: 'Calculadora de Intereses', path: '/es/finance/interest/' },
+      { name: 'Calculadora de Inversión', path: '/es/finance/investment/' },
+      { name: 'Calculadora de Jubilación', path: '/es/finance/retirement/' },
+      { name: 'Calculadora 401K', path: '/es/finance/401k/' },
+      { name: 'Calculadora de Pensión', path: '/es/finance/pension/' },
+      { name: 'Seguridad Social', path: '/es/finance/social-security/' },
+      { name: 'Calculadora de Anualidades', path: '/es/finance/annuity/' },
+      { name: 'Pago de Anualidades', path: '/es/finance/annuity-payout/' },
+      { name: 'Calculadora Roth IRA', path: '/es/finance/roth-ira/' },
+      { name: 'Calculadora IRA', path: '/es/finance/ira/' },
+      { name: 'Distribución Mínima RMD', path: '/es/finance/rmd/' },
+    ]
+  },
+  {
+    subcategory: 'Impuestos, Deudas y Salario',
+    tools: [
+      { name: 'Impuesto sobre la Renta', path: '/es/finance/income-tax/' },
+      { name: 'Calculadora de Salario', path: '/es/finance/salary/' },
+      { name: 'Salario Neto / Cheque', path: '/es/finance/take-home-paycheck/' },
+      { name: 'Impuesto por Matrimonio', path: '/es/finance/marriage-tax/' },
+      { name: 'Impuesto sobre Herencias', path: '/es/finance/estate-tax/' },
+      { name: 'Calculadora de Comisiones', path: '/es/finance/commission/' },
+      { name: 'Calculadora de Préstamos', path: '/es/finance/loan/' },
+      { name: 'Pago de Tarjetas de Crédito', path: '/es/finance/credit-card-payoff/' },
+      { name: 'Consolidación de Deudas', path: '/es/finance/debt-consolidation/' },
+      { name: 'Préstamos Estudiantiles', path: '/es/finance/student-loan/' },
+      { name: 'Conversor de Divisas', path: '/es/finance/currency/' },
+      { name: 'Calculadora de Inflación', path: '/es/finance/inflation/' },
+      { name: 'Impuesto sobre Ventas', path: '/es/finance/sales-tax/' },
+    ]
+  }
+];
+
+const mathCategories = [
+  {
+    subcategory: 'Matemáticas Estándar',
+    tools: [
+      { name: 'Calculadora Básica', path: '/es/math/basic/' },
+      { name: 'Calculadora Científica', path: '/es/math/scientific/' },
+      { name: 'Calculadora de Fracciones', path: '/es/math/fraction/' },
+      { name: 'Calculadora de Porcentajes', path: '/es/math/percentage/', active: true },
+      { name: 'Generador de Números Aleatorios', path: '/es/math/rng/' },
+      { name: 'Porcentaje de Error', path: '/es/math/percent-error/' },
+      { name: 'Calculadora de Exponentes', path: '/es/math/exponent/' },
+      { name: 'Calculadora Binaria', path: '/es/math/binary/' },
+      { name: 'Calculadora Hexadecimal', path: '/es/math/hex/' },
+      { name: 'Secuencia Numérica', path: '/es/math/number-sequence/' },
+    ]
+  },
+  {
+    subcategory: 'Estadística',
+    tools: [
+      { name: 'Tamaño de Muestra', path: '/es/math/sample-size/' },
+      { name: 'Calculadora de Probabilidad', path: '/es/math/probability/' },
+      { name: 'Calculadora Estadística', path: '/es/math/statistics/' },
+      { name: 'Media / Mediana / Moda / Rango', path: '/es/math/mean-median-mode/' },
+      { name: 'Permutación y Combinación', path: '/es/math/permutation-combination/' },
+      { name: 'Puntuación Z (Z-Score)', path: '/es/math/z-score/' },
+      { name: 'Intervalo de Confianza', path: '/es/math/confidence-interval/' },
+      { name: 'Desviación Estándar', path: '/es/math/standard-deviation/' },
+    ]
+  },
+  {
+    subcategory: 'Geometría',
+    tools: [
+      { name: 'Calculadora de Triángulos', path: '/es/math/triangle/' },
+      { name: 'Calculadora de Volumen', path: '/es/math/volume/' },
+      { name: 'Calculadora de Pendientes', path: '/es/math/slope/' },
+      { name: 'Calculadora de Área', path: '/es/math/area/' },
+      { name: 'Calculadora de Distancia', path: '/es/math/distance/' },
+    ]
+  }
+];
+
+const healthCategories = [
+  {
+    subcategory: 'Métricas Corporales',
+    tools: [
+      { name: 'Índice de Masa Corporal (IMC)', path: '/es/health/bmi/', active: true },
+      { name: 'Calculadora de Calorías', path: '/es/health/calorie/' },
+      { name: 'Grasa Corporal', path: '/es/health/body-fat/' },
+      { name: 'Tasa Metabólica Basal (BMR)', path: '/es/health/bmr/' },
+      { name: 'Peso Ideal', path: '/es/health/ideal-weight/' },
+      { name: 'Masa Corporal Magra', path: '/es/health/lean-body-mass/' },
+      { name: 'Peso Saludable', path: '/es/health/healthy-weight/' },
+      { name: 'Grasa Corporal Militar', path: '/es/health/army-body-fat/' },
+    ]
+  },
+  {
+    subcategory: 'Deporte y Fitness',
+    tools: [
+      { name: 'Calculadora de Ritmo (Pace)', path: '/es/health/pace/' },
+    ]
+  }
+];
+
+const otherCategories = [
+  {
+    subcategory: 'Otras Utilidades Generales',
+    tools: [
+      { name: 'Calculadora de Promedio / GPA', path: '/es/other/gpa/' },
+      { name: 'Calculadora de Millaje', path: '/es/other/mileage/' },
+      { name: 'Calculadora de Tiempo', path: '/es/other/time/' },
+      { name: 'Calculadora de Fechas', path: '/es/other/date/' },
+      { name: 'Calculadora de Edad', path: '/es/other/age/' },
+      { name: 'Calculadora de Hormigón / Construcción', path: '/es/other/concrete/' },
+    ]
+  }
+];
+---
+
+<Layout title="Hola Calculator — Calculadoras Gratis en Línea" description="Catálogo completo de calculadoras gratuitas en línea para finanzas, matemáticas, salud y más.">
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        
+        <div class="lg:col-span-5 w-full">
+          <div class="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2">
+            <Calculator class="h-4 w-4 text-blue-500" />
+            <span>Calculadora Interactiva</span>
+          </div>
+          <StandardCalculator />
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+              Calculadoras Gratis en Línea
+            </h1>
+            <p class="text-sm text-[var(--text-body)] leading-relaxed">
+              Herramientas sin backend con actualización en tiempo real, barras de ajuste interactivas y enlaces para compartir.
+            </p>
+          </div>
+
+          <div class="relative w-full">
+            <div class="relative flex items-center">
+              <Search class="absolute left-4 h-5 w-5 text-[var(--text-muted)] pointer-events-none" />
+              <input
+                type="text"
+                id="global-search-input-es"
+                placeholder="Buscar una calculadora (ej. Hipotecas, IMC, Porcentaje, GPA)..."
+                class="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] pl-12 pr-4 py-3.5 text-base text-[var(--text-ink)] shadow-xs focus:border-blue-500 focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-mono font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">
+              Herramientas Populares
+            </span>
+            <div class="flex flex-wrap gap-2">
+              {popularChips.map(chip => (
+                <a
+                  href={chip.path}
+                  class="inline-flex items-center space-x-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] hover:border-blue-500 hover:text-[var(--text-ink)] transition-colors shadow-2xs"
+                >
+                  <span>{chip.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Catalog Grid -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    
+    <!-- 1. Financial -->
+    <div id="section-finance" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+          <TrendingUp class="h-5 w-5" />
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras Financieras</h2>
+          <span class="text-xs font-mono text-[var(--text-muted)]">Bienes Raíces, Hipotecas, Inversiones e Impuestos</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {financialCategories.map(sub => (
+          <div class="subcategory-block space-y-2">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 border-b border-[var(--border-hairline)] pb-1">
+              {sub.subcategory}
+            </h3>
+            <ul class="space-y-1 text-xs">
+              {sub.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                      tool.active
+                        ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10'
+                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                    }`}
+                  >
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 2. Math -->
+    <div id="section-math" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+          <Percent class="h-5 w-5" />
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras Matemáticas y Estadística</h2>
+          <span class="text-xs font-mono text-[var(--text-muted)]">Matemáticas Estándar, Estadística y Geometría</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {mathCategories.map(sub => (
+          <div class="subcategory-block space-y-2">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400 border-b border-[var(--border-hairline)] pb-1">
+              {sub.subcategory}
+            </h3>
+            <ul class="space-y-1 text-xs">
+              {sub.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                      tool.active
+                        ? 'font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10'
+                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                    }`}
+                  >
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3. Health -->
+    <div id="section-health" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <HeartPulse class="h-5 w-5" />
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras de Salud y Fitness</h2>
+          <span class="text-xs font-mono text-[var(--text-muted)]">Métricas Corporales y Calorías</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {healthCategories.map(sub => (
+          <div class="subcategory-block space-y-2">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 border-b border-[var(--border-hairline)] pb-1">
+              {sub.subcategory}
+            </h3>
+            <ul class="space-y-1 text-xs">
+              {sub.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                      tool.active
+                        ? 'font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                    }`}
+                  >
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 4. Other -->
+    <div id="section-other" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <Wrench class="h-5 w-5" />
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-[var(--text-ink)]">Otras Calculadoras / Generales</h2>
+          <span class="text-xs font-mono text-[var(--text-muted)]">Promedio, Tiempo, Fechas, Edad y Construcción</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {otherCategories.map(sub => (
+          <div class="subcategory-block space-y-2">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 border-b border-[var(--border-hairline)] pb-1">
+              {sub.subcategory}
+            </h3>
+            <ul class="space-y-1 text-xs">
+              {sub.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item block rounded-md px-2 py-1 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                  >
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </section>
+</Layout>
+
+<script>
+  const searchInputEs = document.getElementById('global-search-input-es') as HTMLInputElement;
+  const toolItemsEs = document.querySelectorAll('.tool-item');
+
+  searchInputEs?.addEventListener('input', () => {
+    const q = searchInputEs.value.toLowerCase().trim();
+
+    toolItemsEs.forEach((item) => {
+      const parentLi = item.closest('li');
+      const text = item.textContent?.toLowerCase() || '';
+
+      if (text.includes(q)) {
+        if (parentLi) parentLi.style.display = 'block';
+      } else {
+        if (parentLi) parentLi.style.display = 'none';
+      }
+    });
+  });
+</script>

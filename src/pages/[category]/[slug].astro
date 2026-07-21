@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CalculatorEngine from '../../components/CalculatorEngine.astro';
+import HistoryPanel from '../../components/HistoryPanel.astro';
+import { calculatorRegistry } from '../../lib/calculatorRegistry';
+
+export function getStaticPaths() {
+  return Object.entries(calculatorRegistry).map(([slug, calc]) => ({
+    params: {
+      category: calc.category,
+      slug: slug
+    },
+    props: {
+      slug,
+      calculator: calc
+    }
+  }));
+}
+
+const { slug, calculator } = Astro.props;
+---
+
+<Layout title={`${calculator.title} | Hola Calculator`}>
+  <div class="mt-8 mb-4">
+    <CalculatorEngine slug={slug} calculator={calculator} />
+  </div>
+  <HistoryPanel calculatorId={slug} />
+</Layout>

@@ -1,0 +1,15 @@
+{
+  "name": "Hola Calculator",
+  "short_name": "HolaCalc",
+  "description": "Free reactive online calculators — finance, math, health, and more",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#171717",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "categories": ["utilities", "productivity", "finance"],
+  "screenshots": [],
+  "lang": "en"
+}

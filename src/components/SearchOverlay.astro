@@ -1,0 +1,275 @@
+---
+// SearchOverlay.astro
+// Global Cmd+K search overlay for all 81 calculators
+---
+
+<div
+  id="search-overlay"
+  class="is-hidden fixed inset-0 z-[200] flex items-start justify-center pt-[12vh] px-4"
+  aria-modal="true"
+  role="dialog"
+  aria-label="Search calculators"
+>
+  <!-- Backdrop -->
+  <div id="search-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+  <!-- Search Box -->
+  <div
+    id="search-box"
+    class="relative z-10 w-full max-w-xl rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-2xl overflow-hidden"
+  >
+    <!-- Input Row -->
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-hairline)]">
+      <svg class="h-4 w-4 text-[var(--text-muted)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input
+        id="search-overlay-input"
+        type="text"
+        placeholder="Search calculators… (e.g. Mortgage, BMI, Percentage)"
+        autocomplete="off"
+        class="flex-1 bg-transparent text-[var(--text-ink)] text-sm placeholder:text-[var(--text-muted)] outline-none min-w-0"
+      />
+      <kbd class="hidden sm:flex items-center gap-0.5 text-[10px] font-mono text-[var(--text-muted)] border border-[var(--border-hairline)] rounded px-1.5 py-0.5">
+        Esc
+      </kbd>
+    </div>
+
+    <!-- Results -->
+    <div id="search-results" class="max-h-[60vh] overflow-y-auto py-2">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Footer hint -->
+    <div class="flex items-center gap-3 px-4 py-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--text-muted)]">
+      <span><kbd class="border border-[var(--border-hairline)] rounded px-1">↑↓</kbd> navigate</span>
+      <span><kbd class="border border-[var(--border-hairline)] rounded px-1">↵</kbd> open</span>
+      <span><kbd class="border border-[var(--border-hairline)] rounded px-1">Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── Calculator index built from registry slugs ───────────────────────────
+  const CALCULATORS = [
+    { name: 'Mortgage Calculator', slug: 'mortgage', category: 'finance', path: '/finance/mortgage/' },
+    { name: 'Amortization Calculator', slug: 'amortization', category: 'finance', path: '/finance/amortization/' },
+    { name: 'Compound Interest Calculator', slug: 'compound-interest', category: 'finance', path: '/finance/compound-interest/' },
+    { name: 'Auto Loan Calculator', slug: 'auto-loan', category: 'finance', path: '/finance/auto-loan/' },
+    { name: 'Auto Lease Calculator', slug: 'auto-lease', category: 'finance', path: '/finance/auto-lease/' },
+    { name: 'Rent Calculator', slug: 'rent', category: 'finance', path: '/finance/rent/' },
+    { name: 'Debt-to-Income (DTI) Ratio', slug: 'dti', category: 'finance', path: '/finance/dti/' },
+    { name: 'Real Estate Calculator', slug: 'real-estate', category: 'finance', path: '/finance/real-estate/' },
+    { name: 'Refinance Calculator', slug: 'refinance', category: 'finance', path: '/finance/refinance/' },
+    { name: 'Rental Property Calculator', slug: 'rental-property', category: 'finance', path: '/finance/rental-property/' },
+    { name: 'APR Calculator', slug: 'apr', category: 'finance', path: '/finance/apr/' },
+    { name: 'FHA Loan Calculator', slug: 'fha-loan', category: 'finance', path: '/finance/fha-loan/' },
+    { name: 'VA Mortgage Calculator', slug: 'va-mortgage', category: 'finance', path: '/finance/va-mortgage/' },
+    { name: 'Home Equity Loan Calculator', slug: 'home-equity', category: 'finance', path: '/finance/home-equity/' },
+    { name: 'HELOC Calculator', slug: 'heloc', category: 'finance', path: '/finance/heloc/' },
+    { name: 'Down Payment Calculator', slug: 'down-payment', category: 'finance', path: '/finance/down-payment/' },
+    { name: 'Rent vs. Buy Calculator', slug: 'rent-vs-buy', category: 'finance', path: '/finance/rent-vs-buy/' },
+    { name: 'Mortgage Payoff Calculator', slug: 'mortgage-payoff', category: 'finance', path: '/finance/mortgage-payoff/' },
+    { name: 'House Affordability Calculator', slug: 'house-affordability', category: 'finance', path: '/finance/house-affordability/' },
+    { name: 'Cash Back vs. Low Interest', slug: 'cash-back-vs-low-interest', category: 'finance', path: '/finance/cash-back-vs-low-interest/' },
+    { name: 'Interest Calculator', slug: 'interest', category: 'finance', path: '/finance/interest/' },
+    { name: 'Investment Calculator', slug: 'investment', category: 'finance', path: '/finance/investment/' },
+    { name: 'Retirement Calculator', slug: 'retirement', category: 'finance', path: '/finance/retirement/' },
+    { name: 'Pension Calculator', slug: 'pension', category: 'finance', path: '/finance/pension/' },
+    { name: 'Social Security Calculator', slug: 'social-security', category: 'finance', path: '/finance/social-security/' },
+    { name: 'Annuity Calculator', slug: 'annuity', category: 'finance', path: '/finance/annuity/' },
+    { name: 'Annuity Payout Calculator', slug: 'annuity-payout', category: 'finance', path: '/finance/annuity-payout/' },
+    { name: 'Roth IRA Calculator', slug: 'roth-ira', category: 'finance', path: '/finance/roth-ira/' },
+    { name: 'IRA Calculator', slug: 'ira', category: 'finance', path: '/finance/ira/' },
+    { name: 'RMD Calculator', slug: 'rmd', category: 'finance', path: '/finance/rmd/' },
+    { name: 'Income Tax Calculator', slug: 'income-tax', category: 'finance', path: '/finance/income-tax/' },
+    { name: 'Salary Calculator', slug: 'salary', category: 'finance', path: '/finance/salary/' },
+    { name: 'Take-Home Paycheck Calculator', slug: 'take-home-paycheck', category: 'finance', path: '/finance/take-home-paycheck/' },
+    { name: 'Marriage Tax Calculator', slug: 'marriage-tax', category: 'finance', path: '/finance/marriage-tax/' },
+    { name: 'Estate Tax Calculator', slug: 'estate-tax', category: 'finance', path: '/finance/estate-tax/' },
+    { name: 'Commission Calculator', slug: 'commission', category: 'finance', path: '/finance/commission/' },
+    { name: 'Loan Calculator', slug: 'loan', category: 'finance', path: '/finance/loan/' },
+    { name: 'Credit Card Payoff Calculator', slug: 'credit-card-payoff', category: 'finance', path: '/finance/credit-card-payoff/' },
+    { name: 'Debt Consolidation Calculator', slug: 'debt-consolidation', category: 'finance', path: '/finance/debt-consolidation/' },
+    { name: 'Student Loan Calculator', slug: 'student-loan', category: 'finance', path: '/finance/student-loan/' },
+    { name: 'Currency Calculator', slug: 'currency', category: 'finance', path: '/finance/currency/' },
+    { name: 'Inflation Calculator', slug: 'inflation', category: 'finance', path: '/finance/inflation/' },
+    { name: 'Sales Tax Calculator', slug: 'sales-tax', category: 'finance', path: '/finance/sales-tax/' },
+    { name: 'Percentage Calculator', slug: 'percentage', category: 'math', path: '/math/percentage/' },
+    { name: 'Basic Calculator', slug: 'basic', category: 'math', path: '/math/basic/' },
+    { name: 'Scientific Calculator', slug: 'scientific', category: 'math', path: '/math/scientific/' },
+    { name: 'Fraction Calculator', slug: 'fraction', category: 'math', path: '/math/fraction/' },
+    { name: 'Random Number Generator', slug: 'rng', category: 'math', path: '/math/rng/' },
+    { name: 'Percent Error Calculator', slug: 'percent-error', category: 'math', path: '/math/percent-error/' },
+    { name: 'Exponent Calculator', slug: 'exponent', category: 'math', path: '/math/exponent/' },
+    { name: 'Binary Calculator', slug: 'binary', category: 'math', path: '/math/binary/' },
+    { name: 'Hex Calculator', slug: 'hex', category: 'math', path: '/math/hex/' },
+    { name: 'Number Sequence Calculator', slug: 'number-sequence', category: 'math', path: '/math/number-sequence/' },
+    { name: 'Sample Size Calculator', slug: 'sample-size', category: 'math', path: '/math/sample-size/' },
+    { name: 'Probability Calculator', slug: 'probability', category: 'math', path: '/math/probability/' },
+    { name: 'Statistics Calculator', slug: 'statistics', category: 'math', path: '/math/statistics/' },
+    { name: 'Mean / Median / Mode', slug: 'mean-median-mode', category: 'math', path: '/math/mean-median-mode/' },
+    { name: 'Permutation and Combination', slug: 'permutation-combination', category: 'math', path: '/math/permutation-combination/' },
+    { name: 'Z-Score Calculator', slug: 'z-score', category: 'math', path: '/math/z-score/' },
+    { name: 'Confidence Interval Calculator', slug: 'confidence-interval', category: 'math', path: '/math/confidence-interval/' },
+    { name: 'Standard Deviation Calculator', slug: 'standard-deviation', category: 'math', path: '/math/standard-deviation/' },
+    { name: 'Triangle Calculator', slug: 'triangle', category: 'math', path: '/math/triangle/' },
+    { name: 'Volume Calculator', slug: 'volume', category: 'math', path: '/math/volume/' },
+    { name: 'Slope Calculator', slug: 'slope', category: 'math', path: '/math/slope/' },
+    { name: 'Area Calculator', slug: 'area', category: 'math', path: '/math/area/' },
+    { name: 'Distance Calculator', slug: 'distance', category: 'math', path: '/math/distance/' },
+    { name: 'BMI Calculator', slug: 'bmi', category: 'health', path: '/health/bmi/' },
+    { name: 'Calorie Burn Calculator', slug: 'calorie', category: 'health', path: '/health/calorie/' },
+    { name: 'Body Fat Calculator', slug: 'body-fat', category: 'health', path: '/health/body-fat/' },
+    { name: 'BMR Calculator', slug: 'bmr', category: 'health', path: '/health/bmr/' },
+    { name: 'Ideal Weight Calculator', slug: 'ideal-weight', category: 'health', path: '/health/ideal-weight/' },
+    { name: 'Lean Body Mass Calculator', slug: 'lean-body-mass', category: 'health', path: '/health/lean-body-mass/' },
+    { name: 'Healthy Weight Calculator', slug: 'healthy-weight', category: 'health', path: '/health/healthy-weight/' },
+    { name: 'Army Body Fat Calculator', slug: 'army-body-fat', category: 'health', path: '/health/army-body-fat/' },
+    { name: 'Pace Calculator', slug: 'pace', category: 'health', path: '/health/pace/' },
+    { name: 'GPA Calculator', slug: 'gpa', category: 'other', path: '/other/gpa/' },
+    { name: 'Mileage Calculator', slug: 'mileage', category: 'other', path: '/other/mileage/' },
+    { name: 'Time Calculator', slug: 'time', category: 'other', path: '/other/time/' },
+    { name: 'Date Calculator', slug: 'date', category: 'other', path: '/other/date/' },
+    { name: 'Age Calculator', slug: 'age', category: 'other', path: '/other/age/' },
+    { name: 'Concrete / Construction Calculator', slug: 'concrete', category: 'other', path: '/other/concrete/' },
+  ];
+
+  const POPULAR = ['mortgage', 'bmi', 'compound-interest', 'percentage', 'auto-loan', 'calorie', 'age', 'gpa'];
+
+  const CATEGORY_STYLES: Record<string, string> = {
+    finance: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+    math:    'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+    health:  'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+    other:   'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  };
+
+  const overlay = document.getElementById('search-overlay')!;
+  const backdrop = document.getElementById('search-backdrop')!;
+  const searchInput = document.getElementById('search-overlay-input') as HTMLInputElement;
+  const resultsContainer = document.getElementById('search-results')!;
+
+  let activeIndex = -1;
+  let currentResults: typeof CALCULATORS = [];
+
+  function openOverlay() {
+    overlay.classList.remove('is-hidden');
+    document.body.classList.add('overlay-open');
+    setTimeout(() => searchInput.focus(), 50);
+    renderResults('');
+  }
+
+  function closeOverlay() {
+    overlay.classList.add('is-hidden');
+    document.body.classList.remove('overlay-open');
+    searchInput.value = '';
+    activeIndex = -1;
+  }
+
+  function highlight(text: string, query: string): string {
+    if (!query) return text;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="bg-blue-500/20 text-blue-500 rounded">$1</mark>');
+  }
+
+  function renderResults(query: string) {
+    const q = query.toLowerCase().trim();
+    currentResults = q
+      ? CALCULATORS.filter(c => c.name.toLowerCase().includes(q) || c.category.includes(q)).slice(0, 8)
+      : CALCULATORS.filter(c => POPULAR.includes(c.slug));
+
+    if (currentResults.length === 0) {
+      resultsContainer.innerHTML = `<div class="px-4 py-8 text-center text-sm text-[var(--text-muted)] font-mono">No calculators found for "${query}"</div>`;
+      return;
+    }
+
+    const label = q ? `${currentResults.length} result${currentResults.length !== 1 ? 's' : ''}` : 'Popular';
+    resultsContainer.innerHTML = `
+      <div class="px-4 pb-1 pt-1">
+        <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-muted)]">${label}</span>
+      </div>
+      ${currentResults.map((c, i) => `
+        <a
+          href="${c.path}"
+          data-result-index="${i}"
+          class="search-result-item flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--bg-soft)] transition-colors group"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-sm font-medium text-[var(--text-ink)] truncate">${highlight(c.name, q)}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${CATEGORY_STYLES[c.category] ?? ''}">${c.category}</span>
+            <svg class="h-3.5 w-3.5 text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+      `).join('')}
+    `;
+
+    activeIndex = -1;
+    updateActiveStyle();
+  }
+
+  function updateActiveStyle() {
+    resultsContainer.querySelectorAll('.search-result-item').forEach((el, i) => {
+      if (i === activeIndex) {
+        el.classList.add('bg-[var(--bg-soft)]');
+        (el as HTMLElement).scrollIntoView({ block: 'nearest' });
+      } else {
+        el.classList.remove('bg-[var(--bg-soft)]');
+      }
+    });
+  }
+
+  // Input handler
+  searchInput.addEventListener('input', (e) => {
+    renderResults((e.target as HTMLInputElement).value);
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    // Open with Cmd+K / Ctrl+K
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      if (overlay.classList.contains('is-hidden')) openOverlay();
+      else closeOverlay();
+      return;
+    }
+
+    if (overlay.classList.contains('is-hidden')) return;
+
+    if (e.key === 'Escape') { closeOverlay(); return; }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = Math.min(activeIndex + 1, currentResults.length - 1);
+      updateActiveStyle();
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = Math.max(activeIndex - 1, 0);
+      updateActiveStyle();
+    }
+    if (e.key === 'Enter' && activeIndex >= 0) {
+      e.preventDefault();
+      const target = currentResults[activeIndex];
+      if (target) window.location.href = target.path;
+    }
+  });
+
+  // Backdrop click
+  backdrop.addEventListener('click', closeOverlay);
+
+  // Hook into the existing homepage search input (#global-search-input)
+  const homepageSearch = document.getElementById('global-search-input');
+  homepageSearch?.addEventListener('focus', () => {
+    openOverlay();
+    // Pre-fill with whatever was typed in the homepage search
+    const val = (homepageSearch as HTMLInputElement).value;
+    if (val) {
+      searchInput.value = val;
+      renderResults(val);
+    }
+  });
+
+  // Hook into the navbar search button
+  document.getElementById('navbar-search-btn')?.addEventListener('click', openOverlay);
+</script>

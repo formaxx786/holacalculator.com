@@ -1,0 +1,342 @@
+---
+import { Delete, RotateCcw, Copy, Check } from 'lucide-astro';
+---
+
+<div class="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-lg flex flex-col justify-between select-none max-w-md mx-auto">
+  <!-- Calculator Top Header & Mode Toggle -->
+  <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3 mb-3">
+    <div class="flex items-center space-x-1 rounded-lg bg-[var(--bg-soft)] p-0.5 border border-[var(--border-hairline)] text-xs font-mono">
+      <button
+        type="button"
+        id="mode-std"
+        class="calc-mode-btn active px-2.5 py-1 rounded-md font-medium text-[var(--text-ink)] bg-[var(--bg-canvas)] shadow-xs"
+      >
+        Standard
+      </button>
+      <button
+        type="button"
+        id="mode-sci"
+        class="calc-mode-btn px-2.5 py-1 rounded-md font-medium text-[var(--text-body)] hover:text-[var(--text-ink)]"
+      >
+        Scientific
+      </button>
+    </div>
+
+    <!-- Copy Display Value -->
+    <button
+      type="button"
+      id="copy-calc-val"
+      title="Copy Result"
+      class="flex items-center space-x-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors px-2 py-1 rounded border border-[var(--border-hairline)]"
+    >
+      <Copy id="calc-copy-icon" class="h-3.5 w-3.5" />
+      <Check id="calc-check-icon" class="hidden h-3.5 w-3.5 text-emerald-500" />
+      <span id="calc-copy-txt">Copy</span>
+    </button>
+  </div>
+
+  <!-- Calculator Screen Display -->
+  <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 mb-4 text-right flex flex-col justify-end min-h-[90px] shadow-inner">
+    <!-- History expression -->
+    <div id="calc-history" class="h-5 text-xs font-mono text-[var(--text-muted)] truncate overflow-hidden">
+      &nbsp;
+    </div>
+    <!-- Main input/result display -->
+    <div
+      id="calc-display"
+      class="text-3xl sm:text-4xl font-extrabold font-mono-numbers text-[var(--text-ink)] tracking-tight truncate overflow-hidden"
+    >
+      0
+    </div>
+  </div>
+
+  <!-- Scientific Functions Bar (Collapsible / Toggleable) -->
+  <div id="scientific-panel" class="hidden grid grid-cols-4 gap-1.5 mb-2 text-xs font-mono">
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">sin</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">cos</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">tan</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">√</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">x²</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">ln</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">log</button>
+    <button type="button" class="sci-btn p-2 rounded-lg bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800 text-[var(--text-ink)]">π</button>
+  </div>
+
+  <!-- Main Calculator Keypad -->
+  <div class="grid grid-cols-4 gap-2 text-base font-mono">
+    <!-- Row 1 -->
+    <button type="button" id="btn-ac" class="calc-btn text-red-500 hover:bg-red-500/10 font-bold p-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border-hairline)]">AC</button>
+    <button type="button" id="btn-c" class="calc-btn text-amber-500 hover:bg-amber-500/10 font-bold p-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border-hairline)]">C</button>
+    <button type="button" id="btn-pct" class="calc-btn text-[var(--text-body)] p-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800">%</button>
+    <button type="button" id="btn-div" class="calc-btn text-blue-500 font-bold p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20">÷</button>
+
+    <!-- Row 2 -->
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">7</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">8</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">9</button>
+    <button type="button" id="btn-mul" class="calc-btn text-blue-500 font-bold p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20">×</button>
+
+    <!-- Row 3 -->
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">4</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">5</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">6</button>
+    <button type="button" id="btn-sub" class="calc-btn text-blue-500 font-bold p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20">-</button>
+
+    <!-- Row 4 -->
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">1</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">2</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">3</button>
+    <button type="button" id="btn-add" class="calc-btn text-blue-500 font-bold p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 hover:bg-blue-500/20">+</button>
+
+    <!-- Row 5 -->
+    <button type="button" id="btn-plusminus" class="calc-btn text-[var(--text-body)] p-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border-hairline)] hover:bg-neutral-200 dark:hover:bg-neutral-800">±</button>
+    <button type="button" class="calc-btn calc-num p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">0</button>
+    <button type="button" id="btn-dot" class="calc-btn p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold">.</button>
+    <button type="button" id="btn-eq" class="calc-btn text-white font-bold p-3 rounded-xl bg-blue-600 border border-blue-500 hover:bg-blue-500 shadow-sm">=</button>
+  </div>
+</div>
+
+<script>
+  let currentInput = '0';
+  let previousInput = '';
+  let operator: string | null = null;
+  let shouldResetDisplay = false;
+
+  const displayEl = document.getElementById('calc-display') as HTMLElement;
+  const historyEl = document.getElementById('calc-history') as HTMLElement;
+
+  function updateDisplay() {
+    if (!displayEl) return;
+    displayEl.textContent = currentInput;
+  }
+
+  function appendDigit(digit: string) {
+    if (shouldResetDisplay) {
+      currentInput = digit;
+      shouldResetDisplay = false;
+    } else {
+      if (currentInput === '0' && digit !== '.') {
+        currentInput = digit;
+      } else {
+        if (digit === '.' && currentInput.includes('.')) return;
+        currentInput += digit;
+      }
+    }
+    updateDisplay();
+  }
+
+  function handleOperator(op: string) {
+    if (operator && !shouldResetDisplay) {
+      calculateResult();
+    }
+    previousInput = currentInput;
+    operator = op;
+    shouldResetDisplay = true;
+
+    if (historyEl) {
+      historyEl.textContent = `${previousInput} ${op}`;
+    }
+  }
+
+  function calculateResult() {
+    if (!operator || previousInput === '') return;
+
+    const prev = parseFloat(previousInput);
+    const curr = parseFloat(currentInput);
+    let result = 0;
+
+    switch (operator) {
+      case '+':
+        result = prev + curr;
+        break;
+      case '-':
+        result = prev - curr;
+        break;
+      case '×':
+      case '*':
+        result = prev * curr;
+        break;
+      case '÷':
+      case '/':
+        if (curr === 0) {
+          currentInput = 'Error';
+          updateDisplay();
+          operator = null;
+          previousInput = '';
+          shouldResetDisplay = true;
+          return;
+        }
+        result = prev / curr;
+        break;
+    }
+
+    // Round nicely to avoid floating precision bugs like 0.1+0.2=0.30000000000000004
+    result = Math.round(result * 100000000) / 100000000;
+
+    if (historyEl) {
+      historyEl.textContent = `${previousInput} ${operator} ${currentInput} =`;
+    }
+
+    currentInput = String(result);
+    operator = null;
+    previousInput = '';
+    shouldResetDisplay = true;
+    updateDisplay();
+  }
+
+  function clearAll() {
+    currentInput = '0';
+    previousInput = '';
+    operator = null;
+    shouldResetDisplay = false;
+    if (historyEl) historyEl.innerHTML = '&nbsp;';
+    updateDisplay();
+  }
+
+  function clearEntry() {
+    currentInput = '0';
+    updateDisplay();
+  }
+
+  function handlePlusMinus() {
+    if (currentInput !== '0' && currentInput !== 'Error') {
+      if (currentInput.startsWith('-')) {
+        currentInput = currentInput.slice(1);
+      } else {
+        currentInput = '-' + currentInput;
+      }
+      updateDisplay();
+    }
+  }
+
+  function handlePercent() {
+    const val = parseFloat(currentInput);
+    if (!isNaN(val)) {
+      currentInput = String(val / 100);
+      updateDisplay();
+    }
+  }
+
+  function handleSciFunction(func: string) {
+    const val = parseFloat(currentInput);
+    if (isNaN(val)) return;
+
+    let res = 0;
+    switch (func) {
+      case 'sin': res = Math.sin((val * Math.PI) / 180); break;
+      case 'cos': res = Math.cos((val * Math.PI) / 180); break;
+      case 'tan': res = Math.tan((val * Math.PI) / 180); break;
+      case '√': res = Math.sqrt(val); break;
+      case 'x²': res = val * val; break;
+      case 'ln': res = Math.log(val); break;
+      case 'log': res = Math.log10(val); break;
+      case 'π': res = Math.PI; break;
+    }
+
+    res = Math.round(res * 100000000) / 100000000;
+    if (historyEl) historyEl.textContent = `${func}(${val}) =`;
+    currentInput = String(res);
+    shouldResetDisplay = true;
+    updateDisplay();
+  }
+
+  // Bind Num Buttons
+  document.querySelectorAll('.calc-num').forEach(btn => {
+    btn.addEventListener('click', () => {
+      appendDigit(btn.textContent?.trim() || '');
+    });
+  });
+
+  document.getElementById('btn-dot')?.addEventListener('click', () => appendDigit('.'));
+  document.getElementById('btn-add')?.addEventListener('click', () => handleOperator('+'));
+  document.getElementById('btn-sub')?.addEventListener('click', () => handleOperator('-'));
+  document.getElementById('btn-mul')?.addEventListener('click', () => handleOperator('×'));
+  document.getElementById('btn-div')?.addEventListener('click', () => handleOperator('÷'));
+  document.getElementById('btn-eq')?.addEventListener('click', calculateResult);
+  document.getElementById('btn-ac')?.addEventListener('click', clearAll);
+  document.getElementById('btn-c')?.addEventListener('click', clearEntry);
+  document.getElementById('btn-plusminus')?.addEventListener('click', handlePlusMinus);
+  document.getElementById('btn-pct')?.addEventListener('click', handlePercent);
+
+  // Bind Scientific Buttons
+  document.querySelectorAll('.sci-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      handleSciFunction(btn.textContent?.trim() || '');
+    });
+  });
+
+  // Mode Toggle (Standard <-> Scientific)
+  const modeStd = document.getElementById('mode-std');
+  const modeSci = document.getElementById('mode-sci');
+  const sciPanel = document.getElementById('scientific-panel');
+
+  modeStd?.addEventListener('click', () => {
+    modeStd.classList.add('bg-[var(--bg-canvas)]', 'text-[var(--text-ink)]', 'shadow-xs');
+    modeStd.classList.remove('text-[var(--text-body)]');
+    modeSci?.classList.remove('bg-[var(--bg-canvas)]', 'text-[var(--text-ink)]', 'shadow-xs');
+    modeSci?.classList.add('text-[var(--text-body)]');
+    sciPanel?.classList.add('hidden');
+  });
+
+  modeSci?.addEventListener('click', () => {
+    modeSci.classList.add('bg-[var(--bg-canvas)]', 'text-[var(--text-ink)]', 'shadow-xs');
+    modeSci.classList.remove('text-[var(--text-body)]');
+    modeStd?.classList.remove('bg-[var(--bg-canvas)]', 'text-[var(--text-ink)]', 'shadow-xs');
+    modeStd?.classList.add('text-[var(--text-body)]');
+    sciPanel?.classList.remove('hidden');
+  });
+
+  // Keyboard Event Listener
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement?.tagName === 'INPUT') return;
+
+    if (e.key >= '0' && e.key <= '9') {
+      appendDigit(e.key);
+    } else if (e.key === '.') {
+      appendDigit('.');
+    } else if (e.key === '+') {
+      handleOperator('+');
+    } else if (e.key === '-') {
+      handleOperator('-');
+    } else if (e.key === '*') {
+      handleOperator('×');
+    } else if (e.key === '/') {
+      e.preventDefault();
+      handleOperator('÷');
+    } else if (e.key === 'Enter' || e.key === '=') {
+      e.preventDefault();
+      calculateResult();
+    } else if (e.key === 'Backspace') {
+      if (currentInput.length > 1) {
+        currentInput = currentInput.slice(0, -1);
+      } else {
+        currentInput = '0';
+      }
+      updateDisplay();
+    } else if (e.key === 'Escape') {
+      clearAll();
+    } else if (e.key === '%') {
+      handlePercent();
+    }
+  });
+
+  // Copy Result Listener
+  const copyBtn = document.getElementById('copy-calc-val');
+  const copyIcon = document.getElementById('calc-copy-icon');
+  const checkIcon = document.getElementById('calc-check-icon');
+  const copyTxt = document.getElementById('calc-copy-txt');
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(currentInput);
+      copyIcon?.classList.add('hidden');
+      checkIcon?.classList.remove('hidden');
+      if (copyTxt) copyTxt.textContent = 'Copied!';
+      setTimeout(() => {
+        copyIcon?.classList.remove('hidden');
+        checkIcon?.classList.add('hidden');
+        if (copyTxt) copyTxt.textContent = 'Copy';
+      }, 2000);
+    } catch (err) {}
+  });
+</script>

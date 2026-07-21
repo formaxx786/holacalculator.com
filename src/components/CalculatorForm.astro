@@ -1,0 +1,557 @@
+---
+import { Share2, Check, RotateCcw, GitCompare } from 'lucide-astro';
+
+export interface FieldOption {
+  label: string;
+  value: string | number;
+}
+
+export interface InputField {
+  id: string;
+  label: string;
+  type?: 'number' | 'range' | 'select';
+  min?: number;
+  max?: number;
+  step?: number;
+  default?: number | string;
+  unit?: string;
+  prefix?: string;
+  options?: FieldOption[];
+}
+
+export interface OutputField {
+  id: string;
+  label: string;
+  unit?: string;
+  highlight?: boolean;
+  color?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  category: string;
+  inputs: InputField[];
+  outputs: OutputField[];
+  calculatorId: string;
+  initialResult?: string;
+}
+
+const { title, subtitle, category, inputs, outputs, calculatorId, initialResult = '' } = Astro.props;
+
+// Category color themes
+const categoryColors: Record<string, { badge: string; accent: string }> = {
+  finance: { badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400', accent: 'text-blue-600 dark:text-blue-400' },
+  math: { badge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400', accent: 'text-purple-600 dark:text-purple-400' },
+  health: { badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', accent: 'text-emerald-600 dark:text-emerald-400' },
+  other: { badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400', accent: 'text-amber-600 dark:text-amber-400' },
+};
+const theme = categoryColors[category] ?? categoryColors.finance;
+---
+
+<div class="calculator-form-root mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8" data-calc-id={calculatorId}>
+  <!-- Header -->
+  <div class="mb-8 pb-6 border-b border-[var(--border-hairline)]">
+    <div class="flex items-center justify-between flex-wrap gap-3">
+      <div>
+        <span class={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-mono font-semibold uppercase tracking-wider mb-2 ${theme.badge}`}>
+          {category}
+        </span>
+        <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+          {title}
+        </h1>
+        {subtitle && <p class="mt-2 text-sm text-[var(--text-body)] max-w-3xl leading-relaxed">{subtitle}</p>}
+      </div>
+      <!-- Breadcrumb back -->
+      <a href={`/${category}/`} class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors border border-[var(--border-hairline)] rounded-full px-3 py-1.5">
+        <span>← All {category}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main 2-column Grid -->
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+
+    <!-- LEFT: Inputs Panel (5 cols) -->
+    <div class="lg:col-span-5">
+      <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm overflow-hidden">
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
+          <h2 class="text-sm font-semibold text-[var(--text-ink)] flex items-center gap-2">
+            Variables
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-soft)] border border-[var(--border-hairline)] text-[var(--text-muted)]">LIVE</span>
+          </h2>
+          <div class="flex items-center gap-2">
+            <button type="button" class="calc-reset-btn flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors px-2 py-1 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800">
+              <RotateCcw class="h-3.5 w-3.5" />
+              Reset
+            </button>
+            <button type="button" class="calc-share-btn flex items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition-all hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 active:scale-95">
+              <Share2 class="share-icon h-3.5 w-3.5" />
+              <Check class="check-icon hidden h-3.5 w-3.5 text-emerald-500" />
+              <span class="share-text">Share</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Fields -->
+        <div class="p-5 space-y-5">
+          {inputs.map((input) => (
+            <div>
+              {input.type === 'select' ? (
+                <div>
+                  <label for={`${calculatorId}-${input.id}`} class="block text-xs font-medium text-[var(--text-muted)] mb-1.5 uppercase tracking-wider">
+                    {input.label}
+                  </label>
+                  <select
+                    id={`${calculatorId}-${input.id}`}
+                    data-field={input.id}
+                    class="calc-input-select w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 text-sm font-medium text-[var(--text-ink)] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                  >
+                    {input.options?.map((opt) => (
+                      <option value={opt.value} selected={String(opt.value) === String(input.default)}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for={`${calculatorId}-${input.id}-num`} class="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider">
+                      {input.label}
+                    </label>
+                    <div class="flex items-center gap-1">
+                      {input.prefix && <span class="text-xs font-mono text-[var(--text-muted)]">{input.prefix}</span>}
+                      <input
+                        type="number"
+                        id={`${calculatorId}-${input.id}-num`}
+                        data-field={input.id}
+                        min={input.min}
+                        max={input.max}
+                        step={input.step || 1}
+                        value={input.default}
+                        class="calc-input-num w-28 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] px-2.5 py-1.5 text-right text-sm font-mono-numbers font-medium text-[var(--text-ink)] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                      />
+                      {input.unit && <span class="text-xs font-mono text-[var(--text-muted)] ml-0.5">{input.unit}</span>}
+                    </div>
+                  </div>
+                  {input.min !== undefined && input.max !== undefined && (
+                    <input
+                      type="range"
+                      id={`${calculatorId}-${input.id}-range`}
+                      min={input.min}
+                      max={input.max}
+                      step={input.step || 1}
+                      value={input.default}
+                      class="calc-input-range w-full mt-1"
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- What If Comparison Toggle -->
+      <button
+        id={`${calculatorId}-whatif-toggle`}
+        type="button"
+        class="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-hairline)] px-4 py-2.5 text-xs font-mono text-[var(--text-muted)] hover:border-blue-500/50 hover:text-blue-500 transition-all duration-200 group"
+      >
+        <GitCompare class="h-3.5 w-3.5 group-hover:scale-110 transition-transform" />
+        Compare Scenario
+      </button>
+    </div>
+
+    <!-- RIGHT: Result Panel (7 cols) -->
+    <div class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- Primary Result Display -->
+      <div class="relative flex flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 min-h-[200px] shadow-sm overflow-hidden">
+        <!-- Subtle mesh gradient on result card -->
+        <div class="pointer-events-none absolute inset-0 opacity-30 dark:opacity-20"
+          style="background: radial-gradient(at 30% 0%, rgba(0,112,243,0.15) 0, transparent 60%), radial-gradient(at 80% 100%, rgba(121,40,202,0.1) 0, transparent 60%)">
+        </div>
+        <div id={`result-${calculatorId}`}
+          class="relative z-10 text-4xl font-mono-numbers font-bold text-[var(--text-ink)] text-center whitespace-pre-wrap leading-tight tracking-tight transition-all duration-300">
+          {initialResult}
+        </div>
+        {initialResult === '' && (
+          <p class="relative z-10 text-sm text-[var(--text-muted)] mt-2">Enter values to see the result</p>
+        )}
+        <slot name="custom-visualization" />
+      </div>
+
+      <!-- What If Comparison Panel (hidden by default) -->
+      <div id={`${calculatorId}-whatif-panel`} class="hidden rounded-2xl border border-dashed border-blue-500/30 bg-blue-500/5 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-500">
+            What If Scenario
+          </h3>
+          <button id={`${calculatorId}-whatif-close`} type="button" class="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] font-mono transition-colors">
+            Close ✕
+          </button>
+        </div>
+        <!-- Scenario B inputs rendered here by JS -->
+        <div id={`${calculatorId}-scenario-b-inputs`} class="space-y-4 mb-4"></div>
+        <!-- Comparison Result -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] p-3 text-center">
+            <span class="block text-xs font-mono text-[var(--text-muted)] mb-1 uppercase">Current</span>
+            <span id={`${calculatorId}-scenario-a-result`} class="block text-lg font-mono-numbers font-bold text-[var(--text-ink)]">{initialResult}</span>
+          </div>
+          <div class="rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 text-center">
+            <span class="block text-xs font-mono text-blue-500 mb-1 uppercase">What If</span>
+            <span id={`${calculatorId}-scenario-b-result`} class="block text-lg font-mono-numbers font-bold text-blue-500">—</span>
+          </div>
+        </div>
+        <div id={`${calculatorId}-scenario-diff`} class="mt-3 text-center text-xs font-mono text-[var(--text-muted)]"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  import { updateUrlParams, getUrlParams, copyShareLink } from '../utils/urlState';
+  import { calculatorRegistry } from '../lib/calculatorRegistry';
+
+  function animateValue(element: HTMLElement, newText: string) {
+    // Try to extract numeric value for animation
+    const numMatch = newText.match(/[\d,]+\.?\d*/);
+    const oldText = element.innerText;
+    const oldNumMatch = oldText.match(/[\d,]+\.?\d*/);
+
+    if (numMatch && oldNumMatch) {
+      const newNum = parseFloat(newText.replace(/,/g, '').match(/[\d.]+/)?.[0] ?? '0');
+      const oldNum = parseFloat(oldText.replace(/,/g, '').match(/[\d.]+/)?.[0] ?? '0');
+      
+      if (newNum !== oldNum && !isNaN(newNum) && !isNaN(oldNum)) {
+        const prefix = newText.substring(0, newText.indexOf(numMatch[0]));
+        const suffix = newText.substring(newText.indexOf(numMatch[0]) + numMatch[0].length);
+        const duration = 350;
+        const start = performance.now();
+
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+          const current = oldNum + (newNum - oldNum) * eased;
+          // Format similar to final value
+          const formatted = newText.includes('$') 
+            ? current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : newText.includes('%')
+            ? current.toFixed(2)
+            : current.toFixed(1);
+          element.innerText = `${prefix}${formatted}${suffix}`;
+          if (t < 1) requestAnimationFrame(tick);
+          else element.innerText = newText;
+        };
+        requestAnimationFrame(tick);
+        return;
+      }
+    }
+    // Fallback: just set text
+    element.innerText = newText;
+  }
+
+  function saveToHistory(calcId: string, state: Record<string, any>, result: string) {
+    try {
+      const key = `calc-history-${calcId}`;
+      const existing = JSON.parse(localStorage.getItem(key) ?? '[]');
+      const entry = { timestamp: Date.now(), inputs: { ...state }, result };
+      const updated = [entry, ...existing.filter((_: any, i: number) => i < 4)];
+      localStorage.setItem(key, JSON.stringify(updated));
+      // Dispatch to update any history panel
+      document.dispatchEvent(new CustomEvent('calc-history-updated', { detail: { calcId, history: updated } }));
+    } catch (e) {}
+  }
+
+  // Static, approximate USD-based exchange rates.
+  // Used ONLY as a fallback when the live rate API is unreachable (offline,
+  // CORS block, rate-limited, etc.) so the calculator never gets stuck on
+  // a "loading" message. These are ballpark figures, not up-to-date rates.
+  const APPROX_USD_RATES: Record<string, number> = {
+    USD: 1, EUR: 0.92, GBP: 0.79, INR: 83.5, JPY: 155, CAD: 1.36, AUD: 1.51,
+    CHF: 0.88, CNY: 7.24, AED: 3.67, SAR: 3.75, SGD: 1.34, NZD: 1.64,
+    HKD: 7.82, KRW: 1370, BRL: 5.4, RUB: 90, MXN: 17, SEK: 10.5, NOK: 10.6,
+    TRY: 32, IDR: 15900, THB: 36.5, MYR: 4.7, PHP: 58, EGP: 47.5, PKR: 278,
+    BDT: 117, NGN: 1450, KES: 129, CLP: 940, COP: 3900, PEN: 3.7, ARS: 900,
+    VND: 25400, IQD: 1310, QAR: 3.64, KWD: 0.31, BHD: 0.376, OMR: 0.385,
+    ZAR: 18.7,
+  };
+
+  function formatAmount(n: number): string {
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function initCalculatorEngine() {
+    document.querySelectorAll('.calculator-form-root').forEach((root) => {
+      const calcId = root.getAttribute('data-calc-id');
+      if (!calcId) return;
+
+      const numInputs = root.querySelectorAll('.calc-input-num') as NodeListOf<HTMLInputElement>;
+      const selectInputs = root.querySelectorAll('.calc-input-select') as NodeListOf<HTMLSelectElement>;
+
+      const shareBtn = root.querySelector('.calc-share-btn');
+      const resetBtn = root.querySelector('.calc-reset-btn');
+      const resultDisplay = document.getElementById(`result-${calcId}`);
+      const whatifToggle = document.getElementById(`${calcId}-whatif-toggle`);
+      const whatifPanel = document.getElementById(`${calcId}-whatif-panel`);
+      const whatifClose = document.getElementById(`${calcId}-whatif-close`);
+      const scenarioBInputsContainer = document.getElementById(`${calcId}-scenario-b-inputs`);
+      const scenarioAResult = document.getElementById(`${calcId}-scenario-a-result`);
+      const scenarioBResult = document.getElementById(`${calcId}-scenario-b-result`);
+      const scenarioDiff = document.getElementById(`${calcId}-scenario-diff`);
+
+      const calcDef = calculatorRegistry[calcId as keyof typeof calculatorRegistry];
+      if (!calcDef?.calculate) return;
+
+      const defaults: Record<string, any> = {};
+      numInputs.forEach((input) => {
+        const field = input.getAttribute('data-field');
+        if (field) defaults[field] = parseFloat(input.value) || 0;
+      });
+      selectInputs.forEach((select) => {
+        const field = select.getAttribute('data-field');
+        if (field) defaults[field] = select.value;
+      });
+
+      const params = getUrlParams(defaults);
+      numInputs.forEach((input) => {
+        const field = input.getAttribute('data-field');
+        if (field && params[field] !== undefined) {
+          input.value = String(params[field]);
+          const range = root.querySelector(`#${calcId}-${field}-range`) as HTMLInputElement;
+          if (range) range.value = String(params[field]);
+        }
+      });
+      selectInputs.forEach((select) => {
+        const field = select.getAttribute('data-field');
+        if (field && params[field] !== undefined) select.value = String(params[field]);
+      });
+
+      // Scenario B state
+      const scenarioBState: Record<string, any> = { ...defaults };
+
+      function getState() {
+        const state: Record<string, any> = {};
+        numInputs.forEach((n) => {
+          const f = n.getAttribute('data-field');
+          if (f) state[f] = parseFloat(n.value) || 0;
+        });
+        selectInputs.forEach((s) => {
+          const f = s.getAttribute('data-field');
+          if (f) state[f] = s.value;
+        });
+        return state;
+      }
+
+      const exchangeRateCache: Record<string, { rates: Record<string, number>; fetchedAt: number }> = {};
+      const RATE_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
+      async function calculateResult(state: Record<string, any>): Promise<string> {
+        if (calcId === 'currency') {
+          const fromCurrency = state.from || 'USD';
+          const toCurrency = state.to || 'EUR';
+          const amount = Number(state.amount) || 0;
+
+          try {
+            const cached = exchangeRateCache[fromCurrency];
+            const isFresh = cached && (Date.now() - cached.fetchedAt) < RATE_CACHE_TTL_MS;
+
+            if (!isFresh) {
+              const controller = new AbortController();
+              const timeoutId = setTimeout(() => controller.abort(), 6000);
+              let res: Response;
+              try {
+                res = await fetch(`https://open.er-api.com/v6/latest/${fromCurrency}`, {
+                  signal: controller.signal,
+                });
+              } finally {
+                clearTimeout(timeoutId);
+              }
+              if (!res.ok) throw new Error('API fetch failed');
+              const data = await res.json();
+              if (data?.result === 'success' && data?.rates) {
+                exchangeRateCache[fromCurrency] = { rates: data.rates, fetchedAt: Date.now() };
+              } else {
+                throw new Error('Invalid rate data');
+              }
+            }
+
+            const rates = exchangeRateCache[fromCurrency].rates;
+            const toRate = rates[toCurrency];
+            if (toRate === undefined) throw new Error(`No live rate for ${toCurrency}`);
+
+            const converted = amount * toRate;
+            return `${formatAmount(amount)} ${fromCurrency} = ${formatAmount(converted)} ${toCurrency}\nRate: 1 ${fromCurrency} = ${toRate.toFixed(4)} ${toCurrency}\n(Live exchange rate)`;
+          } catch (e) {
+            console.warn('Live rates unavailable, using approximate static rates instead:', e);
+
+            const fromApprox = APPROX_USD_RATES[fromCurrency];
+            const toApprox = APPROX_USD_RATES[toCurrency];
+            if (fromApprox !== undefined && toApprox !== undefined) {
+              const rate = toApprox / fromApprox;
+              const converted = amount * rate;
+              return `${formatAmount(amount)} ${fromCurrency} = ${formatAmount(converted)} ${toCurrency}\nRate: 1 ${fromCurrency} \u2248 ${rate.toFixed(4)} ${toCurrency}\n(Approximate rate \u2014 live data unavailable)`;
+            }
+            return `Couldn't fetch a live rate for ${fromCurrency} \u2192 ${toCurrency}.\nPlease check your connection and try again.`;
+          }
+        }
+
+        const res = calcDef.calculate!(state);
+        return typeof res === 'string' ? res : JSON.stringify(res);
+      }
+
+      async function executeCalculation() {
+        const state = getState();
+        updateUrlParams(state);
+
+        if (resultDisplay) {
+          const resultStr = await calculateResult(state);
+          animateValue(resultDisplay, resultStr);
+          resultDisplay.classList.add('result-updated');
+          setTimeout(() => resultDisplay.classList.remove('result-updated'), 400);
+
+          // Save history
+          saveToHistory(calcId, state, resultStr);
+
+          // Update scenario A in comparison panel
+          if (scenarioAResult) {
+            animateValue(scenarioAResult, resultStr);
+          }
+
+          // Update scenario B if panel is visible
+          if (whatifPanel && !whatifPanel.classList.contains('hidden') && scenarioBResult) {
+            const bStr = await calculateResult(scenarioBState);
+            animateValue(scenarioBResult, bStr);
+            updateDiff(resultStr, bStr);
+          }
+        }
+      }
+
+      function updateDiff(aStr: string, bStr: string) {
+        if (!scenarioDiff) return;
+        const aNum = parseFloat(aStr.replace(/[^0-9.-]/g, ''));
+        const bNum = parseFloat(bStr.replace(/[^0-9.-]/g, ''));
+        if (!isNaN(aNum) && !isNaN(bNum) && aNum !== 0) {
+          const diff = ((bNum - aNum) / Math.abs(aNum)) * 100;
+          const sign = diff >= 0 ? '+' : '';
+          const color = diff >= 0 ? 'text-emerald-500' : 'text-red-400';
+          scenarioDiff.innerHTML = `<span class="${color}">${sign}${diff.toFixed(1)}%</span> difference`;
+        } else {
+          scenarioDiff.textContent = '';
+        }
+      }
+
+      // Live range ↔ number sync + instant calc
+      numInputs.forEach((num) => {
+        const field = num.getAttribute('data-field');
+        const range = root.querySelector(`#${calcId}-${field}-range`) as HTMLInputElement;
+        num.addEventListener('input', () => {
+          if (range) range.value = num.value;
+          executeCalculation();
+        });
+        if (range) {
+          range.addEventListener('input', () => {
+            num.value = range.value;
+            executeCalculation();
+          });
+        }
+      });
+      selectInputs.forEach((select) => select.addEventListener('change', executeCalculation));
+
+      // Share
+      shareBtn?.addEventListener('click', async () => {
+        const ok = await copyShareLink();
+        if (ok) {
+          const txt = root.querySelector('.share-text');
+          if (txt) txt.textContent = 'Copied!';
+          setTimeout(() => { if (txt) txt.textContent = 'Share'; }, 2000);
+        }
+      });
+
+      // Reset
+      resetBtn?.addEventListener('click', () => {
+        numInputs.forEach((input) => {
+          const field = input.getAttribute('data-field');
+          if (field && defaults[field] !== undefined) {
+            input.value = String(defaults[field]);
+            const range = root.querySelector(`#${calcId}-${field}-range`) as HTMLInputElement;
+            if (range) range.value = String(defaults[field]);
+          }
+        });
+        selectInputs.forEach((select) => {
+          const field = select.getAttribute('data-field');
+          if (field && defaults[field] !== undefined) select.value = String(defaults[field]);
+        });
+        executeCalculation();
+      });
+
+      // What If toggle
+      whatifToggle?.addEventListener('click', () => {
+        whatifPanel?.classList.remove('hidden');
+        whatifToggle.classList.add('hidden');
+        // Clone inputs for scenario B
+        if (scenarioBInputsContainer && scenarioBInputsContainer.children.length === 0) {
+          numInputs.forEach((num) => {
+            const field = num.getAttribute('data-field');
+            if (!field) return;
+            const label = root.querySelector(`label[for="${calcId}-${field}-num"]`)?.textContent?.trim() ?? field;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-center justify-between';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider';
+            lbl.textContent = label;
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.value = num.value;
+            inp.step = num.step;
+            inp.min = num.min;
+            inp.max = num.max;
+            inp.dataset.field = field;
+            inp.className = 'w-28 rounded-lg border border-blue-500/30 bg-[var(--bg-canvas)] px-2.5 py-1.5 text-right text-sm font-mono-numbers font-medium text-blue-500 focus:border-blue-500 focus:outline-none';
+            inp.addEventListener('input', async () => {
+              scenarioBState[field] = parseFloat(inp.value) || 0;
+              if (scenarioBResult) {
+                const bStr = await calculateResult(scenarioBState);
+                animateValue(scenarioBResult, bStr);
+                // Compare with current A
+                const aStr = resultDisplay?.innerText ?? '';
+                updateDiff(aStr, bStr);
+              }
+            });
+            wrapper.appendChild(lbl);
+            wrapper.appendChild(inp);
+            scenarioBInputsContainer.appendChild(wrapper);
+            scenarioBState[field] = parseFloat(num.value) || 0;
+          });
+        }
+        // Run initial B calc
+        if (scenarioBResult) {
+          const currentState = getState();
+          Object.assign(scenarioBState, currentState);
+          calculateResult(scenarioBState).then(bStr => {
+            scenarioBResult.textContent = bStr;
+          });
+        }
+      });
+
+      whatifClose?.addEventListener('click', () => {
+        whatifPanel?.classList.add('hidden');
+        whatifToggle?.classList.remove('hidden');
+      });
+
+      // Run on load
+      executeCalculation();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCalculatorEngine);
+  } else {
+    initCalculatorEngine();
+  }
+</script>

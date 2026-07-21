@@ -1,0 +1,88 @@
+---
+interface Props {
+  calculatorId: string;
+}
+const { calculatorId } = Astro.props;
+---
+
+<div id={`history-panel-${calculatorId}`} class="mx-auto max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
+  <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-[var(--border-hairline)]">
+      <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-2">
+        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+        </svg>
+        Recent Calculations
+      </h3>
+      <button id={`history-clear-${calculatorId}`} type="button" class="text-[10px] font-mono text-[var(--text-muted)] hover:text-red-400 transition-colors px-2 py-1 rounded hover:bg-red-500/5">
+        Clear
+      </button>
+    </div>
+    <div id={`history-list-${calculatorId}`} class="divide-y divide-[var(--border-hairline)]">
+      <div class="px-5 py-6 text-center text-xs font-mono text-[var(--text-muted)]">
+        No calculations yet — results will appear here automatically.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ calculatorId }}>
+  function timeAgo(timestamp) {
+    const s = Math.floor((Date.now() - timestamp) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
+  }
+
+  function renderHistory() {
+    const list = document.getElementById(`history-list-${calculatorId}`);
+    if (!list) return;
+    let history = [];
+    try {
+      history = JSON.parse(localStorage.getItem(`calc-history-${calculatorId}`) ?? '[]');
+    } catch (e) {}
+
+    if (!history.length) {
+      list.innerHTML = '<div class="px-5 py-6 text-center text-xs font-mono text-[var(--text-muted)]">No calculations yet — results will appear here automatically.</div>';
+      return;
+    }
+
+    list.innerHTML = history.map((entry, i) => `
+      <div class="history-entry flex items-center justify-between gap-4 px-5 py-3">
+        <div class="min-w-0">
+          <div class="text-base font-mono-numbers font-bold text-[var(--text-ink)] truncate">${entry.result}</div>
+          <div class="text-[10px] font-mono text-[var(--text-muted)] mt-0.5">${timeAgo(entry.timestamp)}</div>
+        </div>
+        <button
+          class="history-restore shrink-0 text-[10px] font-mono text-blue-500 hover:text-blue-400 border border-blue-500/30 hover:border-blue-500/60 rounded px-2 py-1 transition-colors"
+          data-index="${i}"
+        >
+          Restore
+        </button>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('.history-restore').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-index') ?? '0');
+        const entry = history[idx];
+        if (!entry?.inputs) return;
+        const params = new URLSearchParams();
+        for (const [k, v] of Object.entries(entry.inputs)) params.set(k, String(v));
+        window.location.search = params.toString();
+      });
+    });
+  }
+
+  renderHistory();
+
+  document.addEventListener('calc-history-updated', (e) => {
+    if (e.detail && e.detail.calcId === calculatorId) renderHistory();
+  });
+
+  document.getElementById(`history-clear-${calculatorId}`)?.addEventListener('click', () => {
+    localStorage.removeItem(`calc-history-${calculatorId}`);
+    renderHistory();
+  });
+</script>

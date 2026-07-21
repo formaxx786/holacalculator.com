@@ -1,0 +1,511 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { Share2, Check, RotateCcw, TrendingUp, DollarSign, Calendar, Percent, Repeat } from 'lucide-astro';
+
+const url = Astro.url;
+const currentLang = getLangFromUrl(url);
+const t = useTranslations(currentLang);
+---
+
+<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+  <!-- Calculator Header -->
+  <div class="mb-8 border-b border-[var(--border-hairline)] pb-6">
+    <div class="flex items-center space-x-2 text-xs font-mono text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider mb-2">
+      <TrendingUp class="h-4 w-4" />
+      <span>{t('nav.finance')}</span>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+      {t('compound.title')}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-body)] max-w-3xl">
+      {t('compound.subtitle')}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <!-- Left Column: Zero-Click Inputs (5 columns) -->
+    <div class="lg:col-span-5 flex flex-col space-y-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+      <div class="flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <h2 class="font-semibold text-base text-[var(--text-ink)] flex items-center space-x-2">
+          <span>Variables</span>
+          <span class="rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-mono text-blue-600 dark:text-blue-400">
+            Reactive
+          </span>
+        </h2>
+        <div class="flex items-center space-x-2">
+          <button
+            id="reset-btn"
+            type="button"
+            class="flex items-center space-x-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors"
+          >
+            <RotateCcw class="h-3.5 w-3.5" />
+            <span>{t('calc.reset')}</span>
+          </button>
+          <button
+            id="share-btn"
+            type="button"
+            class="flex items-center space-x-1.5 rounded-full bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition-all hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+          >
+            <Share2 id="share-icon" class="h-3.5 w-3.5" />
+            <Check id="check-icon" class="hidden h-3.5 w-3.5 text-emerald-500" />
+            <span id="share-text">{t('calc.share')}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Input 1: Initial Principal -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="principal-num" class="font-medium text-[var(--text-ink)] flex items-center space-x-1">
+            <DollarSign class="h-3.5 w-3.5 text-blue-500" />
+            <span>{t('compound.principal')}</span>
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-2.5 text-xs text-[var(--text-muted)] font-mono">$</span>
+            <input
+              type="number"
+              id="principal-num"
+              min="0"
+              max="1000000"
+              step="500"
+              value="10000"
+              class="w-32 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-6 pr-2 py-1 text-right text-sm font-mono-numbers text-[var(--text-ink)] focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+        </div>
+        <input
+          type="range"
+          id="principal-range"
+          min="0"
+          max="100000"
+          step="500"
+          value="10000"
+          class="w-full"
+        />
+      </div>
+
+      <!-- Input 2: Monthly Contribution -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="monthly-num" class="font-medium text-[var(--text-ink)] flex items-center space-x-1">
+            <DollarSign class="h-3.5 w-3.5 text-violet-500" />
+            <span>{t('compound.monthly')}</span>
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-2.5 text-xs text-[var(--text-muted)] font-mono">$</span>
+            <input
+              type="number"
+              id="monthly-num"
+              min="0"
+              max="10000"
+              step="50"
+              value="500"
+              class="w-32 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-6 pr-2 py-1 text-right text-sm font-mono-numbers text-[var(--text-ink)] focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+        </div>
+        <input
+          type="range"
+          id="monthly-range"
+          min="0"
+          max="5000"
+          step="50"
+          value="500"
+          class="w-full"
+        />
+      </div>
+
+      <!-- Input 3: Interest Rate -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="rate-num" class="font-medium text-[var(--text-ink)] flex items-center space-x-1">
+            <Percent class="h-3.5 w-3.5 text-emerald-500" />
+            <span>{t('compound.rate')}</span>
+          </label>
+          <div class="relative flex items-center">
+            <input
+              type="number"
+              id="rate-num"
+              min="0"
+              max="30"
+              step="0.1"
+              value="7.0"
+              class="w-24 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-right text-sm font-mono-numbers text-[var(--text-ink)] focus:border-blue-500 focus:outline-none"
+            />
+            <span class="ml-1 text-xs text-[var(--text-muted)] font-mono">%</span>
+          </div>
+        </div>
+        <input
+          type="range"
+          id="rate-range"
+          min="0.1"
+          max="20"
+          step="0.1"
+          value="7.0"
+          class="w-full"
+        />
+      </div>
+
+      <!-- Input 4: Investment Years -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="years-num" class="font-medium text-[var(--text-ink)] flex items-center space-x-1">
+            <Calendar class="h-3.5 w-3.5 text-amber-500" />
+            <span>{t('compound.years')}</span>
+          </label>
+          <div class="relative flex items-center">
+            <input
+              type="number"
+              id="years-num"
+              min="1"
+              max="50"
+              step="1"
+              value="20"
+              class="w-24 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-1 text-right text-sm font-mono-numbers text-[var(--text-ink)] focus:border-blue-500 focus:outline-none"
+            />
+            <span class="ml-1 text-xs text-[var(--text-muted)] font-mono">yrs</span>
+          </div>
+        </div>
+        <input
+          type="range"
+          id="years-range"
+          min="1"
+          max="40"
+          step="1"
+          value="20"
+          class="w-full"
+        />
+      </div>
+
+      <!-- Input 5: Compounding Frequency -->
+      <div class="space-y-2 pt-2 border-t border-[var(--border-hairline)]">
+        <label for="freq-select" class="block text-xs font-medium text-[var(--text-ink)] flex items-center space-x-1">
+          <Repeat class="h-3.5 w-3.5 text-pink-500" />
+          <span>{t('compound.frequency')}</span>
+        </label>
+        <select
+          id="freq-select"
+          class="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-ink)] focus:border-blue-500 focus:outline-none"
+        >
+          <option value="12" selected>{t('freq.monthly')}</option>
+          <option value="1">{t('freq.annually')}</option>
+          <option value="2">{t('freq.semi')}</option>
+          <option value="4">{t('freq.quarterly')}</option>
+          <option value="365">{t('freq.daily')}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Right Column: Instant Output Metrics & Real-time Chart (7 columns) -->
+    <div class="lg:col-span-7 flex flex-col space-y-6">
+      <!-- 3 Key Metric Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <!-- Card 1: End Balance -->
+        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-sm">
+          <span class="block text-xs font-medium text-[var(--text-muted)]">
+            {t('compound.totalValue')}
+          </span>
+          <span id="output-total" class="mt-2 block font-mono-numbers text-2xl font-bold text-blue-600 dark:text-blue-400">
+            $0
+          </span>
+        </div>
+
+        <!-- Card 2: Total Contributions -->
+        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-sm">
+          <span class="block text-xs font-medium text-[var(--text-muted)]">
+            {t('compound.totalDeposits')}
+          </span>
+          <span id="output-deposits" class="mt-2 block font-mono-numbers text-xl font-bold text-[var(--text-ink)]">
+            $0
+          </span>
+        </div>
+
+        <!-- Card 3: Total Interest Earned -->
+        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 shadow-sm">
+          <span class="block text-xs font-medium text-[var(--text-muted)]">
+            {t('compound.totalInterest')}
+          </span>
+          <span id="output-interest" class="mt-2 block font-mono-numbers text-xl font-bold text-emerald-500">
+            $0
+          </span>
+        </div>
+      </div>
+
+      <!-- Real-time Chart Container -->
+      <div class="flex-1 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm min-h-[360px] flex flex-col">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-semibold text-sm text-[var(--text-ink)]">
+            {t('calc.chartTitle')}
+          </h3>
+          <span class="font-mono text-[10px] text-[var(--text-muted)]">
+            Sub-millisecond Update
+          </span>
+        </div>
+        <div class="relative flex-1 w-full min-h-[280px]">
+          <canvas id="compoundChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import Chart from 'chart.js/auto';
+  import { calculateCompoundInterest, formatCurrency } from '../utils/math';
+  import { getUrlParams, updateUrlParams, copyShareLink } from '../utils/urlState';
+
+  // Default values
+  const DEFAULTS = {
+    amount: 10000,
+    monthly: 500,
+    rate: 7.0,
+    years: 20,
+    freq: 12,
+  };
+
+  // Get pre-filled parameters from URL search query or defaults
+  const initialParams = getUrlParams(DEFAULTS);
+
+  // Input DOM Elements
+  const principalNum = document.getElementById('principal-num') as HTMLInputElement;
+  const principalRange = document.getElementById('principal-range') as HTMLInputElement;
+  
+  const monthlyNum = document.getElementById('monthly-num') as HTMLInputElement;
+  const monthlyRange = document.getElementById('monthly-range') as HTMLInputElement;
+  
+  const rateNum = document.getElementById('rate-num') as HTMLInputElement;
+  const rateRange = document.getElementById('rate-range') as HTMLInputElement;
+
+  const yearsNum = document.getElementById('years-num') as HTMLInputElement;
+  const yearsRange = document.getElementById('years-range') as HTMLInputElement;
+
+  const freqSelect = document.getElementById('freq-select') as HTMLSelectElement;
+
+  // Output DOM Elements
+  const outputTotal = document.getElementById('output-total') as HTMLElement;
+  const outputDeposits = document.getElementById('output-deposits') as HTMLElement;
+  const outputInterest = document.getElementById('output-interest') as HTMLElement;
+
+  const shareBtn = document.getElementById('share-btn') as HTMLButtonElement;
+  const shareIcon = document.getElementById('share-icon') as HTMLElement;
+  const checkIcon = document.getElementById('check-icon') as HTMLElement;
+  const shareText = document.getElementById('share-text') as HTMLElement;
+  const resetBtn = document.getElementById('reset-btn') as HTMLButtonElement;
+
+  // Set initial input states
+  principalNum.value = String(initialParams.amount);
+  principalRange.value = String(initialParams.amount);
+
+  monthlyNum.value = String(initialParams.monthly);
+  monthlyRange.value = String(initialParams.monthly);
+
+  rateNum.value = String(initialParams.rate);
+  rateRange.value = String(initialParams.rate);
+
+  yearsNum.value = String(initialParams.years);
+  yearsRange.value = String(initialParams.years);
+
+  freqSelect.value = String(initialParams.freq);
+
+  // Initialize Chart.js
+  const ctx = (document.getElementById('compoundChart') as HTMLCanvasElement).getContext('2d');
+  let chart: Chart | null = null;
+
+  function initChart() {
+    if (!ctx) return;
+
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: 'Total Balance',
+            data: [],
+            borderColor: '#0070f3',
+            backgroundColor: 'rgba(0, 112, 243, 0.12)',
+            fill: true,
+            tension: 0.3,
+            borderWidth: 2.5,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+          },
+          {
+            label: 'Total Contributions',
+            data: [],
+            borderColor: '#7928ca',
+            backgroundColor: 'rgba(121, 40, 202, 0.08)',
+            fill: true,
+            tension: 0.3,
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false,
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 8,
+              font: {
+                family: 'Inter, sans-serif',
+                size: 12,
+              },
+              color: document.documentElement.classList.contains('dark') ? '#a1a1a1' : '#4d4d4d',
+            },
+          },
+          tooltip: {
+            backgroundColor: document.documentElement.classList.contains('dark') ? '#171717' : '#ffffff',
+            titleColor: document.documentElement.classList.contains('dark') ? '#ffffff' : '#171717',
+            bodyColor: document.documentElement.classList.contains('dark') ? '#a1a1a1' : '#4d4d4d',
+            borderColor: document.documentElement.classList.contains('dark') ? '#333333' : '#ebebeb',
+            borderWidth: 1,
+            padding: 12,
+            callbacks: {
+              label: function (context) {
+                let label = context.dataset.label || '';
+                if (label) label += ': ';
+                if (context.parsed.y !== null) {
+                  label += formatCurrency(context.parsed.y);
+                }
+                return label;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: {
+              color: document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+            },
+            ticks: {
+              color: document.documentElement.classList.contains('dark') ? '#666666' : '#888888',
+              font: {
+                family: 'JetBrains Mono, monospace',
+                size: 11,
+              },
+            },
+          },
+          y: {
+            grid: {
+              color: document.documentElement.classList.contains('dark') ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+            },
+            ticks: {
+              color: document.documentElement.classList.contains('dark') ? '#666666' : '#888888',
+              font: {
+                family: 'JetBrains Mono, monospace',
+                size: 11,
+              },
+              callback: function (val) {
+                return '$' + Number(val).toLocaleString();
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  // Reactive Calculation & Real-time Update function (< 1ms execution)
+  function recalculate() {
+    const p = parseFloat(principalNum.value) || 0;
+    const m = parseFloat(monthlyNum.value) || 0;
+    const r = parseFloat(rateNum.value) || 0;
+    const y = parseInt(yearsNum.value) || 1;
+    const freq = parseInt(freqSelect.value) || 12;
+
+    // Run math calculation
+    const result = calculateCompoundInterest(p, m, r, y, freq);
+
+    // Update text outputs
+    outputTotal.textContent = formatCurrency(result.totalValue);
+    outputDeposits.textContent = formatCurrency(result.totalDeposits);
+    outputInterest.textContent = formatCurrency(result.totalInterest);
+
+    // Sync state to URL search parameters without page reload
+    updateUrlParams({
+      amount: p,
+      monthly: m,
+      rate: r,
+      years: y,
+      freq: freq,
+    });
+
+    // Update Chart.js data smoothly
+    if (chart) {
+      const labels = result.yearlyBreakdown.map((item) => `Yr ${item.year}`);
+      const balanceData = result.yearlyBreakdown.map((item) => item.balance);
+      const depositsData = result.yearlyBreakdown.map((item) => item.deposits);
+
+      chart.data.labels = labels;
+      chart.data.datasets[0].data = balanceData;
+      chart.data.datasets[1].data = depositsData;
+
+      // Update without full animation for instant reactive slider feel
+      chart.update('none');
+    }
+  }
+
+  // Bind bi-directional input handlers for Sliders <-> Number Inputs
+  function bindPair(numInput: HTMLInputElement, rangeInput: HTMLInputElement) {
+    numInput.addEventListener('input', () => {
+      rangeInput.value = numInput.value;
+      recalculate();
+    });
+
+    rangeInput.addEventListener('input', () => {
+      numInput.value = rangeInput.value;
+      recalculate();
+    });
+  }
+
+  bindPair(principalNum, principalRange);
+  bindPair(monthlyNum, monthlyRange);
+  bindPair(rateNum, rateRange);
+  bindPair(yearsNum, yearsRange);
+
+  freqSelect.addEventListener('change', recalculate);
+
+  // Share Link Handler
+  shareBtn?.addEventListener('click', async () => {
+    const success = await copyShareLink();
+    if (success) {
+      shareIcon.classList.add('hidden');
+      checkIcon.classList.remove('hidden');
+      const origText = shareText.textContent;
+      shareText.textContent = 'Copied!';
+      setTimeout(() => {
+        shareIcon.classList.remove('hidden');
+        checkIcon.classList.add('hidden');
+        if (origText) shareText.textContent = origText;
+      }, 2000);
+    }
+  });
+
+  // Reset Button Handler
+  resetBtn?.addEventListener('click', () => {
+    principalNum.value = String(DEFAULTS.amount);
+    principalRange.value = String(DEFAULTS.amount);
+    monthlyNum.value = String(DEFAULTS.monthly);
+    monthlyRange.value = String(DEFAULTS.monthly);
+    rateNum.value = String(DEFAULTS.rate);
+    rateRange.value = String(DEFAULTS.rate);
+    yearsNum.value = String(DEFAULTS.years);
+    yearsRange.value = String(DEFAULTS.years);
+    freqSelect.value = String(DEFAULTS.freq);
+    recalculate();
+  });
+
+  // Initialize on DOM load
+  initChart();
+  recalculate();
+</script>

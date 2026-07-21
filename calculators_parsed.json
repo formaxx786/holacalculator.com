@@ -1,0 +1,412 @@
+[
+  {
+    "title": "Mortgage",
+    "category": "finance",
+    "slug": "mortgage"
+  },
+  {
+    "title": "Compound Interest",
+    "category": "finance",
+    "slug": "compound-interest"
+  },
+  {
+    "title": "Percentage",
+    "category": "math",
+    "slug": "percentage"
+  },
+  {
+    "title": "BMI Calculator",
+    "category": "health",
+    "slug": "bmi"
+  },
+  {
+    "title": "Auto Loan",
+    "category": "finance",
+    "slug": "auto-loan"
+  },
+  {
+    "title": "Calorie Burn",
+    "category": "health",
+    "slug": "calorie"
+  },
+  {
+    "title": "GPA Calculator",
+    "category": "other",
+    "slug": "gpa"
+  },
+  {
+    "title": "Scientific",
+    "category": "math",
+    "slug": "scientific"
+  },
+  {
+    "title": "Amortization Calculator",
+    "category": "finance",
+    "slug": "amortization"
+  },
+  {
+    "title": "Mortgage Payoff Calculator",
+    "category": "finance",
+    "slug": "mortgage-payoff"
+  },
+  {
+    "title": "House Affordability Calculator",
+    "category": "finance",
+    "slug": "house-affordability"
+  },
+  {
+    "title": "Rent Calculator",
+    "category": "finance",
+    "slug": "rent"
+  },
+  {
+    "title": "Debt-to-Income (DTI) Ratio",
+    "category": "finance",
+    "slug": "dti"
+  },
+  {
+    "title": "Real Estate Calculator",
+    "category": "finance",
+    "slug": "real-estate"
+  },
+  {
+    "title": "Refinance Calculator",
+    "category": "finance",
+    "slug": "refinance"
+  },
+  {
+    "title": "Rental Property Calculator",
+    "category": "finance",
+    "slug": "rental-property"
+  },
+  {
+    "title": "APR Calculator",
+    "category": "finance",
+    "slug": "apr"
+  },
+  {
+    "title": "FHA Loan Calculator",
+    "category": "finance",
+    "slug": "fha-loan"
+  },
+  {
+    "title": "VA Mortgage Calculator",
+    "category": "finance",
+    "slug": "va-mortgage"
+  },
+  {
+    "title": "Home Equity Loan Calculator",
+    "category": "finance",
+    "slug": "home-equity"
+  },
+  {
+    "title": "HELOC Calculator",
+    "category": "finance",
+    "slug": "heloc"
+  },
+  {
+    "title": "Down Payment Calculator",
+    "category": "finance",
+    "slug": "down-payment"
+  },
+  {
+    "title": "Rent vs. Buy Calculator",
+    "category": "finance",
+    "slug": "rent-vs-buy"
+  },
+  {
+    "title": "Auto Lease Calculator",
+    "category": "finance",
+    "slug": "auto-lease"
+  },
+  {
+    "title": "Cash Back vs. Low Interest",
+    "category": "finance",
+    "slug": "cash-back-vs-low-interest"
+  },
+  {
+    "title": "Interest Calculator",
+    "category": "finance",
+    "slug": "interest"
+  },
+  {
+    "title": "Investment Calculator",
+    "category": "finance",
+    "slug": "investment"
+  },
+  {
+    "title": "Retirement Calculator",
+    "category": "finance",
+    "slug": "retirement"
+  },
+  {
+    "title": "Pension Calculator",
+    "category": "finance",
+    "slug": "pension"
+  },
+  {
+    "title": "Social Security Calculator",
+    "category": "finance",
+    "slug": "social-security"
+  },
+  {
+    "title": "Annuity Calculator",
+    "category": "finance",
+    "slug": "annuity"
+  },
+  {
+    "title": "Annuity Payout Calculator",
+    "category": "finance",
+    "slug": "annuity-payout"
+  },
+  {
+    "title": "Roth IRA Calculator",
+    "category": "finance",
+    "slug": "roth-ira"
+  },
+  {
+    "title": "IRA Calculator",
+    "category": "finance",
+    "slug": "ira"
+  },
+  {
+    "title": "RMD Calculator",
+    "category": "finance",
+    "slug": "rmd"
+  },
+  {
+    "title": "Income Tax Calculator",
+    "category": "finance",
+    "slug": "income-tax"
+  },
+  {
+    "title": "Salary Calculator",
+    "category": "finance",
+    "slug": "salary"
+  },
+  {
+    "title": "Take-Home Paycheck Calculator",
+    "category": "finance",
+    "slug": "take-home-paycheck"
+  },
+  {
+    "title": "Marriage Tax Calculator",
+    "category": "finance",
+    "slug": "marriage-tax"
+  },
+  {
+    "title": "Estate Tax Calculator",
+    "category": "finance",
+    "slug": "estate-tax"
+  },
+  {
+    "title": "Commission Calculator",
+    "category": "finance",
+    "slug": "commission"
+  },
+  {
+    "title": "Loan Calculator",
+    "category": "finance",
+    "slug": "loan"
+  },
+  {
+    "title": "Credit Card Payoff Calculator",
+    "category": "finance",
+    "slug": "credit-card-payoff"
+  },
+  {
+    "title": "Debt Consolidation Calculator",
+    "category": "finance",
+    "slug": "debt-consolidation"
+  },
+  {
+    "title": "Student Loan Calculator",
+    "category": "finance",
+    "slug": "student-loan"
+  },
+  {
+    "title": "Currency Calculator",
+    "category": "finance",
+    "slug": "currency"
+  },
+  {
+    "title": "Inflation Calculator",
+    "category": "finance",
+    "slug": "inflation"
+  },
+  {
+    "title": "Sales Tax Calculator",
+    "category": "finance",
+    "slug": "sales-tax"
+  },
+  {
+    "title": "Basic Calculator",
+    "category": "math",
+    "slug": "basic"
+  },
+  {
+    "title": "Fraction Calculator",
+    "category": "math",
+    "slug": "fraction"
+  },
+  {
+    "title": "Random Number Generator",
+    "category": "math",
+    "slug": "rng"
+  },
+  {
+    "title": "Percent Error Calculator",
+    "category": "math",
+    "slug": "percent-error"
+  },
+  {
+    "title": "Exponent Calculator",
+    "category": "math",
+    "slug": "exponent"
+  },
+  {
+    "title": "Binary Calculator",
+    "category": "math",
+    "slug": "binary"
+  },
+  {
+    "title": "Hex Calculator",
+    "category": "math",
+    "slug": "hex"
+  },
+  {
+    "title": "Number Sequence Calculator",
+    "category": "math",
+    "slug": "number-sequence"
+  },
+  {
+    "title": "Sample Size Calculator",
+    "category": "math",
+    "slug": "sample-size"
+  },
+  {
+    "title": "Probability Calculator",
+    "category": "math",
+    "slug": "probability"
+  },
+  {
+    "title": "Statistics Calculator",
+    "category": "math",
+    "slug": "statistics"
+  },
+  {
+    "title": "Mean / Median / Mode / Range",
+    "category": "math",
+    "slug": "mean-median-mode"
+  },
+  {
+    "title": "Permutation and Combination",
+    "category": "math",
+    "slug": "permutation-combination"
+  },
+  {
+    "title": "Z-Score Calculator",
+    "category": "math",
+    "slug": "z-score"
+  },
+  {
+    "title": "Confidence Interval Calculator",
+    "category": "math",
+    "slug": "confidence-interval"
+  },
+  {
+    "title": "Standard Deviation Calculator",
+    "category": "math",
+    "slug": "standard-deviation"
+  },
+  {
+    "title": "Triangle Calculator",
+    "category": "math",
+    "slug": "triangle"
+  },
+  {
+    "title": "Volume Calculator",
+    "category": "math",
+    "slug": "volume"
+  },
+  {
+    "title": "Slope Calculator",
+    "category": "math",
+    "slug": "slope"
+  },
+  {
+    "title": "Area Calculator",
+    "category": "math",
+    "slug": "area"
+  },
+  {
+    "title": "Distance Calculator",
+    "category": "math",
+    "slug": "distance"
+  },
+  {
+    "title": "Body Fat Calculator",
+    "category": "health",
+    "slug": "body-fat"
+  },
+  {
+    "title": "BMR Calculator",
+    "category": "health",
+    "slug": "bmr"
+  },
+  {
+    "title": "Ideal Weight Calculator",
+    "category": "health",
+    "slug": "ideal-weight"
+  },
+  {
+    "title": "Lean Body Mass Calculator",
+    "category": "health",
+    "slug": "lean-body-mass"
+  },
+  {
+    "title": "Healthy Weight Calculator",
+    "category": "health",
+    "slug": "healthy-weight"
+  },
+  {
+    "title": "Army Body Fat Calculator",
+    "category": "health",
+    "slug": "army-body-fat"
+  },
+  {
+    "title": "Pace Calculator",
+    "category": "health",
+    "slug": "pace"
+  },
+  {
+    "title": "Mileage Calculator",
+    "category": "other",
+    "slug": "mileage"
+  },
+  {
+    "title": "Time Calculator",
+    "category": "other",
+    "slug": "time"
+  },
+  {
+    "title": "Date Calculator",
+    "category": "other",
+    "slug": "date"
+  },
+  {
+    "title": "Age Calculator",
+    "category": "other",
+    "slug": "age"
+  },
+  {
+    "title": "Concrete / Construction Calculator",
+    "category": "other",
+    "slug": "concrete"
+  },
+  {
+    "title": "401K Calculator",
+    "category": "finance",
+    "slug": "401k"
+  }
+]
