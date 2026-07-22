@@ -8,15 +8,38 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+  structuredData?: string;
 }
 
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
+const siteUrl = 'https://holacalculator.com';
+const canonicalDefault = `${siteUrl}${Astro.url.pathname}`;
 
 const {
-  title = 'Hola Calculator — Zero-Click High Performance SSG Calculators',
-  description = 'Instant zero-click interactive financial, math, and health calculators with real-time state URL sharing.',
+  title = 'Online Calculator — Free Financial, Math & Health Calculators',
+  description = 'Free online calculator suite for finance, math, health & fitness. Get instant results with our Mortgage Calculator, BMI Calculator, Compound Interest Calculator, and 150+ more tools.',
+  keywords = 'online calculator, calculator, free calculator, financial calculator, math calculator, health calculator',
+  canonical = canonicalDefault,
+  ogImage = `${siteUrl}/web-app-manifest-512x512.png`,
+  ogType = 'website',
+  ogImageAlt = 'Hola Calculator — Free Online Calculators',
+  noindex = false,
+  structuredData,
 } = Astro.props;
+
+// Compute hreflang alternates
+const isEsPage = Astro.url.pathname.startsWith('/es');
+const enPath = isEsPage ? Astro.url.pathname.replace(/^\/es/, '') || '/' : Astro.url.pathname;
+const esPath = isEsPage ? Astro.url.pathname : `/es${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`;
+const hreflangEn = `${siteUrl}${enPath}`;
+const hreflangEs = `${siteUrl}${esPath}`;
 ---
 
 <!doctype html>
@@ -24,17 +47,55 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Calculator" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- SEO & Metadata -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Hreflang for multilingual SEO (en / es) -->
+    <link rel="alternate" hreflang="en" href={hreflangEn} />
+    <link rel="alternate" hreflang="es" href={hreflangEs} />
+    <link rel="alternate" hreflang="x-default" href={hreflangEn} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:site_name" content="Hola Calculator" />
+    <meta property="og:locale" content={currentLang === 'es' ? 'es_ES' : 'en_US'} />
+    {currentLang === 'es'
+      ? <meta property="og:locale:alternate" content="en_US" />
+      : <meta property="og:locale:alternate" content="es_ES" />
+    }
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@HolaCalculator" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Theme & App -->
     <meta name="theme-color" content="#171717" />
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="application-name" content="Hola Calculator" />
+    <meta name="author" content="Hola Calculator" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,6 +113,9 @@ const {
         }
       })();
     </script>
+
+    <!-- Structured Data (per-page JSON-LD) -->
+    {structuredData && <Fragment set:html={`<script type="application/ld+json">${structuredData}</script>`} />}
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-ink)] antialiased transition-colors duration-200">
     <Navbar />

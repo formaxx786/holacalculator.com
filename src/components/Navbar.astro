@@ -1,7 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
-import { ui } from '../i18n/ui';
-import { Sun, Moon, Globe, Menu, X, Calculator, TrendingUp, Percent, HeartPulse } from 'lucide-astro';
+import { Sun, Moon, Globe, Menu, X, Calculator } from 'lucide-astro';
 
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
@@ -9,99 +8,88 @@ const t = useTranslations(currentLang);
 
 const currentPath = url.pathname;
 
-const navItems = [
-  { name: t('nav.finance'), path: currentLang === 'en' ? '/finance/' : '/es/finance/', icon: TrendingUp },
-  { name: t('nav.math'), path: currentLang === 'en' ? '/math/' : '/es/math/', icon: Percent },
-  { name: t('nav.health'), path: currentLang === 'en' ? '/health/' : '/es/health/', icon: HeartPulse },
-];
-
 const targetLang = currentLang === 'en' ? 'es' : 'en';
 const langSwitchPath = getLocalizedPath(currentPath, targetLang);
+
+const navLinks = [
+  { name: 'Finance', path: currentLang === 'en' ? '/#section-finance' : '/es/#section-finance', anchor: 'section-finance' },
+  { name: 'Math', path: currentLang === 'en' ? '/#section-math' : '/es/#section-math', anchor: 'section-math' },
+  { name: 'Health', path: currentLang === 'en' ? '/#section-health' : '/es/#section-health', anchor: 'section-health' },
+  { name: 'Other', path: currentLang === 'en' ? '/#section-other' : '/es/#section-other', anchor: 'section-other' },
+];
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md transition-colors duration-200">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<header id="site-header" class="site-header sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] transition-all duration-300">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+
     <!-- Logo & Brand -->
-    <div class="flex items-center space-x-6">
-      <a href={currentLang === 'en' ? '/' : '/es/'} class="group flex items-center space-x-2.5">
-        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-white transition-transform group-hover:scale-105 dark:bg-white dark:text-neutral-900">
-          <Calculator class="h-4 w-4" />
+    <div class="flex items-center gap-5">
+      <a href={currentLang === 'en' ? '/' : '/es/'} class="group flex items-center gap-2.5 shrink-0">
+        <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--text-ink)] text-[var(--bg-canvas)] shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <Calculator class="h-3.5 w-3.5" />
         </div>
-        <div class="flex flex-col">
-          <span class="font-bold tracking-tight text-[var(--text-ink)] text-base leading-tight">
-            Hola <span class="text-blue-600 dark:text-blue-400">Calculator</span>
-          </span>
-          <span class="flex items-center text-[10px] font-mono tracking-wider text-[var(--text-muted)] uppercase">
-            <span class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Zero-Click
-          </span>
-        </div>
+        <span class="font-bold text-sm tracking-tight text-[var(--text-ink)]">
+          Hola <span class="text-blue-500">Calculator</span>
+        </span>
       </a>
 
-      <!-- Category Navigation Links -->
-      <nav class="hidden md:flex items-center space-x-1 pl-4 border-l border-[var(--border-hairline)]">
-        {navItems.map(item => {
-          const isActive = currentPath.startsWith(item.path);
-          return (
-            <a
-              href={item.path}
-              class={`flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium rounded-full transition-colors ${
-                isActive
-                  ? 'bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-white'
-                  : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60'
-              }`}
-            >
-              <item.icon class="h-3.5 w-3.5 opacity-70" />
-              <span>{item.name}</span>
-            </a>
-          );
-        })}
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-0.5 pl-4 border-l border-[var(--border-hairline)]">
+        {navLinks.map(link => (
+          <a
+            href={link.path}
+            class="px-3 py-1.5 text-xs font-medium rounded-lg text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)] transition-all duration-150"
+          >
+            {link.name}
+          </a>
+        ))}
       </nav>
     </div>
 
     <!-- Right Controls -->
-    <div class="flex items-center space-x-2">
-      <!-- Search Button -->
+    <div class="flex items-center gap-1.5">
+
+      <!-- Search Trigger -->
       <button
         id="navbar-search-btn"
         type="button"
         aria-label="Search calculators"
-        class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-[var(--text-muted)] border border-[var(--border-hairline)] rounded-full hover:text-[var(--text-ink)] hover:border-neutral-400 transition-colors bg-[var(--bg-canvas)]"
+        class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-muted)] text-xs font-mono hover:text-[var(--text-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition-all duration-150"
       >
-        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
-        <span>Search</span>
-        <kbd class="text-[9px] px-1 py-0.5 rounded border border-[var(--border-hairline)] text-[var(--text-muted)] leading-none">⌘K</kbd>
+        <span>Search...</span>
+        <kbd class="ml-1 text-[9px] font-sans px-1.5 py-0.5 rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] bg-[var(--bg-canvas)] leading-none">⌘K</kbd>
       </button>
 
       <!-- Language Switcher -->
       <a
         href={langSwitchPath}
-        aria-label="Switch Language"
-        class="flex items-center space-x-1.5 px-2.5 py-1 text-xs font-mono font-medium border border-[var(--border-hairline)] rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors text-[var(--text-body)] hover:text-[var(--text-ink)]"
+        aria-label="Switch language"
+        class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition-all duration-150"
       >
         <Globe class="h-3.5 w-3.5" />
         <span>{currentLang === 'en' ? 'ES' : 'EN'}</span>
       </a>
 
-      <!-- Theme Toggle Button -->
+      <!-- Theme Toggle -->
       <button
         id="theme-toggle"
         type="button"
-        aria-label={t('nav.themeToggle')}
-        class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+        aria-label="Toggle theme"
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition-all duration-150"
       >
-        <Sun class="hidden h-4 w-4 dark:block" />
-        <Moon class="block h-4 w-4 dark:hidden" />
+        <Sun class="hidden h-3.5 w-3.5 dark:block" />
+        <Moon class="block h-3.5 w-3.5 dark:hidden" />
       </button>
 
-      <!-- Mobile Menu Toggle Button -->
+      <!-- Mobile Menu Toggle -->
       <button
         id="mobile-menu-toggle"
         type="button"
-        aria-label="Toggle Navigation Menu"
-        class="flex h-8 w-8 md:hidden items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)]"
+        aria-label="Toggle menu"
+        class="flex h-8 w-8 md:hidden items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-all duration-150"
       >
         <Menu id="menu-icon-open" class="h-4 w-4" />
         <X id="menu-icon-close" class="hidden h-4 w-4" />
@@ -109,31 +97,35 @@ const langSwitchPath = getLocalizedPath(currentPath, targetLang);
     </div>
   </div>
 
-  <!-- Mobile Dropdown Navigation -->
-  <div id="mobile-menu" class="hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 md:hidden">
-    <nav class="flex flex-col space-y-2">
-      {navItems.map(item => (
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 md:hidden">
+    <nav class="flex flex-col gap-0.5">
+      {navLinks.map(link => (
         <a
-          href={item.path}
-          class="flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-lg text-[var(--text-body)] hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          href={link.path}
+          class="flex items-center gap-2 px-3 py-2.5 text-sm font-medium rounded-lg text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)] transition-colors"
         >
-          <item.icon class="h-4 w-4" />
-          <span>{item.name}</span>
+          {link.name}
         </a>
       ))}
+      <div class="mt-2 pt-2 border-t border-[var(--border-hairline)] flex items-center gap-2">
+        <a href={langSwitchPath} class="flex items-center gap-1.5 px-3 py-2 text-sm font-mono text-[var(--text-body)] hover:text-[var(--text-ink)]">
+          <Globe class="h-4 w-4" />
+          {currentLang === 'en' ? 'Español' : 'English'}
+        </a>
+      </div>
     </nav>
   </div>
 </header>
 
 <script>
-  // Theme toggle script
-  const themeToggle = document.getElementById('theme-toggle');
-  themeToggle?.addEventListener('click', () => {
+  // Theme toggle
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
 
-  // Mobile menu toggle script
+  // Mobile menu toggle
   const mobileToggle = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const openIcon = document.getElementById('menu-icon-open');
@@ -144,4 +136,17 @@ const langSwitchPath = getLocalizedPath(currentPath, targetLang);
     openIcon?.classList.toggle('hidden', !isHidden);
     closeIcon?.classList.toggle('hidden', isHidden);
   });
+
+  // Header shadow on scroll
+  const header = document.getElementById('site-header');
+  const updateHeader = () => {
+    if (!header) return;
+    if (window.scrollY > 4) {
+      header.style.boxShadow = '0 1px 16px rgba(0,0,0,0.06)';
+    } else {
+      header.style.boxShadow = 'none';
+    }
+  };
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
 </script>

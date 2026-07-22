@@ -2,83 +2,215 @@
 import Layout from '../../layouts/Layout.astro';
 import CalculatorForm from '../../components/CalculatorForm.astro';
 
-const gpaInputs = [
-  { id: 'c1Credits', label: 'Course 1 Credits', type: 'number' as const, min: 1, max: 6, defaultValue: 3 },
-  { id: 'c1Grade', label: 'Course 1 Grade', type: 'select' as const, defaultValue: 4.0, options: [
-    { label: 'A (4.0)', value: 4.0 },
-    { label: 'A- (3.7)', value: 3.7 },
-    { label: 'B+ (3.3)', value: 3.3 },
-    { label: 'B (3.0)', value: 3.0 },
-    { label: 'B- (2.7)', value: 2.7 },
-    { label: 'C+ (2.3)', value: 2.3 },
-    { label: 'C (2.0)', value: 2.0 },
-    { label: 'D (1.0)', value: 1.0 },
-    { label: 'F (0.0)', value: 0.0 },
-  ]},
-  { id: 'c2Credits', label: 'Course 2 Credits', type: 'number' as const, min: 1, max: 6, defaultValue: 4 },
-  { id: 'c2Grade', label: 'Course 2 Grade', type: 'select' as const, defaultValue: 3.7, options: [
-    { label: 'A (4.0)', value: 4.0 },
-    { label: 'A- (3.7)', value: 3.7 },
-    { label: 'B+ (3.3)', value: 3.3 },
-    { label: 'B (3.0)', value: 3.0 },
-    { label: 'B- (2.7)', value: 2.7 },
-    { label: 'C+ (2.3)', value: 2.3 },
-    { label: 'C (2.0)', value: 2.0 },
-    { label: 'D (1.0)', value: 1.0 },
-    { label: 'F (0.0)', value: 0.0 },
-  ]},
-  { id: 'c3Credits', label: 'Course 3 Credits', type: 'number' as const, min: 1, max: 6, defaultValue: 3 },
-  { id: 'c3Grade', label: 'Course 3 Grade', type: 'select' as const, defaultValue: 3.3, options: [
-    { label: 'A (4.0)', value: 4.0 },
-    { label: 'A- (3.7)', value: 3.7 },
-    { label: 'B+ (3.3)', value: 3.3 },
-    { label: 'B (3.0)', value: 3.0 },
-    { label: 'B- (2.7)', value: 2.7 },
-    { label: 'C+ (2.3)', value: 2.3 },
-    { label: 'C (2.0)', value: 2.0 },
-    { label: 'D (1.0)', value: 1.0 },
-    { label: 'F (0.0)', value: 0.0 },
-  ]},
+// GPA inputs using correct `default` key (not `defaultValue`)
+// CalculatorForm reads `input.default`, not `input.defaultValue`
+const gradeOptions = [
+  { label: 'A  (4.0)', value: 4.0 },
+  { label: 'A- (3.7)', value: 3.7 },
+  { label: 'B+ (3.3)', value: 3.3 },
+  { label: 'B  (3.0)', value: 3.0 },
+  { label: 'B- (2.7)', value: 2.7 },
+  { label: 'C+ (2.3)', value: 2.3 },
+  { label: 'C  (2.0)', value: 2.0 },
+  { label: 'C- (1.7)', value: 1.7 },
+  { label: 'D+ (1.3)', value: 1.3 },
+  { label: 'D  (1.0)', value: 1.0 },
+  { label: 'F  (0.0)', value: 0.0 },
 ];
 
-const gpaOutputs = [
-  { id: 'gpa', label: 'Grade Point Average (GPA)', highlight: true, color: 'text-amber-500' },
-  { id: 'totalCredits', label: 'Total Credits', color: 'text-[var(--text-ink)]' },
-  { id: 'totalGradePoints', label: 'Total Grade Points', color: 'text-emerald-500' },
+const gpaInputs = [
+  // Course 1
+  { id: 'c1cr', label: 'Course 1 — Credits', type: 'number' as const, min: 1, max: 6, step: 1, default: 3 },
+  { id: 'c1gr', label: 'Course 1 — Grade', type: 'select' as const, default: 4.0, options: gradeOptions },
+  // Course 2
+  { id: 'c2cr', label: 'Course 2 — Credits', type: 'number' as const, min: 1, max: 6, step: 1, default: 4 },
+  { id: 'c2gr', label: 'Course 2 — Grade', type: 'select' as const, default: 3.7, options: gradeOptions },
+  // Course 3
+  { id: 'c3cr', label: 'Course 3 — Credits', type: 'number' as const, min: 1, max: 6, step: 1, default: 3 },
+  { id: 'c3gr', label: 'Course 3 — Grade', type: 'select' as const, default: 3.3, options: gradeOptions },
+  // Course 4
+  { id: 'c4cr', label: 'Course 4 — Credits', type: 'number' as const, min: 0, max: 6, step: 1, default: 3 },
+  { id: 'c4gr', label: 'Course 4 — Grade', type: 'select' as const, default: 3.0, options: gradeOptions },
+  // Course 5
+  { id: 'c5cr', label: 'Course 5 — Credits (0 to skip)', type: 'number' as const, min: 0, max: 6, step: 1, default: 0 },
+  { id: 'c5gr', label: 'Course 5 — Grade', type: 'select' as const, default: 3.0, options: gradeOptions },
 ];
+
+// Calculate initial result server-side with the default values
+function calcGPA(inputs: typeof gpaInputs) {
+  const courses = [
+    { cr: 3, gr: 4.0 },
+    { cr: 4, gr: 3.7 },
+    { cr: 3, gr: 3.3 },
+    { cr: 3, gr: 3.0 },
+    { cr: 0, gr: 3.0 },
+  ];
+  const totalCr = courses.reduce((s, c) => s + c.cr, 0);
+  const totalPts = courses.reduce((s, c) => s + c.cr * c.gr, 0);
+  const gpa = totalCr > 0 ? totalPts / totalCr : 0;
+  const letter = gpa >= 3.7 ? 'A' : gpa >= 3.3 ? 'A-/B+' : gpa >= 3.0 ? 'B' : gpa >= 2.7 ? 'B-' : gpa >= 2.0 ? 'C' : 'Below C';
+  return `GPA: ${gpa.toFixed(2)}\nTotal Credits: ${totalCr} credits\nTotal Grade Points: ${totalPts.toFixed(1)}\nLetter Equivalent: ${letter}`;
+}
+
+const initialResult = calcGPA(gpaInputs);
 ---
 
-<Layout title="GPA Calculator — Hola Calculator" description="Zero-click Grade Point Average (GPA) calculator with real-time reactive course point calculations.">
+<Layout
+  title="GPA Calculator — Hola Calculator"
+  description="Calculate your semester or cumulative GPA instantly. Enter up to 5 courses with grades and credits for a real-time GPA result."
+>
   <CalculatorForm
-    title="Grade / GPA Calculator"
-    subtitle="Calculate your semester or cumulative GPA instantly in real-time as you select course grades and credits."
-    category="Other / General Utilities"
-    calculatorId="gpa-calc"
+    title="GPA Calculator"
+    subtitle="Enter your courses with credit hours and letter grades to calculate your semester GPA instantly."
+    category="other"
+    calculatorId="gpa-custom"
     inputs={gpaInputs}
-    outputs={gpaOutputs}
+    outputs={[]}
+    initialResult={initialResult}
   />
 </Layout>
 
 <script>
-  document.addEventListener('calc-update', (e: any) => {
-    const detail = e.detail;
-    const c1Cr = detail.c1Credits || 0;
-    const c1Gr = parseFloat(detail.c1Grade) || 0;
-    const c2Cr = detail.c2Credits || 0;
-    const c2Gr = parseFloat(detail.c2Grade) || 0;
-    const c3Cr = detail.c3Credits || 0;
-    const c3Gr = parseFloat(detail.c3Grade) || 0;
+  // The standard CalculatorForm engine works via calcDef.calculate().
+  // Since gpa-custom is not in the registry, we wire up the calculation here
+  // using the same pattern the engine uses: listen for input/change events.
 
-    const totalCr = c1Cr + c2Cr + c3Cr;
-    const totalPts = (c1Cr * c1Gr) + (c2Cr * c2Gr) + (c3Cr * c3Gr);
-    const gpa = totalCr > 0 ? (totalPts / totalCr) : 0;
+  function gradeLabel(val: number): string {
+    if (val >= 3.85) return 'A';
+    if (val >= 3.5)  return 'A-';
+    if (val >= 3.15) return 'B+';
+    if (val >= 2.85) return 'B';
+    if (val >= 2.5)  return 'B-';
+    if (val >= 2.15) return 'C+';
+    if (val >= 1.85) return 'C';
+    if (val >= 1.5)  return 'C-';
+    if (val >= 1.15) return 'D+';
+    if (val >= 0.5)  return 'D';
+    return 'F';
+  }
 
-    const outGpa = document.getElementById('gpa-calc-out-gpa');
-    const outCr = document.getElementById('gpa-calc-out-totalCredits');
-    const outPts = document.getElementById('gpa-calc-out-totalGradePoints');
+  function parseResultText(raw: string) {
+    return raw.split('\n').map((line) => {
+      const idx = line.indexOf(':');
+      if (idx === -1) return { kind: 'caption', label: '', value: line };
+      return {
+        kind: idx > 0 ? 'primary' : 'caption',
+        label: line.slice(0, idx).trim(),
+        value: line.slice(idx + 1).trim(),
+      };
+    });
+  }
 
-    if (outGpa) outGpa.textContent = gpa.toFixed(2);
-    if (outCr) outCr.textContent = String(totalCr);
-    if (outPts) outPts.textContent = totalPts.toFixed(1);
-  });
+  function renderResult(resultDisplay: HTMLElement, text: string) {
+    const lines = parseResultText(text);
+    const primary = lines[0];
+    const secondary = lines.slice(1);
+
+    resultDisplay.innerHTML = `
+      <div class="flex flex-col items-center w-full gap-3">
+        <div class="text-center">
+          <p class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] mb-1">${primary.label}</p>
+          <p class="text-5xl sm:text-6xl font-extrabold tracking-tight text-amber-500 font-mono-numbers leading-none">${primary.value}</p>
+        </div>
+        ${secondary.length > 0 ? `
+          <div class="flex flex-wrap justify-center gap-2 mt-2">
+            ${secondary.map(l => `
+              <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-soft)] px-4 py-2 text-center min-w-[100px]">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-0.5">${l.label}</p>
+                <p class="text-sm font-bold text-[var(--text-ink)]">${l.value}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+    resultDisplay.classList.add('result-updated');
+    setTimeout(() => resultDisplay.classList.remove('result-updated'), 400);
+  }
+
+  function initGPA() {
+    const root = document.querySelector('[data-calc-id="gpa-custom"]');
+    if (!root) return;
+
+    const resultDisplay = document.getElementById('result-gpa-custom');
+    if (!resultDisplay) return;
+
+    function getField(id: string): number {
+      const el = root!.querySelector(`[data-field="${id}"]`) as HTMLInputElement | HTMLSelectElement | null;
+      return el ? parseFloat(el.value) || 0 : 0;
+    }
+
+    function calculate() {
+      const courses = [
+        { cr: getField('c1cr'), gr: getField('c1gr') },
+        { cr: getField('c2cr'), gr: getField('c2gr') },
+        { cr: getField('c3cr'), gr: getField('c3gr') },
+        { cr: getField('c4cr'), gr: getField('c4gr') },
+        { cr: getField('c5cr'), gr: getField('c5gr') },
+      ].filter(c => c.cr > 0);
+
+      if (courses.length === 0) {
+        renderResult(resultDisplay!, 'GPA: 0.00\nTotal Credits: 0 credits\nTotal Grade Points: 0.0\nLetter Equivalent: N/A');
+        return;
+      }
+
+      const totalCr = courses.reduce((s, c) => s + c.cr, 0);
+      const totalPts = courses.reduce((s, c) => s + c.cr * c.gr, 0);
+      const gpa = totalPts / totalCr;
+      const letter = gradeLabel(gpa);
+
+      const resultText = `GPA: ${gpa.toFixed(2)}\nTotal Credits: ${totalCr} credits\nTotal Grade Points: ${totalPts.toFixed(1)}\nLetter Equivalent: ${letter}`;
+      renderResult(resultDisplay!, resultText);
+
+      // Save to history
+      try {
+        const key = 'calc-history-gpa-custom';
+        const existing = JSON.parse(localStorage.getItem(key) ?? '[]');
+        const entry = { timestamp: Date.now(), inputs: { gpa: gpa.toFixed(2) }, result: resultText };
+        localStorage.setItem(key, JSON.stringify([entry, ...existing.slice(0, 4)]));
+      } catch (_) {}
+    }
+
+    // Attach listeners to all inputs
+    root.querySelectorAll('.calc-input-num').forEach((el) => {
+      el.addEventListener('input', calculate);
+      // Sync range slider if present
+      const field = (el as HTMLElement).getAttribute('data-field');
+      const range = root!.querySelector(`#gpa-custom-${field}-range`) as HTMLInputElement | null;
+      if (range) {
+        range.addEventListener('input', () => {
+          (el as HTMLInputElement).value = range.value;
+          calculate();
+        });
+        el.addEventListener('input', () => { range.value = (el as HTMLInputElement).value; });
+      }
+    });
+    root.querySelectorAll('.calc-input-select').forEach((el) => {
+      el.addEventListener('change', calculate);
+    });
+
+    // Reset button
+    root.querySelector('.calc-reset-btn')?.addEventListener('click', () => {
+      root!.querySelectorAll<HTMLInputElement>('.calc-input-num').forEach(el => {
+        el.value = el.defaultValue;
+        const field = el.getAttribute('data-field');
+        const range = root!.querySelector(`#gpa-custom-${field}-range`) as HTMLInputElement | null;
+        if (range) range.value = el.defaultValue;
+      });
+      root!.querySelectorAll<HTMLSelectElement>('.calc-input-select').forEach(el => {
+        el.selectedIndex = 0;
+      });
+      calculate();
+    });
+
+    // Run on load
+    calculate();
+  }
+
+  // Run after DOM is ready (Astro may have already fired DOMContentLoaded)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGPA);
+  } else {
+    initGPA();
+  }
 </script>

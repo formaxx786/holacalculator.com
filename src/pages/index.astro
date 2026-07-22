@@ -2,88 +2,128 @@
 import Layout from '../layouts/Layout.astro';
 import StandardCalculator from '../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench } from 'lucide-astro';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, ArrowRight } from 'lucide-astro';
 
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
 const t = useTranslations(currentLang);
 
-// Popular search chip shortcuts
 const popularChips = [
   { name: 'Mortgage', path: '/finance/mortgage/' },
+  { name: 'Currency', path: '/finance/currency/' },
   { name: 'Compound Interest', path: '/finance/compound-interest/' },
   { name: 'Percentage', path: '/math/percentage/' },
-  { name: 'BMI Calculator', path: '/health/bmi/' },
+  { name: 'BMI', path: '/health/bmi/' },
   { name: 'Auto Loan', path: '/finance/auto-loan/' },
-  { name: 'Calorie Burn', path: '/health/calorie/' },
-  { name: 'GPA Calculator', path: '/other/gpa/' },
+  { name: 'GPA', path: '/other/gpa/' },
   { name: 'Scientific', path: '/math/scientific/' },
+  { name: 'Retirement', path: '/finance/retirement/' },
+  { name: 'Body Fat', path: '/health/body-fat/' },
 ];
 
-// 4 Category Data Trees
 const financialCategories = [
   {
     subcategory: 'Real Estate & Mortgages',
     tools: [
-      { name: 'Mortgage Calculator', path: '/finance/mortgage/', active: true },
+      { name: 'Mortgage Calculator', path: '/finance/mortgage/' },
       { name: 'Amortization Calculator', path: '/finance/amortization/' },
-      { name: 'Mortgage Payoff Calculator', path: '/finance/mortgage-payoff/' },
-      { name: 'House Affordability Calculator', path: '/finance/house-affordability/' },
+      { name: 'Mortgage Payoff', path: '/finance/mortgage-payoff/' },
+      { name: 'House Affordability', path: '/finance/house-affordability/' },
       { name: 'Rent Calculator', path: '/finance/rent/' },
-      { name: 'Debt-to-Income (DTI) Ratio', path: '/finance/dti/' },
-      { name: 'Real Estate Calculator', path: '/finance/real-estate/' },
-      { name: 'Refinance Calculator', path: '/finance/refinance/' },
-      { name: 'Rental Property Calculator', path: '/finance/rental-property/' },
+      { name: 'DTI Ratio', path: '/finance/dti/' },
+      { name: 'Real Estate', path: '/finance/real-estate/' },
+      { name: 'Refinance', path: '/finance/refinance/' },
+      { name: 'Rental Property', path: '/finance/rental-property/' },
       { name: 'APR Calculator', path: '/finance/apr/' },
-      { name: 'FHA Loan Calculator', path: '/finance/fha-loan/' },
-      { name: 'VA Mortgage Calculator', path: '/finance/va-mortgage/' },
-      { name: 'Home Equity Loan Calculator', path: '/finance/home-equity/' },
-      { name: 'HELOC Calculator', path: '/finance/heloc/' },
-      { name: 'Down Payment Calculator', path: '/finance/down-payment/' },
-      { name: 'Rent vs. Buy Calculator', path: '/finance/rent-vs-buy/' },
+      { name: 'FHA Loan', path: '/finance/fha-loan/' },
+      { name: 'VA Mortgage', path: '/finance/va-mortgage/' },
+      { name: 'Home Equity Loan', path: '/finance/home-equity/' },
+      { name: 'HELOC', path: '/finance/heloc/' },
+      { name: 'Down Payment', path: '/finance/down-payment/' },
+      { name: 'Rent vs. Buy', path: '/finance/rent-vs-buy/' },
+      { name: 'Mortgage UK', path: '/finance/mortgage-uk/' },
+      { name: 'Canadian Mortgage', path: '/finance/canadian-mortgage/' },
     ]
   },
   {
-    subcategory: 'Auto Loans & Leases',
+    subcategory: 'Auto, Boat & Leasing',
     tools: [
-      { name: 'Auto Loan Calculator', path: '/finance/auto-loan/' },
-      { name: 'Auto Lease Calculator', path: '/finance/auto-lease/' },
+      { name: 'Auto Loan', path: '/finance/auto-loan/' },
+      { name: 'Auto Lease', path: '/finance/auto-lease/' },
+      { name: 'Boat Loan', path: '/finance/boat-loan/' },
+      { name: 'Lease Calculator', path: '/finance/lease/' },
       { name: 'Cash Back vs. Low Interest', path: '/finance/cash-back-vs-low-interest/' },
     ]
   },
   {
     subcategory: 'Investment & Retirement',
     tools: [
-      { name: 'Compound Interest Calculator', path: '/finance/compound-interest/', active: true },
+      { name: 'Compound Interest', path: '/finance/compound-interest/' },
+      { name: 'Simple Interest', path: '/finance/simple-interest/' },
       { name: 'Interest Calculator', path: '/finance/interest/' },
+      { name: 'Interest Rate', path: '/finance/interest-rate/' },
       { name: 'Investment Calculator', path: '/finance/investment/' },
       { name: 'Retirement Calculator', path: '/finance/retirement/' },
       { name: '401K Calculator', path: '/finance/401k/' },
       { name: 'Pension Calculator', path: '/finance/pension/' },
-      { name: 'Social Security Calculator', path: '/finance/social-security/' },
+      { name: 'Social Security', path: '/finance/social-security/' },
       { name: 'Annuity Calculator', path: '/finance/annuity/' },
-      { name: 'Annuity Payout Calculator', path: '/finance/annuity-payout/' },
-      { name: 'Roth IRA Calculator', path: '/finance/roth-ira/' },
+      { name: 'Annuity Payout', path: '/finance/annuity-payout/' },
+      { name: 'Roth IRA', path: '/finance/roth-ira/' },
       { name: 'IRA Calculator', path: '/finance/ira/' },
       { name: 'RMD Calculator', path: '/finance/rmd/' },
+      { name: 'Savings Calculator', path: '/finance/savings/' },
+      { name: 'CD Calculator', path: '/finance/cd/' },
+      { name: 'Mutual Fund', path: '/finance/mutual-fund/' },
+      { name: 'Average Return', path: '/finance/average-return/' },
+      { name: 'Future Value', path: '/finance/future-value/' },
+      { name: 'Present Value', path: '/finance/present-value/' },
+      { name: 'ROI Calculator', path: '/finance/roi/' },
+      { name: 'IRR Calculator', path: '/finance/irr/' },
+      { name: 'Payback Period', path: '/finance/payback-period/' },
+      { name: 'Finance Calculator', path: '/finance/finance/' },
     ]
   },
   {
     subcategory: 'Tax, Debt & Salary',
     tools: [
-      { name: 'Income Tax Calculator', path: '/finance/income-tax/' },
+      { name: 'Income Tax', path: '/finance/income-tax/' },
       { name: 'Salary Calculator', path: '/finance/salary/' },
-      { name: 'Take-Home Paycheck Calculator', path: '/finance/take-home-paycheck/' },
-      { name: 'Marriage Tax Calculator', path: '/finance/marriage-tax/' },
-      { name: 'Estate Tax Calculator', path: '/finance/estate-tax/' },
-      { name: 'Commission Calculator', path: '/finance/commission/' },
+      { name: 'Take-Home Paycheck', path: '/finance/take-home-paycheck/' },
+      { name: 'Marriage Tax', path: '/finance/marriage-tax/' },
+      { name: 'Estate Tax', path: '/finance/estate-tax/' },
+      { name: 'Commission', path: '/finance/commission/' },
+      { name: 'Sales Tax', path: '/finance/sales-tax/' },
+      { name: 'VAT Calculator', path: '/finance/vat/' },
+    ]
+  },
+  {
+    subcategory: 'Loans & Credit',
+    tools: [
       { name: 'Loan Calculator', path: '/finance/loan/' },
-      { name: 'Credit Card Payoff Calculator', path: '/finance/credit-card-payoff/' },
-      { name: 'Debt Consolidation Calculator', path: '/finance/debt-consolidation/' },
-      { name: 'Student Loan Calculator', path: '/finance/student-loan/' },
-      { name: 'Currency Calculator', path: '/finance/currency/' },
+      { name: 'Personal Loan', path: '/finance/personal-loan/' },
+      { name: 'Business Loan', path: '/finance/business-loan/' },
+      { name: 'Payment Calculator', path: '/finance/payment/' },
+      { name: 'Repayment Calculator', path: '/finance/repayment/' },
+      { name: 'Credit Card Calculator', path: '/finance/credit-card/' },
+      { name: 'Credit Card Payoff', path: '/finance/credit-card-payoff/' },
+      { name: 'Debt Consolidation', path: '/finance/debt-consolidation/' },
+      { name: 'Debt Payoff', path: '/finance/debt-payoff/' },
+      { name: 'Student Loan', path: '/finance/student-loan/' },
+    ]
+  },
+  {
+    subcategory: 'Budget, Currency & Other',
+    tools: [
+      { name: 'Budget Calculator', path: '/finance/budget/' },
+      { name: 'Currency Converter', path: '/finance/currency/' },
       { name: 'Inflation Calculator', path: '/finance/inflation/' },
-      { name: 'Sales Tax Calculator', path: '/finance/sales-tax/' },
+      { name: 'Discount Calculator', path: '/finance/discount/' },
+      { name: 'Percent Off', path: '/finance/percent-off/' },
+      { name: 'Margin Calculator', path: '/finance/margin/' },
+      { name: 'Depreciation', path: '/finance/depreciation/' },
+      { name: 'Bond Calculator', path: '/finance/bond/' },
+      { name: 'College Cost', path: '/finance/college-cost/' },
     ]
   }
 ];
@@ -93,130 +133,210 @@ const mathCategories = [
     subcategory: 'Standard Math',
     tools: [
       { name: 'Basic Calculator', path: '/math/basic/' },
-      { name: 'Scientific Calculator', path: '/math/scientific/' },
+      { name: 'Scientific', path: '/math/scientific/' },
       { name: 'Fraction Calculator', path: '/math/fraction/' },
-      { name: 'Percentage Calculator', path: '/math/percentage/', active: true },
-      { name: 'Random Number Generator', path: '/math/rng/' },
-      { name: 'Percent Error Calculator', path: '/math/percent-error/' },
-      { name: 'Exponent Calculator', path: '/math/exponent/' },
-      { name: 'Binary Calculator', path: '/math/binary/' },
-      { name: 'Hex Calculator', path: '/math/hex/' },
-      { name: 'Number Sequence Calculator', path: '/math/number-sequence/' },
+      { name: 'Percentage', path: '/math/percentage/' },
+      { name: 'Average Calculator', path: '/math/average/' },
+      { name: 'Ratio Calculator', path: '/math/ratio/' },
+      { name: 'Random Number', path: '/math/rng/' },
+      { name: 'Percent Error', path: '/math/percent-error/' },
+      { name: 'Exponent', path: '/math/exponent/' },
+      { name: 'Root Calculator', path: '/math/root/' },
+      { name: 'Log Calculator', path: '/math/log/' },
+      { name: 'Rounding Calculator', path: '/math/rounding/' },
+      { name: 'Long Division', path: '/math/long-division/' },
+      { name: 'Big Number', path: '/math/big-number/' },
+    ]
+  },
+  {
+    subcategory: 'Number Theory',
+    tools: [
+      { name: 'Factor Calculator', path: '/math/factor/' },
+      { name: 'Prime Factorization', path: '/math/prime-factorization/' },
+      { name: 'GCF Calculator', path: '/math/gcf/' },
+      { name: 'LCM Calculator', path: '/math/lcm/' },
+      { name: 'Common Factor', path: '/math/common-factor/' },
+      { name: 'Binary', path: '/math/binary/' },
+      { name: 'Hex Converter', path: '/math/hex/' },
+      { name: 'Scientific Notation', path: '/math/scientific-notation/' },
+      { name: 'Number Sequence', path: '/math/number-sequence/' },
+      { name: 'Half-Life', path: '/math/half-life/' },
     ]
   },
   {
     subcategory: 'Statistics',
     tools: [
-      { name: 'Sample Size Calculator', path: '/math/sample-size/' },
-      { name: 'Probability Calculator', path: '/math/probability/' },
+      { name: 'Sample Size', path: '/math/sample-size/' },
+      { name: 'Probability', path: '/math/probability/' },
       { name: 'Statistics Calculator', path: '/math/statistics/' },
-      { name: 'Mean / Median / Mode / Range', path: '/math/mean-median-mode/' },
-      { name: 'Permutation and Combination', path: '/math/permutation-combination/' },
-      { name: 'Z-Score Calculator', path: '/math/z-score/' },
-      { name: 'Confidence Interval Calculator', path: '/math/confidence-interval/' },
-      { name: 'Standard Deviation Calculator', path: '/math/standard-deviation/' },
+      { name: 'Mean / Median / Mode', path: '/math/mean-median-mode/' },
+      { name: 'Permutation & Combination', path: '/math/permutation-combination/' },
+      { name: 'Z-Score', path: '/math/z-score/' },
+      { name: 'Confidence Interval', path: '/math/confidence-interval/' },
+      { name: 'Standard Deviation', path: '/math/standard-deviation/' },
+      { name: 'P-Value', path: '/math/p-value/' },
+      { name: 'Matrix Calculator', path: '/math/matrix/' },
     ]
   },
   {
     subcategory: 'Geometry',
     tools: [
       { name: 'Triangle Calculator', path: '/math/triangle/' },
+      { name: 'Right Triangle', path: '/math/right-triangle/' },
+      { name: 'Pythagorean Theorem', path: '/math/pythagorean/' },
+      { name: 'Circle Calculator', path: '/math/circle/' },
       { name: 'Volume Calculator', path: '/math/volume/' },
-      { name: 'Slope Calculator', path: '/math/slope/' },
       { name: 'Area Calculator', path: '/math/area/' },
+      { name: 'Surface Area', path: '/math/surface-area/' },
+      { name: 'Slope Calculator', path: '/math/slope/' },
       { name: 'Distance Calculator', path: '/math/distance/' },
+      { name: 'Quadratic Formula', path: '/math/quadratic/' },
     ]
   }
 ];
 
 const healthCategories = [
   {
-    subcategory: 'Body Metrics & Composition',
+    subcategory: 'Body Metrics',
     tools: [
-      { name: 'Body Mass Index (BMI)', path: '/health/bmi/', active: true },
-      { name: 'Calorie Calculator', path: '/health/calorie/' },
+      { name: 'BMI Calculator', path: '/health/bmi/' },
+      { name: 'Anorexic BMI', path: '/health/anorexic-bmi/' },
+      { name: 'Overweight Check', path: '/health/overweight/' },
       { name: 'Body Fat Calculator', path: '/health/body-fat/' },
+      { name: 'Body Type Calculator', path: '/health/body-type/' },
+      { name: 'Body Surface Area', path: '/health/body-surface-area/' },
       { name: 'BMR Calculator', path: '/health/bmr/' },
-      { name: 'Ideal Weight Calculator', path: '/health/ideal-weight/' },
-      { name: 'Lean Body Mass Calculator', path: '/health/lean-body-mass/' },
-      { name: 'Healthy Weight Calculator', path: '/health/healthy-weight/' },
-      { name: 'Army Body Fat Calculator', path: '/health/army-body-fat/' },
+      { name: 'TDEE Calculator', path: '/health/tdee/' },
+      { name: 'Ideal Weight', path: '/health/ideal-weight/' },
+      { name: 'Lean Body Mass', path: '/health/lean-body-mass/' },
+      { name: 'Healthy Weight', path: '/health/healthy-weight/' },
+      { name: 'Army Body Fat', path: '/health/army-body-fat/' },
     ]
   },
   {
-    subcategory: 'Fitness & Sports',
+    subcategory: 'Nutrition',
+    tools: [
+      { name: 'Calorie Calculator', path: '/health/calorie/' },
+      { name: 'Calories Burned', path: '/health/calories-burned/' },
+      { name: 'Macro Calculator', path: '/health/macro/' },
+      { name: 'Protein Calculator', path: '/health/protein/' },
+      { name: 'Carbohydrate Calculator', path: '/health/carbohydrate/' },
+      { name: 'Fat Intake Calculator', path: '/health/fat-intake/' },
+      { name: 'Weight Watcher Points', path: '/health/weight-watcher-points/' },
+    ]
+  },
+  {
+    subcategory: 'Fitness',
     tools: [
       { name: 'Pace Calculator', path: '/health/pace/' },
+      { name: 'One Rep Max (1RM)', path: '/health/one-rep-max/' },
+      { name: 'Target Heart Rate', path: '/health/target-heart-rate/' },
+      { name: 'BAC Calculator', path: '/health/bac/' },
+      { name: 'GFR Calculator', path: '/health/gfr/' },
+    ]
+  },
+  {
+    subcategory: 'Pregnancy & Fertility',
+    tools: [
+      { name: 'Pregnancy Calculator', path: '/health/pregnancy/' },
+      { name: 'Due Date Calculator', path: '/health/due-date/' },
+      { name: 'Conception Calculator', path: '/health/conception/' },
+      { name: 'Pregnancy Conception', path: '/health/pregnancy-conception/' },
+      { name: 'Pregnancy Weight Gain', path: '/health/pregnancy-weight-gain/' },
+      { name: 'Ovulation Calculator', path: '/health/ovulation/' },
+      { name: 'Period Calculator', path: '/health/period/' },
     ]
   }
 ];
 
 const otherCategories = [
   {
-    subcategory: 'Other / General Utilities',
+    subcategory: 'Date & Time',
     tools: [
-      { name: 'Grade / GPA Calculator', path: '/other/gpa/' },
-      { name: 'Mileage Calculator', path: '/other/mileage/' },
-      { name: 'Time Calculator', path: '/other/time/' },
       { name: 'Date Calculator', path: '/other/date/' },
       { name: 'Age Calculator', path: '/other/age/' },
-      { name: 'Concrete / Construction Calculator', path: '/other/concrete/' },
+      { name: 'Day Counter', path: '/other/day-counter/' },
+      { name: 'Day of the Week', path: '/other/day-of-week/' },
+      { name: 'Time Calculator', path: '/other/time/' },
+      { name: 'Time Duration', path: '/other/time-duration/' },
+      { name: 'Time Card', path: '/other/time-card/' },
+      { name: 'Time Zone', path: '/other/time-zone/' },
+      { name: 'Hours Calculator', path: '/other/hours/' },
+    ]
+  },
+  {
+    subcategory: 'Construction',
+    tools: [
+      { name: 'Concrete Calculator', path: '/other/concrete/' },
+      { name: 'Roofing Calculator', path: '/other/roofing/' },
+      { name: 'Square Footage', path: '/other/square-footage/' },
+      { name: 'Stair Calculator', path: '/other/stair/' },
+      { name: 'Tile Calculator', path: '/other/tile/' },
+      { name: 'BTU Calculator', path: '/other/btu/' },
+    ]
+  },
+  {
+    subcategory: 'General Utilities',
+    tools: [
+      { name: 'GPA Calculator', path: '/other/gpa/' },
+      { name: 'Mileage Calculator', path: '/other/mileage/' },
     ]
   }
 ];
 ---
 
-<Layout title="Hola Calculator — Free Online Calculators" description="Comprehensive free online calculators for finance, math, fitness, health, and general tools. Immediate zero-click results.">
-  <!-- Hero Section: Utility Centerpiece -->
-  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8 sm:py-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        
-        <!-- Left / Top Centerpiece: Standard Calculator Widget (5 cols) -->
-        <div class="lg:col-span-5 w-full">
-          <div class="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2">
-            <Calculator class="h-4 w-4 text-blue-500" />
-            <span>Interactive Calculator</span>
-          </div>
+<Layout
+  title="Online Calculator — Free Financial, Math, Health & General Calculators"
+  description="Free online calculator for finance, math, health & general use. Instant results with our Mortgage Calculator, BMI Calculator, Compound Interest Calculator, 401K, Loan, Tax, and 150+ more tools. No sign-up needed."
+  keywords="online calculator, calculator, 401K Calculator, Amortization Calculator, Annuity Calculator, APR Calculator, Auto Loan Calculator, BMI Calculator, Mortgage Calculator, Compound Interest Calculator, Income Tax Calculator, Retirement Calculator, Loan Calculator, Percentage Calculator, Scientific Calculator, Body Fat Calculator, Calorie Calculator, Savings Calculator, Investment Calculator, Currency Calculator, Date Calculator, Age Calculator"
+  canonical="https://holacalculator.com/"
+>
+
+  <!-- Hero Section -->
+  <section class="relative border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] hero-mesh-bg overflow-hidden">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+
+        <!-- Left: Standard Calculator Widget -->
+        <div class="lg:col-span-5 w-full fade-in">
           <StandardCalculator />
         </div>
 
-        <!-- Right / Secondary Panel: Search & Popular Tools (7 cols) -->
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+        <!-- Right: Search & Popular Tools -->
+        <div class="lg:col-span-7 flex flex-col gap-6 fade-in" style="animation-delay: 0.08s">
+          <div class="space-y-2">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-ink)] leading-tight">
               Free Online Calculators
             </h1>
-            <p class="text-sm text-[var(--text-body)] leading-relaxed">
-              Fast, zero-backend calculation tools with real-time reactive updates, interactive sliders, and shareable links.
+            <p class="text-sm text-[var(--text-body)] leading-relaxed max-w-md">
+              Finance, math, health and more — real-time results, no signup required.
             </p>
           </div>
 
           <!-- Search Bar -->
-          <div class="relative w-full">
-            <div class="relative flex items-center">
-              <Search class="absolute left-4 h-5 w-5 text-[var(--text-muted)] pointer-events-none" />
+          <div class="relative search-glow rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm transition-all duration-200">
+            <div class="flex items-center px-4">
+              <Search class="h-4 w-4 text-[var(--text-muted)] shrink-0" />
               <input
                 type="text"
                 id="global-search-input"
-                placeholder="Search for a calculator (e.g. Mortgage, BMI, Percentage, GPA)..."
-                class="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] pl-12 pr-4 py-3.5 text-base text-[var(--text-ink)] shadow-xs focus:border-blue-500 focus:outline-none transition-colors"
+                placeholder="Search calculators — mortgage, BMI, percentage..."
+                class="w-full py-3.5 pl-3 pr-16 bg-transparent text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                autocomplete="off"
               />
+              <kbd class="absolute right-4 text-[10px] font-mono px-2 py-1 rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] bg-[var(--bg-soft)] leading-none shrink-0 hidden sm:inline-flex items-center">/</kbd>
             </div>
           </div>
 
-          <!-- Quick Launch Chips -->
+          <!-- Popular Chips -->
           <div>
-            <span class="block text-xs font-mono font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">
-              Popular Tools
-            </span>
             <div class="flex flex-wrap gap-2">
               {popularChips.map(chip => (
                 <a
                   href={chip.path}
-                  class="inline-flex items-center space-x-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] hover:border-blue-500 hover:text-[var(--text-ink)] transition-colors shadow-2xs"
+                  class="popular-chip inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/5"
                 >
-                  <span>{chip.name}</span>
+                  {chip.name}
                 </a>
               ))}
             </div>
@@ -227,36 +347,38 @@ const otherCategories = [
     </div>
   </section>
 
-  <!-- Exhaustive Service Catalog Grid -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
-    
-    <!-- 1. Financial Calculators -->
-    <div id="section-finance" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-          <TrendingUp class="h-5 w-5" />
-        </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Financial Calculators</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Real Estate, Mortgages, Investments, Taxes & Loans</span>
-        </div>
-      </div>
+  <!-- Calculator Catalog -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Financial Calculators -->
+    <div id="section-finance" class="category-section rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] overflow-hidden">
+      <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+          <TrendingUp class="h-4 w-4" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Financial Calculators</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Mortgages · Investments · Taxes · Loans · Currency</p>
+        </div>
+        <span class="shrink-0 text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-full px-2.5 py-0.5">
+          {financialCategories.reduce((sum, c) => sum + c.tools.length, 0)} tools
+        </span>
+      </div>
+      <div class="p-6 grid grid-cols-2 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {financialCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 border-b border-[var(--border-hairline)] pb-1">
+          <div class="space-y-1.5">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 pb-1.5 border-b border-[var(--border-hairline)]">
               {sub.subcategory}
             </h3>
-            <ul class="space-y-1 text-xs">
+            <ul class="space-y-0.5">
               {sub.tools.map(tool => (
                 <li>
                   <a
                     href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                    class={`tool-item block rounded-md px-2 py-1 text-xs transition-all ${
                       tool.active
-                        ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'font-semibold text-blue-600 dark:text-blue-400 bg-blue-500/8'
+                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)]'
                     }`}
                   >
                     {tool.name}
@@ -269,33 +391,35 @@ const otherCategories = [
       </div>
     </div>
 
-    <!-- 2. Math & Statistics Calculators -->
-    <div id="section-math" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
-          <Percent class="h-5 w-5" />
+    <!-- Math & Statistics -->
+    <div id="section-math" class="category-section rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] overflow-hidden">
+      <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 shrink-0">
+          <Percent class="h-4 w-4" />
         </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Math & Statistics Calculators</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Standard Math, Statistics & Geometry</span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Math & Statistics</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Standard Math · Statistics · Geometry</p>
         </div>
+        <span class="shrink-0 text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-full px-2.5 py-0.5">
+          {mathCategories.reduce((sum, c) => sum + c.tools.length, 0)} tools
+        </span>
       </div>
-
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div class="p-6 grid grid-cols-2 gap-6 sm:grid-cols-3">
         {mathCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400 border-b border-[var(--border-hairline)] pb-1">
+          <div class="space-y-1.5">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 pb-1.5 border-b border-[var(--border-hairline)]">
               {sub.subcategory}
             </h3>
-            <ul class="space-y-1 text-xs">
+            <ul class="space-y-0.5">
               {sub.tools.map(tool => (
                 <li>
                   <a
                     href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                    class={`tool-item block rounded-md px-2 py-1 text-xs transition-all ${
                       tool.active
-                        ? 'font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/8'
+                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)]'
                     }`}
                   >
                     {tool.name}
@@ -308,100 +432,205 @@ const otherCategories = [
       </div>
     </div>
 
-    <!-- 3. Fitness & Health Calculators -->
-    <div id="section-health" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-          <HeartPulse class="h-5 w-5" />
-        </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Fitness & Health Calculators</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Body Metrics, Calories & Fitness</span>
-        </div>
-      </div>
+    <!-- Health & Fitness + Other: side by side -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {healthCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 border-b border-[var(--border-hairline)] pb-1">
-              {sub.subcategory}
-            </h3>
-            <ul class="space-y-1 text-xs">
-              {sub.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
-                      tool.active
-                        ? 'font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                    }`}
-                  >
-                    {tool.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <!-- Health & Fitness -->
+      <div id="section-health" class="category-section rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+            <HeartPulse class="h-4 w-4" />
           </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- 4. Other / General Calculators -->
-    <div id="section-other" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-          <Wrench class="h-5 w-5" />
-        </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Other / General Calculators</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">GPA, Time, Date, Age & Construction</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {otherCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 border-b border-[var(--border-hairline)] pb-1">
-              {sub.subcategory}
-            </h3>
-            <ul class="space-y-1 text-xs">
-              {sub.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class="tool-item block rounded-md px-2 py-1 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-                  >
-                    {tool.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Health & Fitness</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">Body Metrics · BMI · Calories</p>
           </div>
-        ))}
+          <span class="shrink-0 text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-full px-2.5 py-0.5">
+            {healthCategories.reduce((sum, c) => sum + c.tools.length, 0)} tools
+          </span>
+        </div>
+        <div class="p-6 grid grid-cols-2 gap-6">
+          {healthCategories.map(sub => (
+            <div class="space-y-1.5">
+              <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                {sub.subcategory}
+              </h3>
+              <ul class="space-y-0.5">
+                {sub.tools.map(tool => (
+                  <li>
+                    <a
+                      href={tool.path}
+                      class={`tool-item block rounded-md px-2 py-1 text-xs transition-all ${
+                        tool.active
+                          ? 'font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/8'
+                          : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)]'
+                      }`}
+                    >
+                      {tool.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
+
+      <!-- Other Tools -->
+      <div id="section-other" class="category-section rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+            <Wrench class="h-4 w-4" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">General Tools</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">GPA · Time · Date · Age · Construction</p>
+          </div>
+          <span class="shrink-0 text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-full px-2.5 py-0.5">
+            {otherCategories.reduce((sum, c) => sum + c.tools.length, 0)} tools
+          </span>
+        </div>
+        <div class="p-6">
+          {otherCategories.map(sub => (
+            <div class="space-y-1.5">
+              <ul class="space-y-0.5">
+                {sub.tools.map(tool => (
+                  <li>
+                    <a
+                      href={tool.path}
+                      class="tool-item flex items-center justify-between group rounded-md px-2 py-1.5 text-xs text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)] transition-all"
+                    >
+                      <span>{tool.name}</span>
+                      <ArrowRight class="h-3 w-3 opacity-0 group-hover:opacity-50 transition-opacity" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </div>
 
   </section>
+
+  <!-- SEO Content Section -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-10 prose-section">
+
+      <h2 class="text-2xl font-extrabold text-[var(--text-ink)] mb-4">The Free Online Calculator You Can Count On</h2>
+
+      <div class="text-sm text-[var(--text-body)] leading-relaxed space-y-4">
+        <p>
+          Welcome to <strong>Hola Calculator</strong> — your all-in-one <strong>online calculator</strong> platform built for speed, accuracy, and simplicity. Whether you need a quick <strong>Mortgage Calculator</strong> to estimate your next home purchase, a <strong>BMI Calculator</strong> to track your health, or a <strong>Compound Interest Calculator</strong> to project your investments, you will find every tool you need here — completely free, with no sign-up required.
+        </p>
+
+        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Financial Calculators for Every Money Decision</h3>
+        <p>
+          Our <strong>Financial Calculator</strong> suite is one of the largest collections available online. Planning to buy a home? Use our <strong>Mortgage Calculator</strong>, <strong>Amortization Calculator</strong>, <strong>Mortgage Payoff Calculator</strong>, <strong>House Affordability Calculator</strong>, or <strong>Down Payment Calculator</strong>. Thinking international? Try the <strong>Mortgage Calculator UK</strong> or <strong>Canadian Mortgage Calculator</strong>. For government-backed loans, use our <strong>FHA Loan Calculator</strong> or <strong>VA Mortgage Calculator</strong>.
+        </p>
+        <p>
+          Managing debt is easier with our <strong>Loan Calculator</strong>, <strong>Auto Loan Calculator</strong>, <strong>Personal Loan Calculator</strong>, <strong>Business Loan Calculator</strong>, <strong>Student Loan Calculator</strong>, and <strong>Boat Loan Calculator</strong>. For leasing, check out the <strong>Auto Lease Calculator</strong> or <strong>Lease Calculator</strong>. If you are comparing financing options, the <strong>Cash Back or Low Interest Calculator</strong> helps you decide.
+        </p>
+        <p>
+          Planning for retirement and investments? Our <strong>Retirement Calculator</strong>, <strong>401K Calculator</strong>, <strong>IRA Calculator</strong>, <strong>Roth IRA Calculator</strong>, <strong>Pension Calculator</strong>, <strong>RMD Calculator</strong>, and <strong>Annuity Calculator</strong> cover every scenario. Pair them with the <strong>Annuity Payout Calculator</strong>, <strong>Investment Calculator</strong>, <strong>Savings Calculator</strong>, <strong>CD Calculator</strong>, <strong>Mutual Fund Calculator</strong>, <strong>Average Return Calculator</strong>, <strong>Future Value Calculator</strong>, <strong>Present Value Calculator</strong>, <strong>ROI Calculator</strong>, <strong>IRR Calculator</strong>, and <strong>Payback Period Calculator</strong> for a complete financial picture.
+        </p>
+        <p>
+          Tax season made simple: our <strong>Income Tax Calculator</strong>, <strong>Sales Tax Calculator</strong>, <strong>VAT Calculator</strong>, <strong>Marriage Tax Calculator</strong>, and <strong>Estate Tax Calculator</strong> handle every obligation. For payroll, turn to the <strong>Salary Calculator</strong> and <strong>Take-Home-Paycheck Calculator</strong>. Need to know your <strong>APR Calculator</strong> rate or <strong>Interest Rate Calculator</strong>? We have those too.
+        </p>
+        <p>
+          Day-to-day money tools include the <strong>Budget Calculator</strong>, <strong>Currency Calculator</strong>, <strong>Inflation Calculator</strong>, <strong>Discount Calculator</strong>, <strong>Percent Off Calculator</strong>, <strong>Margin Calculator</strong>, <strong>Commission Calculator</strong>, <strong>Depreciation Calculator</strong>, <strong>Bond Calculator</strong>, <strong>Credit Card Calculator</strong>, <strong>Credit Cards Payoff Calculator</strong>, <strong>Debt Consolidation Calculator</strong>, <strong>Debt Payoff Calculator</strong>, <strong>Debt-to-Income Ratio Calculator</strong>, <strong>Payment Calculator</strong>, <strong>Repayment Calculator</strong>, <strong>Refinance Calculator</strong>, <strong>HELOC Calculator</strong>, <strong>Home Equity Loan Calculator</strong>, <strong>Real Estate Calculator</strong>, <strong>Rental Property Calculator</strong>, <strong>Rent Calculator</strong>, <strong>Rent vs. Buy Calculator</strong>, and <strong>College Cost Calculator</strong>.
+        </p>
+
+        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Health & Fitness Calculators</h3>
+        <p>
+          Take charge of your well-being with our complete <strong>Health Calculator</strong> collection. Track your body composition with the <strong>BMI Calculator</strong>, <strong>Anorexic BMI Calculator</strong>, <strong>Army Body Fat Calculator</strong>, <strong>Body Fat Calculator</strong>, <strong>Body Surface Area Calculator</strong>, and <strong>Body Type Calculator</strong>. Understand your energy needs with the <strong>BMR Calculator</strong>, <strong>TDEE Calculator</strong>, <strong>Calorie Calculator</strong>, <strong>Calories Burned Calculator</strong>, <strong>Macro Calculator</strong>, <strong>Protein Calculator</strong>, <strong>Carbohydrate Calculator</strong>, and <strong>Fat Intake Calculator</strong>. Set weight goals using our <strong>Ideal Weight Calculator</strong>, <strong>Healthy Weight Calculator</strong>, <strong>Lean Body Mass Calculator</strong>, and <strong>Overweight Calculator</strong>.
+        </p>
+        <p>
+          Athletes will love the <strong>One Rep Max Calculator</strong>, <strong>Target Heart Rate Calculator</strong>, <strong>Pace Calculator</strong>, and <strong>Weight Watcher Points Calculator</strong>. Monitor health markers with the <strong>BAC Calculator</strong> and <strong>GFR Calculator</strong>. For pregnancy and fertility, our <strong>Pregnancy Calculator</strong>, <strong>Due Date Calculator</strong>, <strong>Conception Calculator</strong>, <strong>Pregnancy Conception Calculator</strong>, <strong>Pregnancy Weight Gain Calculator</strong>, <strong>Ovulation Calculator</strong>, and <strong>Period Calculator</strong> offer trusted guidance.
+        </p>
+
+        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Math & Statistics Calculators</h3>
+        <p>
+          From the classroom to the lab, our math tools have you covered. Use the <strong>Basic Calculator</strong>, <strong>Scientific Calculator</strong>, <strong>Fraction Calculator</strong>, <strong>Percentage Calculator</strong>, <strong>Average Calculator</strong>, <strong>Ratio Calculator</strong>, <strong>Exponent Calculator</strong>, <strong>Root Calculator</strong>, <strong>Log Calculator</strong>, <strong>Rounding Calculator</strong>, <strong>Long Division Calculator</strong>, and <strong>Big Number Calculator</strong> for everyday arithmetic. For number theory, explore the <strong>Factor Calculator</strong>, <strong>Prime Factorization Calculator</strong>, <strong>Greatest Common Factor Calculator</strong>, <strong>Least Common Multiple Calculator</strong>, <strong>Common Factor Calculator</strong>, <strong>Binary Calculator</strong>, <strong>Hex Calculator</strong>, <strong>Scientific Notation Calculator</strong>, <strong>Number Sequence Calculator</strong>, and <strong>Half-Life Calculator</strong>.
+        </p>
+        <p>
+          Statistics students and researchers will rely on our <strong>Sample Size Calculator</strong>, <strong>Probability Calculator</strong>, <strong>Statistics Calculator</strong>, <strong>Mean Median Mode Range Calculator</strong>, <strong>Permutation and Combination Calculator</strong>, <strong>Z-score Calculator</strong>, <strong>Confidence Interval Calculator</strong>, <strong>Standard Deviation Calculator</strong>, <strong>P-value Calculator</strong>, and <strong>Matrix Calculator</strong>. Geometry is covered with the <strong>Area Calculator</strong>, <strong>Volume Calculator</strong>, <strong>Surface Area Calculator</strong>, <strong>Triangle Calculator</strong>, <strong>Right Triangle Calculator</strong>, <strong>Pythagorean Theorem Calculator</strong>, <strong>Circle Calculator</strong>, <strong>Slope Calculator</strong>, <strong>Distance Calculator</strong>, <strong>Quadratic Formula Calculator</strong>, <strong>Random Number Generator</strong>, and <strong>Percent Error Calculator</strong>.
+        </p>
+
+        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Date, Time & General Tools</h3>
+        <p>
+          Life runs on schedules. Our <strong>Date Calculator</strong>, <strong>Age Calculator</strong>, <strong>Day Counter</strong>, <strong>Day of the Week Calculator</strong>, <strong>Time Calculator</strong>, <strong>Time Duration Calculator</strong>, <strong>Time Card Calculator</strong>, <strong>Time Zone Calculator</strong>, and <strong>Hours Calculator</strong> keep you on track. For home improvement and construction projects, rely on the <strong>Concrete Calculator</strong>, <strong>Roofing Calculator</strong>, <strong>Square Footage Calculator</strong>, <strong>Stair Calculator</strong>, <strong>Tile Calculator</strong>, and <strong>BTU Calculator</strong>.
+        </p>
+
+        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Why Choose Hola Calculator?</h3>
+        <p>
+          Every <strong>calculator</strong> on Hola Calculator is built for instant, zero-click results — your answer updates as you type, without pressing any button. All tools are <strong>100% free</strong>, require no account or email, and work seamlessly on mobile and desktop. We use static-site generation for blazing-fast load times, and every calculator URL is shareable, so you can send results directly to a colleague or save them for later. With 150+ tools across finance, health, math, and general utilities, Hola Calculator is the only <strong>online calculator</strong> you'll ever need.
+        </p>
+      </div>
+    </div>
+  </section>
+
 </Layout>
 
+<!-- JSON-LD: WebSite + SearchAction for Google Sitelinks -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Hola Calculator",
+  "url": "https://holacalculator.com/",
+  "description": "Free online calculator suite for finance, math, health and general use. 150+ calculators with instant results.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://holacalculator.com/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- JSON-LD: Organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Hola Calculator",
+  "url": "https://holacalculator.com/",
+  "logo": "https://holacalculator.com/web-app-manifest-512x512.png",
+  "sameAs": []
+}
+</script>
+
 <script>
-  // Global Real-time Search Filter for all catalog tools
   const searchInput = document.getElementById('global-search-input') as HTMLInputElement;
   const toolItems = document.querySelectorAll('.tool-item');
+  const categoryCards = document.querySelectorAll('.category-section');
 
   searchInput?.addEventListener('input', () => {
     const q = searchInput.value.toLowerCase().trim();
 
-    toolItems.forEach((item) => {
-      const parentLi = item.closest('li');
-      const text = item.textContent?.toLowerCase() || '';
-
-      if (text.includes(q)) {
-        if (parentLi) parentLi.style.display = 'block';
-      } else {
-        if (parentLi) parentLi.style.display = 'none';
-      }
+    categoryCards.forEach(card => {
+      let anyVisible = false;
+      const items = card.querySelectorAll('.tool-item');
+      items.forEach(item => {
+        const li = item.closest('li');
+        const text = item.textContent?.toLowerCase() || '';
+        const match = !q || text.includes(q);
+        if (li) (li as HTMLElement).style.display = match ? 'block' : 'none';
+        if (match) anyVisible = true;
+      });
     });
+  });
+
+  // "/" shortcut to focus search
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      searchInput?.focus();
+    }
   });
 </script>

@@ -18,9 +18,27 @@ export function getStaticPaths() {
 }
 
 const { slug, calculator } = Astro.props;
+
+const siteUrl = 'https://holacalculator.com';
+const canonical = `${siteUrl}/${calculator.category}/${slug}/`;
+
+const categoryLabel =
+  calculator.category === 'finance' ? 'Financial' :
+  calculator.category === 'health'  ? 'Health & Fitness' :
+  calculator.category === 'math'    ? 'Math & Statistics' :
+  'General';
+
+const pageTitle = `${calculator.title} | Free Online ${categoryLabel} Calculator`;
+const pageDescription = `Use our free ${calculator.title} online. Instant, accurate results with no sign-up required. Perfect for quick ${categoryLabel.toLowerCase()} calculations.`;
+const pageKeywords = `${calculator.title}, online calculator, free ${calculator.title.toLowerCase()}, ${categoryLabel.toLowerCase()} calculator, calculator`;
 ---
 
-<Layout title={`${calculator.title} | Hola Calculator`}>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  canonical={canonical}
+>
   <div class="mt-8 mb-4">
     <CalculatorEngine slug={slug} calculator={calculator} />
   </div>

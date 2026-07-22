@@ -5,95 +5,103 @@ import { Calculator } from 'lucide-astro';
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
 const t = useTranslations(currentLang);
+
+const footerLinks = {
+  finance: [
+    { name: 'Mortgage Calculator', path: '/finance/mortgage/' },
+    { name: 'Compound Interest', path: '/finance/compound-interest/' },
+    { name: 'Currency Converter', path: '/finance/currency/' },
+    { name: 'Retirement Calculator', path: '/finance/retirement/' },
+    { name: 'Auto Loan', path: '/finance/auto-loan/' },
+    { name: 'Income Tax', path: '/finance/income-tax/' },
+  ],
+  math: [
+    { name: 'Percentage Calculator', path: '/math/percentage/' },
+    { name: 'Scientific Calculator', path: '/math/scientific/' },
+    { name: 'Statistics Calculator', path: '/math/statistics/' },
+    { name: 'Probability', path: '/math/probability/' },
+    { name: 'Triangle Calculator', path: '/math/triangle/' },
+    { name: 'Z-Score', path: '/math/z-score/' },
+  ],
+  health: [
+    { name: 'BMI Calculator', path: '/health/bmi/' },
+    { name: 'Calorie Calculator', path: '/health/calorie/' },
+    { name: 'Body Fat Calculator', path: '/health/body-fat/' },
+    { name: 'Ideal Weight', path: '/health/ideal-weight/' },
+    { name: 'BMR Calculator', path: '/health/bmr/' },
+    { name: 'Pace Calculator', path: '/health/pace/' },
+  ],
+};
 ---
 
-<footer class="mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-body)] text-xs transition-colors duration-200">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Column 1: Brand Info -->
-      <div class="flex flex-col space-y-3">
-        <div class="flex items-center space-x-2">
-          <div class="flex h-6 w-6 items-center justify-center rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
+<footer class="mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Brand Column -->
+      <div class="col-span-2 sm:col-span-1 flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--text-ink)] text-[var(--bg-canvas)] shadow-sm">
             <Calculator class="h-3.5 w-3.5" />
           </div>
           <span class="font-bold text-sm text-[var(--text-ink)]">Hola Calculator</span>
         </div>
-        <p class="text-[var(--text-muted)] leading-relaxed">
-          {t('hero.description')}
+        <p class="text-xs text-[var(--text-muted)] leading-relaxed max-w-[220px]">
+          Free, fast, and accurate calculators for finance, math, and health. No signup required.
         </p>
-        <div class="pt-2 flex items-center space-x-2 text-[11px] font-mono text-emerald-500">
-          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>{t('footer.status')}</span>
-        </div>
+
       </div>
 
-      <!-- Column 2: Finance Calculators -->
-      <div>
-        <h3 class="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-ink)] uppercase mb-3">
-          {t('nav.finance')}
-        </h3>
+      <!-- Finance Links -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--text-ink)]">Finance</h3>
         <ul class="space-y-2">
-          <li>
-            <a href={currentLang === 'en' ? '/finance/compound-interest/' : '/es/finance/compound-interest/'} class="hover:text-[var(--text-ink)] transition-colors">
-              {t('compound.title')}
-            </a>
-          </li>
-          <li>
-            <a href={currentLang === 'en' ? '/finance/' : '/es/finance/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Mortgage Calculator
-            </a>
-          </li>
-          <li>
-            <a href={currentLang === 'en' ? '/finance/' : '/es/finance/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Investment Growth
-            </a>
-          </li>
+          {footerLinks.finance.map(link => (
+            <li>
+              <a href={link.path} class="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors duration-150">
+                {link.name}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <!-- Column 3: Math & Science -->
-      <div>
-        <h3 class="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-ink)] uppercase mb-3">
-          {t('nav.math')}
-        </h3>
+      <!-- Math Links -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--text-ink)]">Math & Stats</h3>
         <ul class="space-y-2">
-          <li>
-            <a href={currentLang === 'en' ? '/math/percentage/' : '/es/math/percentage/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Percentage Calculator
-            </a>
-          </li>
-          <li>
-            <a href={currentLang === 'en' ? '/math/' : '/es/math/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Algebra & Fraction Tools
-            </a>
-          </li>
+          {footerLinks.math.map(link => (
+            <li>
+              <a href={link.path} class="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors duration-150">
+                {link.name}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <!-- Column 4: Health & Fitness -->
-      <div>
-        <h3 class="font-mono text-[11px] font-semibold tracking-wider text-[var(--text-ink)] uppercase mb-3">
-          {t('nav.health')}
-        </h3>
+      <!-- Health Links -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--text-ink)]">Health</h3>
         <ul class="space-y-2">
-          <li>
-            <a href={currentLang === 'en' ? '/health/bmi/' : '/es/health/bmi/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Body Mass Index (BMI)
-            </a>
-          </li>
-          <li>
-            <a href={currentLang === 'en' ? '/health/' : '/es/health/'} class="hover:text-[var(--text-ink)] transition-colors">
-              Calorie Burn & Macros
-            </a>
-          </li>
+          {footerLinks.health.map(link => (
+            <li>
+              <a href={link.path} class="text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors duration-150">
+                {link.name}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
+
     </div>
 
-    <!-- Bottom Divider & Copyright -->
-    <div class="mt-8 border-t border-[var(--border-hairline)] pt-6 flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0 text-[11px] text-[var(--text-muted)]">
-      <p>{t('footer.disclaimer')}</p>
-      <p>© {new Date().getFullYear()} Holacalculator.com • {t('footer.builtWith')}</p>
+    <!-- Bottom Bar -->
+    <div class="mt-10 pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="text-[11px] text-[var(--text-muted)]">
+        Results are estimates for informational purposes only.
+      </p>
+      <span class="text-[11px] text-[var(--text-muted)]">© {new Date().getFullYear()} Holacalculator.com</span>
     </div>
   </div>
 </footer>
