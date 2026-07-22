@@ -97,10 +97,16 @@ const footerLinks = {
     </div>
 
     <!-- Bottom Bar -->
-    <div class="mt-10 pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <div class="mt-10 pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <p class="text-[11px] text-[var(--text-muted)]">
         Results are estimates for informational purposes only.
       </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/about/" class="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors">About Us</a>
+        <a href="/contact/" class="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors">Contact Us</a>
+        <a href="/privacy/" class="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors">Privacy Policy</a>
+        <a href="/terms/" class="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors">Terms & Conditions</a>
+      </div>
       <span class="text-[11px] text-[var(--text-muted)]">© {new Date().getFullYear()} Holacalculator.com</span>
     </div>
   </div>

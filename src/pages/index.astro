@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import StandardCalculator from '../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, ArrowRight } from 'lucide-astro';
+import { faqsEn } from '../utils/faqs';
 
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
@@ -311,6 +312,12 @@ const otherCategories = [
             <p class="text-sm text-[var(--text-body)] leading-relaxed max-w-md">
               Finance, math, health and more — real-time results, no signup required.
             </p>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <a href="/about/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">About Us</a>
+              <a href="/contact/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Contact</a>
+              <a href="/privacy/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Privacy</a>
+              <a href="/terms/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Terms</a>
+            </div>
           </div>
 
           <!-- Search Bar -->
@@ -515,6 +522,35 @@ const otherCategories = [
 
   </section>
 
+  <!-- FAQ Section -->
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h2 class="text-2xl font-extrabold text-[var(--text-ink)]">Frequently Asked Questions</h2>
+      <p class="mt-2 text-sm text-[var(--text-body)]">Everything you need to know about HolaCalculator.</p>
+    </div>
+    
+    <div class="space-y-4">
+      {faqsEn.map(faq => (
+        <details class="group rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[var(--text-ink)]">
+            <h3 class="font-bold text-sm sm:text-base">{faq.q}</h3>
+            <span class="relative h-5 w-5 shrink-0 text-[var(--text-muted)]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-100 group-open:opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-0 group-open:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+              </svg>
+            </span>
+          </summary>
+          <p class="mt-4 leading-relaxed text-sm text-[var(--text-body)]">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <!-- SEO Content Section -->
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-10 prose-section">
@@ -573,6 +609,20 @@ const otherCategories = [
   </section>
 
 </Layout>
+
+<!-- JSON-LD: FAQPage Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqsEn.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+})} />
 
 <!-- JSON-LD: WebSite + SearchAction for Google Sitelinks -->
 <script type="application/ld+json">

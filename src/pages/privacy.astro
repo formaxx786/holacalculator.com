@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Shield } from 'lucide-astro';
+---
+
+<Layout title="Privacy Policy — Hola Calculator" description="Privacy policy for Hola Calculator.">
+  <!-- Hero Section -->
+  <div class="relative overflow-hidden bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)]">
+    <div class="absolute inset-0 bg-linear-to-br from-emerald-500/5 to-teal-500/5 pointer-events-none"></div>
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center justify-center space-x-2 rounded-full bg-emerald-500/10 px-4 py-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-6 border border-emerald-500/20 shadow-xs">
+        <Shield class="h-4 w-4" />
+        <span>Legal Documentation</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--text-ink)] mb-4">
+        Privacy Policy
+      </h1>
+      <p class="text-[var(--text-muted)]">Last updated: {new Date().toLocaleDateString()}</p>
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-12 shadow-sm">
+      <div class="space-y-12">
+        
+        <!-- Section 1 -->
+        <section>
+          <div class="flex items-center gap-4 mb-4 border-b border-[var(--border-hairline)] pb-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-500/20">
+              <span class="font-bold">1</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-ink)]">Introduction</h2>
+          </div>
+          <p class="text-[var(--text-body)] leading-relaxed text-base">
+            Welcome to Hola Calculator. We respect your privacy and are committed to protecting it. Because our calculators operate entirely within your browser (client-side), we do not collect, store, or transmit your calculation data to our servers.
+          </p>
+        </section>
+        
+        <!-- Section 2 -->
+        <section>
+          <div class="flex items-center gap-4 mb-4 border-b border-[var(--border-hairline)] pb-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-500/20">
+              <span class="font-bold">2</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-ink)]">Information We Do Not Collect</h2>
+          </div>
+          <p class="text-[var(--text-body)] leading-relaxed text-base">
+            When you use our calculators, all data input and processing happens locally on your device. We do not require you to create an account, nor do we collect personal data such as your name, email address, or financial information.
+          </p>
+        </section>
+
+        <!-- Section 3 -->
+        <section>
+          <div class="flex items-center gap-4 mb-4 border-b border-[var(--border-hairline)] pb-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-500/20">
+              <span class="font-bold">3</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-ink)]">Analytics and Cookies</h2>
+          </div>
+          <p class="text-[var(--text-body)] leading-relaxed text-base">
+            We may use basic analytics services to understand how visitors interact with our website. These services may use cookies to collect non-identifiable information such as your browser type, device, and pages visited. You can manage cookie preferences through your browser settings.
+          </p>
+        </section>
+
+        <!-- Section 4 -->
+        <section>
+          <div class="flex items-center gap-4 mb-4 border-b border-[var(--border-hairline)] pb-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-500/20">
+              <span class="font-bold">4</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-ink)]">Changes to This Privacy Policy</h2>
+          </div>
+          <p class="text-[var(--text-body)] leading-relaxed text-base">
+            We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.
+          </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section>
+          <div class="flex items-center gap-4 mb-4 border-b border-[var(--border-hairline)] pb-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-emerald-500/20">
+              <span class="font-bold">5</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-ink)]">Contact Us</h2>
+          </div>
+          <p class="text-[var(--text-body)] leading-relaxed text-base">
+            If you have any questions about this Privacy Policy, please contact us through our 
+            <a href="/contact/" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">Contact Us</a> page.
+          </p>
+        </section>
+        
+      </div>
+    </div>
+  </div>
+</Layout>

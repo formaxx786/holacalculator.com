@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ShieldCheck, Zap, MousePointer2, Heart, Calculator } from 'lucide-astro';
+---
+
+<Layout title="About Us — Hola Calculator" description="Learn more about Hola Calculator and our mission.">
+  <!-- Hero Section -->
+  <div class="relative overflow-hidden bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)]">
+    <div class="absolute inset-0 bg-linear-to-br from-blue-500/5 to-purple-500/5 pointer-events-none"></div>
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center justify-center space-x-2 rounded-full bg-blue-500/10 px-4 py-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 mb-6 border border-blue-500/20 shadow-xs">
+        <Calculator class="h-4 w-4" />
+        <span>About Hola Calculator</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-ink)] mb-6">
+        Calculating the Future, <br class="hidden md:block" />
+        <span class="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Instantly.</span>
+      </h1>
+      <p class="mx-auto max-w-2xl text-lg text-[var(--text-body)] leading-relaxed">
+        Our mission is to simplify complex calculations for everyone. Whether you are planning a mortgage, tracking your fitness goals, or solving a math problem, we believe you shouldn't have to navigate paywalls or slow sites.
+      </p>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-[var(--text-ink)] mb-4">Why Choose Us?</h2>
+      <p class="text-[var(--text-muted)] max-w-xl mx-auto">We've engineered the perfect calculating experience from the ground up.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      
+      <!-- Feature 1 -->
+      <div class="group relative rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 shadow-sm transition-all hover:shadow-md hover:border-blue-500/50 hover:-translate-y-1">
+        <div class="absolute inset-0 bg-linear-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+        <div class="relative z-10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 mb-6">
+            <ShieldCheck class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text-ink)] mb-3">Privacy First</h3>
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            All of our calculators run entirely in your web browser. Your data never leaves your device and is never stored on a server.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="group relative rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 shadow-sm transition-all hover:shadow-md hover:border-purple-500/50 hover:-translate-y-1">
+        <div class="absolute inset-0 bg-linear-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+        <div class="relative z-10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 mb-6">
+            <Zap class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text-ink)] mb-3">Lightning Fast</h3>
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            We use state-of-the-art static site generation (SSG) to deliver sub-millisecond load times. No waiting, just instant access.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="group relative rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 shadow-sm transition-all hover:shadow-md hover:border-emerald-500/50 hover:-translate-y-1">
+        <div class="absolute inset-0 bg-linear-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+        <div class="relative z-10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-6">
+            <MousePointer2 class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text-ink)] mb-3">Zero Clicks</h3>
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            Our calculators update in real-time as you type or adjust sliders, eliminating the need for a cumbersome "Calculate" button.
+          </p>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="group relative rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 shadow-sm transition-all hover:shadow-md hover:border-rose-500/50 hover:-translate-y-1">
+        <div class="absolute inset-0 bg-linear-to-br from-rose-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+        <div class="relative z-10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 mb-6">
+            <Heart class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text-ink)] mb-3">100% Free</h3>
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            No subscriptions, no hidden fees, and absolutely no account creation required. We believe essential tools should be accessible to everyone.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 text-center">
+    <div class="rounded-3xl border border-[var(--border-hairline)] bg-linear-to-b from-[var(--bg-card)] to-[var(--bg-canvas)] p-12 shadow-sm">
+      <h2 class="text-2xl font-bold text-[var(--text-ink)] mb-4">Want to suggest a new calculator?</h2>
+      <p class="text-[var(--text-muted)] mb-8 max-w-xl mx-auto">We are constantly expanding our library of tools. If you have feedback or ideas, we'd love to hear from you.</p>
+      <a href="/contact/" class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-blue-700 transition-all hover:scale-105 active:scale-95">
+        Contact Our Team
+      </a>
+    </div>
+  </div>
+</Layout>
