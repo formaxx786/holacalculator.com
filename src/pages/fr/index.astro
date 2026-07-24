@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StandardCalculator from '../../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2 } from 'lucide-astro';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2, ArrowRight } from 'lucide-astro';
 import { faqsFr } from '../../utils/faqs';
 
 const url = Astro.url;
@@ -225,159 +225,168 @@ const otherCategories = [
   </section>
 
   <!-- Categories sections -->
-  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-20">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-6">
     
     <!-- Section: Finance -->
     <section id="section-finance" class="scroll-mt-20">
-      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
-        <div class="flex items-center space-x-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-            <TrendingUp class="h-4.5 w-4.5" />
+      <div id="section-finance-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+            <TrendingUp class="h-5 w-5" />
           </div>
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Financières</h2>
-            <p class="text-xs text-[var(--text-body)]">Hypothèques, investissements et prêts</p>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculatrices Financières</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">Hypothèques · Investissements · Impôts · Prêts</p>
           </div>
         </div>
-      </div>
-      
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {financialCategories.map(cat => (
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
-              {cat.subcategory}
-            </h3>
-            <ul class="space-y-2.5">
-              {cat.tools.map(tool => (
-                <li>
+
+        <div class="p-6 space-y-8">
+          {financialCategories.map(sub => (
+            <div class="space-y-3">
+              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                {sub.subcategory}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {sub.tools.map(tool => (
                   <a
                     href={tool.path}
-                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-blue-500 transition-colors flex items-center justify-between"
+                    class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
+                      tool.active
+                        ? 'font-semibold border-blue-500/30 text-blue-600 dark:text-blue-400 bg-blue-500/10'
+                        : 'text-[var(--text-body)] hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/5'
+                    }`}
                   >
-                    <span>{tool.name}</span>
-                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                    <span class="truncate">{tool.name}</span>
+                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-500 shrink-0" />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
     <!-- Section: Math -->
     <section id="section-math" class="scroll-mt-20">
-      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
-        <div class="flex items-center space-x-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
-            <Percent class="h-4.5 w-4.5" />
+      <div id="section-math-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0">
+            <Percent class="h-5 w-5" />
           </div>
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Mathématiques</h2>
-            <p class="text-xs text-[var(--text-body)]">Géométrie, statistiques et algèbre</p>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculatrices Mathématiques</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">Géométrie · Statistiques · Algèbre</p>
           </div>
         </div>
-      </div>
-      
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {mathCategories.map(cat => (
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
-              {cat.subcategory}
-            </h3>
-            <ul class="space-y-2.5">
-              {cat.tools.map(tool => (
-                <li>
+
+        <div class="p-6 space-y-8">
+          {mathCategories.map(sub => (
+            <div class="space-y-3">
+              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                {sub.subcategory}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {sub.tools.map(tool => (
                   <a
                     href={tool.path}
-                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-purple-500 transition-colors flex items-center justify-between"
+                    class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
+                      tool.active
+                        ? 'font-semibold border-purple-500/30 text-purple-600 dark:text-purple-400 bg-purple-500/10'
+                        : 'text-[var(--text-body)] hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-500/30 hover:bg-purple-500/5'
+                    }`}
                   >
-                    <span>{tool.name}</span>
-                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                    <span class="truncate">{tool.name}</span>
+                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-purple-500 shrink-0" />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
-    <!-- Section: Health -->
-    <section id="section-health" class="scroll-mt-20">
-      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
-        <div class="flex items-center space-x-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <HeartPulse class="h-4.5 w-4.5" />
-          </div>
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices de Santé</h2>
-            <p class="text-xs text-[var(--text-body)]">Métriques physiques et de fitness</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {healthCategories.map(cat => (
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
-              {cat.subcategory}
-            </h3>
-            <ul class="space-y-2.5">
-              {cat.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-emerald-500 transition-colors flex items-center justify-between"
-                  >
-                    <span>{tool.name}</span>
-                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+    <!-- Health & Fitness + Other: side by side -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-    <!-- Section: Other -->
-    <section id="section-other" class="scroll-mt-20">
-      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
-        <div class="flex items-center space-x-2.5">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-            <Wrench class="h-4.5 w-4.5" />
+      <!-- Section: Health -->
+      <section id="section-health" class="scroll-mt-20">
+        <div id="section-health-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+          <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+              <HeartPulse class="h-5 w-5" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculatrices de Santé</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">Métriques physiques · IMC · Calories</p>
+            </div>
           </div>
-          <div>
-            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Générales</h2>
-            <p class="text-xs text-[var(--text-body)]">Dates, temps, et construction</p>
+
+          <div class="p-6 space-y-8">
+            {healthCategories.map(sub => (
+              <div class="space-y-3">
+                <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                  {sub.subcategory}
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {sub.tools.map(tool => (
+                    <a
+                      href={tool.path}
+                      class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
+                        tool.active
+                          ? 'font-semibold border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+                          : 'text-[var(--text-body)] hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/30 hover:bg-emerald-500/5'
+                      }`}
+                    >
+                      <span class="truncate">{tool.name}</span>
+                      <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-emerald-500 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {otherCategories.map(cat => (
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
-              {cat.subcategory}
-            </h3>
-            <ul class="space-y-2.5">
-              {cat.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-amber-500 transition-colors flex items-center justify-between"
-                  >
-                    <span>{tool.name}</span>
-                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+      </section>
+
+      <!-- Section: Other -->
+      <section id="section-other" class="scroll-mt-20">
+        <div id="section-other-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+          <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+              <Wrench class="h-5 w-5" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculatrices Générales</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">Moyenne · Temps · Dates · Construction</p>
+            </div>
           </div>
-        ))}
-      </div>
-    </section>
+
+          <div class="p-6 space-y-8">
+            {otherCategories.map(sub => (
+              <div class="space-y-3">
+                <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                  {sub.subcategory}
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {sub.tools.map(tool => (
+                    <a
+                      href={tool.path}
+                      class="tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs text-[var(--text-body)] hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/30 hover:bg-amber-500/5 transition-all hover:shadow-sm"
+                    >
+                      <span class="truncate">{tool.name}</span>
+                      <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-500 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </div>
 
     <!-- Section: Interactive Explorer Panel (SEO content blocks in premium IDE style) -->
     <section id="developer-explorer-section" class="scroll-mt-20 border-t border-[var(--border-hairline)] pt-16">

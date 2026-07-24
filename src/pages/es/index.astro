@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StandardCalculator from '../../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2 } from 'lucide-astro';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2, ArrowRight } from 'lucide-astro';
 import { faqsEs } from '../../utils/faqs';
 
 const url = Astro.url;
@@ -229,158 +229,159 @@ const otherCategories = [
   </section>
 
   <!-- Service Catalog Grid -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-6">
     
     <!-- 1. Financial -->
-    <div id="section-finance" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+    <div id="section-finance" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
           <TrendingUp class="h-5 w-5" />
         </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras Financieras</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Bienes Raíces, Hipotecas, Inversiones e Impuestos</span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculadoras Financieras</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Bienes Raíces · Hipotecas · Inversiones · Impuestos · Préstamos</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="p-6 space-y-8">
         {financialCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 border-b border-[var(--border-hairline)] pb-1">
+          <div class="space-y-3">
+            <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 pb-1.5 border-b border-[var(--border-hairline)]">
               {sub.subcategory}
             </h3>
-            <ul class="space-y-1 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {sub.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
-                      tool.active
-                        ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                    }`}
-                  >
-                    {tool.name}
-                  </a>
-                </li>
+                <a
+                  href={tool.path}
+                  class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
+                    tool.active
+                      ? 'font-semibold border-blue-500/30 text-blue-600 dark:text-blue-400 bg-blue-500/10'
+                      : 'text-[var(--text-body)] hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/5'
+                  }`}
+                >
+                  <span class="truncate">{tool.name}</span>
+                  <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-500 shrink-0" />
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>
     </div>
 
     <!-- 2. Math -->
-    <div id="section-math" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+    <div id="section-math" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0">
           <Percent class="h-5 w-5" />
         </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras Matemáticas y Estadística</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Matemáticas Estándar, Estadística y Geometría</span>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculadoras Matemáticas y Estadística</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Matemáticas Estándar · Estadística · Geometría</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div class="p-6 space-y-8">
         {mathCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400 border-b border-[var(--border-hairline)] pb-1">
+          <div class="space-y-3">
+            <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 pb-1.5 border-b border-[var(--border-hairline)]">
               {sub.subcategory}
             </h3>
-            <ul class="space-y-1 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {sub.tools.map(tool => (
-                <li>
-                  <a
-                    href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
-                      tool.active
-                        ? 'font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                    }`}
-                  >
-                    {tool.name}
-                  </a>
-                </li>
+                <a
+                  href={tool.path}
+                  class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
+                    tool.active
+                      ? 'font-semibold border-purple-500/30 text-purple-600 dark:text-purple-400 bg-purple-500/10'
+                      : 'text-[var(--text-body)] hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-500/30 hover:bg-purple-500/5'
+                  }`}
+                >
+                  <span class="truncate">{tool.name}</span>
+                  <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-purple-500 shrink-0" />
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>
     </div>
 
-    <!-- 3. Health -->
-    <div id="section-health" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-          <HeartPulse class="h-5 w-5" />
-        </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Calculadoras de Salud y Fitness</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Métricas Corporales y Calorías</span>
-        </div>
-      </div>
+    <!-- Health & Fitness + Other: side by side -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {healthCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 border-b border-[var(--border-hairline)] pb-1">
-              {sub.subcategory}
-            </h3>
-            <ul class="space-y-1 text-xs">
-              {sub.tools.map(tool => (
-                <li>
+      <!-- 3. Health -->
+      <div id="section-health" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+            <HeartPulse class="h-5 w-5" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Calculadoras de Salud y Fitness</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">Métricas Corporales · IMC · Calorías</p>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-8">
+          {healthCategories.map(sub => (
+            <div class="space-y-3">
+              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                {sub.subcategory}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {sub.tools.map(tool => (
                   <a
                     href={tool.path}
-                    class={`tool-item block rounded-md px-2 py-1 transition-colors ${
+                    class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
                       tool.active
-                        ? 'font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
-                        : 'text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        ? 'font-semibold border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+                        : 'text-[var(--text-body)] hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/30 hover:bg-emerald-500/5'
                     }`}
                   >
-                    {tool.name}
+                    <span class="truncate">{tool.name}</span>
+                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-emerald-500 shrink-0" />
                   </a>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4. Other -->
+      <div id="section-other" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
+        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+            <Wrench class="h-5 w-5" />
           </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- 4. Other -->
-    <div id="section-other" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] p-6 shadow-sm">
-      <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] pb-4 mb-6">
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-          <Wrench class="h-5 w-5" />
+          <div class="flex-1 min-w-0">
+            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Otras Calculadoras / Generales</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">Promedio · Tiempo · Fechas · Edad · Construcción</p>
+          </div>
         </div>
-        <div>
-          <h2 class="text-xl font-bold text-[var(--text-ink)]">Otras Calculadoras / Generales</h2>
-          <span class="text-xs font-mono text-[var(--text-muted)]">Promedio, Tiempo, Fechas, Edad y Construcción</span>
-        </div>
-      </div>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {otherCategories.map(sub => (
-          <div class="subcategory-block space-y-2">
-            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 border-b border-[var(--border-hairline)] pb-1">
-              {sub.subcategory}
-            </h3>
-            <ul class="space-y-1 text-xs">
-              {sub.tools.map(tool => (
-                <li>
+        <div class="p-6 space-y-8">
+          {otherCategories.map(sub => (
+            <div class="space-y-3">
+              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 pb-1.5 border-b border-[var(--border-hairline)]">
+                {sub.subcategory}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {sub.tools.map(tool => (
                   <a
                     href={tool.path}
-                    class="tool-item block rounded-md px-2 py-1 text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                    class="tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs text-[var(--text-body)] hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/30 hover:bg-amber-500/5 transition-all hover:shadow-sm"
                   >
-                    {tool.name}
+                    <span class="truncate">{tool.name}</span>
+                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-500 shrink-0" />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
+
     </div>
 
   </section>
