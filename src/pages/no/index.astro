@@ -1,0 +1,608 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StandardCalculator from '../../components/StandardCalculator.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2 } from 'lucide-astro';
+import { faqsNo } from '../../utils/faqs';
+
+const url = Astro.url;
+const currentLang = getLangFromUrl(url);
+const t = useTranslations(currentLang);
+
+const popularChips = [
+  { name: 'Boliglån', path: '/no/finance/mortgage/' },
+  { name: 'Rentesrente', path: '/no/finance/compound-interest/' },
+  { name: 'Prosent', path: '/no/math/percentage/' },
+  { name: 'BMI-kalkulator', path: '/no/health/bmi/' },
+  { name: 'Billån', path: '/no/finance/auto-loan/' },
+  { name: 'Kalorier', path: '/no/health/calorie/' },
+  { name: 'Karaktersnitt / GPA', path: '/no/other/gpa/' },
+  { name: 'Vitenskapelig', path: '/no/math/scientific/' },
+];
+
+const financialCategories = [
+  {
+    subcategory: 'Eiendom & Boliglån',
+    tools: [
+      { name: 'Boliglånskalkulator', path: '/no/finance/mortgage/', active: true },
+      { name: 'Nedbetalingsplan', path: '/no/finance/amortization/' },
+      { name: 'Ekstra nedbetaling', path: '/no/finance/mortgage-payoff/' },
+      { name: 'Hvor mye kan jeg låne', path: '/no/finance/house-affordability/' },
+      { name: 'Leiekalkulator', path: '/no/finance/rent/' },
+      { name: 'Gjeldsgrad (DTI)', path: '/no/finance/dti/' },
+      { name: 'Eiendomskalkulator', path: '/no/finance/real-estate/' },
+      { name: 'Refinansiering', path: '/no/finance/refinance/' },
+      { name: 'Utleiebolig-kalkulator', path: '/no/finance/rental-property/' },
+      { name: 'Effektiv rente (APR)', path: '/no/finance/apr/' },
+      { name: 'FHA-lånskalkulator', path: '/no/finance/fha-loan/' },
+      { name: 'VA-lånskalkulator', path: '/no/finance/va-mortgage/' },
+      { name: 'Lån med pantesikkerhet', path: '/no/finance/home-equity/' },
+      { name: 'HELOC-kalkulator', path: '/no/finance/heloc/' },
+      { name: 'Egenkapitalkalkulator', path: '/no/finance/down-payment/' },
+      { name: 'Eie vs. Leie', path: '/no/finance/rent-vs-buy/' },
+    ]
+  },
+  {
+    subcategory: 'Kjøretøy & Leasing',
+    tools: [
+      { name: 'Billånskalkulator', path: '/no/finance/auto-loan/' },
+      { name: 'Billeasing-kalkulator', path: '/no/finance/auto-lease/' },
+      { name: 'Kontant vs. Finansiering', path: '/no/finance/cash-back-vs-low-interest/' },
+    ]
+  },
+  {
+    subcategory: 'Investering & Pensjon',
+    tools: [
+      { name: 'Rentesrentekalkulator', path: '/no/finance/compound-interest/', active: true },
+      { name: 'Enkel rente', path: '/no/finance/simple-interest/' },
+      { name: 'Rentekalkulator', path: '/no/finance/interest/' },
+      { name: 'Investeringskalkulator', path: '/no/finance/investment/' },
+      { name: 'Pensjonskalkulator', path: '/no/finance/retirement/' },
+      { name: '401K-kalkulator', path: '/no/finance/401k/' },
+      { name: 'Pensjonssparing', path: '/no/finance/pension/' },
+      { name: 'Livrente-kalkulator', path: '/no/finance/annuity/' },
+      { name: 'Utbetaling livrente', path: '/no/finance/annuity-payout/' },
+      { name: 'Roth IRA-kalkulator', path: '/no/finance/roth-ira/' },
+      { name: 'IRA-kalkulator', path: '/no/finance/ira/' },
+      { name: 'RMD-kalkulator', path: '/no/finance/rmd/' },
+    ]
+  },
+  {
+    subcategory: 'Skatt, Gjeld & Lønn',
+    tools: [
+      { name: 'Inntektsskatt', path: '/no/finance/income-tax/' },
+      { name: 'Lonnskalkulator', path: '/no/finance/salary/' },
+      { name: 'Nettolønn / Utbetaling', path: '/no/finance/take-home-paycheck/' },
+      { name: 'Ekteskapsskatt', path: '/no/finance/marriage-tax/' },
+      { name: 'Arveavgiftskalkulator', path: '/no/finance/estate-tax/' },
+      { name: 'Provisjonskalkulator', path: '/no/finance/commission/' },
+      { name: 'Lånekalkulator', path: '/no/finance/loan/' },
+      { name: 'Kredittkortnedbetaling', path: '/no/finance/credit-card-payoff/' },
+      { name: 'Gjeldsordning', path: '/no/finance/debt-consolidation/' },
+      { name: 'Studentlånskalkulator', path: '/no/finance/student-loan/' },
+      { name: 'Valutakalkulator', path: '/no/finance/currency/' },
+      { name: 'Inflasjonskalkulator', path: '/no/finance/inflation/' },
+      { name: 'Merverdiavgift (MVA)', path: '/no/finance/sales-tax/' },
+    ]
+  }
+];
+
+const mathCategories = [
+  {
+    subcategory: 'Standard Matematikk',
+    tools: [
+      { name: 'Kalkulator', path: '/no/math/basic/' },
+      { name: 'Vitenskapelig kalkulator', path: '/no/math/scientific/' },
+      { name: 'Brøkkalkulator', path: '/no/math/fraction/' },
+      { name: 'Prosentkalkulator', path: '/no/math/percentage/', active: true },
+      { name: 'Tilfeldig tall-generator', path: '/no/math/rng/' },
+      { name: 'Prosentvis feil', path: '/no/math/percent-error/' },
+      { name: 'Potenskalkulator', path: '/no/math/exponent/' },
+      { name: 'Binærkalkulator', path: '/no/math/binary/' },
+      { name: 'Heksadesimalkalkulator', path: '/no/math/hex/' },
+      { name: 'Tallsekvenser', path: '/no/math/number-sequence/' },
+    ]
+  },
+  {
+    subcategory: 'Statistikk',
+    tools: [
+      { name: 'Størrelse på utvalg', path: '/no/math/sample-size/' },
+      { name: 'Sannsynlighetskalkulator', path: '/no/math/probability/' },
+      { name: 'Statistikk-kalkulator', path: '/no/math/statistics/' },
+      { name: 'Gjennomsnitt / Median / Modus', path: '/no/math/mean-median-mode/' },
+      { name: 'Permutasjon & Kombinasjon', path: '/no/math/permutation-combination/' },
+      { name: 'Z-score kalkulator', path: '/no/math/z-score/' },
+      { name: 'Konfidensintervall', path: '/no/math/confidence-interval/' },
+      { name: 'Standardavvik', path: '/no/math/standard-deviation/' },
+    ]
+  },
+  {
+    subcategory: 'Geometri',
+    tools: [
+      { name: 'Trekantkalkulator', path: '/no/math/triangle/' },
+      { name: 'Volumkalkulator', path: '/no/math/volume/' },
+      { name: 'Stigningskalkulator', path: '/no/math/slope/' },
+      { name: 'Arealkalkulator', path: '/no/math/area/' },
+      { name: 'Avstandskalkulator', path: '/no/math/distance/' },
+    ]
+  }
+];
+
+const healthCategories = [
+  {
+    subcategory: 'Kroppsmål',
+    tools: [
+      { name: 'BMI / Kroppsmasseindeks', path: '/no/health/bmi/', active: true },
+      { name: 'Kalorikalkulator', path: '/no/health/calorie/' },
+      { name: 'Kroppsfettkalkulator', path: '/no/health/body-fat/' },
+      { name: 'Hvileforbrenning (BMR)', path: '/no/health/bmr/' },
+      { name: 'Idealvektkalkulator', path: '/no/health/ideal-weight/' },
+      { name: 'Fettfri kroppsmasse', path: '/no/health/lean-body-mass/' },
+      { name: 'Sunn vekt-sjekk', path: '/no/health/healthy-weight/' },
+      { name: 'Militær kroppsfett-kalkulator', path: '/no/health/army-body-fat/' },
+    ]
+  },
+  {
+    subcategory: 'Trening & Fitness',
+    tools: [
+      { name: 'Tempo-kalkulator (Pace)', path: '/no/health/pace/' },
+    ]
+  }
+];
+
+const otherCategories = [
+  {
+    subcategory: 'Andre Allround-Verktøy',
+    tools: [
+      { name: 'Karaktersnitt-kalkulator (GPA)', path: '/no/other/gpa/' },
+      { name: 'Kjøregodtgjørelse', path: '/no/other/mileage/' },
+      { name: 'Tidskalkulator', path: '/no/other/time/' },
+      { name: 'Datokalkulator', path: '/no/other/date/' },
+      { name: 'Alderskalkulator', path: '/no/other/age/' },
+      { name: 'Betong- og byggekalkulator', path: '/no/other/concrete/' },
+    ]
+  }
+];
+---
+
+<Layout
+  title="Online kalkulator — Gratis økonomi-, matematikk- og helsekalkulatorer"
+  description="Gratis online kalkulatorer for økonomi, matematikk, helse og mye mer. Få umiddelbare resultater med over 150 interaktive verktøy."
+  keywords="online kalkulator, kalkulator, boliglånskalkulator, rentesrentekalkulator, bmi kalkulator, lånekalkulator"
+  canonical="https://holacalculator.com/no/"
+  ogImageAlt="Hola Calculator — Gratis online kalkulatorer"
+>
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        
+        <div class="lg:col-span-5 w-full">
+          <div class="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2">
+            <Calculator class="h-4 w-4 text-blue-500" />
+            <span>Interaktiv kalkulator</span>
+          </div>
+          <StandardCalculator />
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+              Gratis online kalkulatorer
+            </h1>
+            <p class="text-sm text-[var(--text-body)] leading-relaxed">
+              Verktøy uten ventetid med sanntidsoppdateringer, interaktive glidebrytere og enkel URL-deling.
+            </p>
+          </div>
+
+          <div class="relative w-full">
+            <div class="relative flex items-center">
+              <Search class="absolute left-4 h-5 w-5 text-[var(--text-muted)] pointer-events-none" />
+              <input
+                id="global-search-input-no"
+                type="text"
+                placeholder="Søk etter kalkulator (f.eks. compound interest, percentage, BMI)..."
+                class="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] py-3.5 pl-12 pr-4 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 shadow-sm transition-all"
+              />
+            </div>
+            
+            <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[var(--text-muted)] font-medium mr-1">Populært:</span>
+              {popularChips.map(chip => (
+                <a
+                  href={chip.path}
+                  class="px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-blue-500 hover:border-blue-500/30 transition-all font-medium"
+                >
+                  {chip.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories sections -->
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-20">
+    
+    <!-- Section: Finance -->
+    <section id="section-finance" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <TrendingUp class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Økonomiske kalkulatorer</h2>
+            <p class="text-xs text-[var(--text-body)]">Boliglån, investering og forbrukslån</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {financialCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-blue-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Beregn →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Math -->
+    <section id="section-math" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <Percent class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Matematiske kalkulatorer</h2>
+            <p class="text-xs text-[var(--text-body)]">Geometri, statistikk og algebra</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {mathCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-purple-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Beregn →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Health -->
+    <section id="section-health" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <HeartPulse class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Helsekalkulatorer</h2>
+            <p class="text-xs text-[var(--text-body)]">Kroppssammensetning og treningsmålinger</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {healthCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-emerald-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Beregn →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Other -->
+    <section id="section-other" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <Wrench class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Generelle verktøy</h2>
+            <p class="text-xs text-[var(--text-body)]">Dato, tidsbruk og byggeprosjekter</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {otherCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-amber-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Beregn →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Interactive Explorer Panel (SEO content blocks in premium IDE style) -->
+    <section id="developer-explorer-section" class="scroll-mt-20 border-t border-[var(--border-hairline)] pt-16">
+      <div class="mb-6">
+        <h2 class="text-xl font-extrabold text-[var(--text-ink)] tracking-tight">Dokumentasjonsindex</h2>
+        <p class="text-xs text-[var(--text-muted)]">Les gjennom vår fullstendige oversikt over innebygde kalkulatorer og funksjoner.</p>
+      </div>
+
+      <div class="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
+        
+        <!-- Sidebar File Tree -->
+        <div class="md:col-span-4 border-r border-[var(--border-hairline)] bg-[var(--bg-soft)]/50 p-4 sm:p-5 flex flex-col justify-between select-none">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mb-4 px-2">
+              <span>EXPLORER</span>
+              <span class="text-blue-500">v4.0.0</span>
+            </div>
+            
+            <nav id="seo-explorer-nav-no" class="space-y-1">
+              <!-- Tab 1 -->
+              <button data-tab="finance" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer active">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-blue-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">finance</span>
+                </div>
+                <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full font-mono-numbers">50+ verktøy</span>
+              </button>
+              
+              <!-- Tab 2 -->
+              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">health</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">20+ verktøy</span>
+              </button>
+              
+              <!-- Tab 3 -->
+              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-purple-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">math</span>
+                </div>
+                <span class="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400 px-2 py-0.5 rounded-full font-mono-numbers">30+ verktøy</span>
+              </button>
+              
+              <!-- Tab 4 -->
+              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">general</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">15+ verktøy</span>
+              </button>
+              
+              <!-- Tab 5 -->
+              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-amber-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">about</span>
+                </div>
+                <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full font-mono-numbers">Info</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+        
+        <!-- Code Editor Panel -->
+        <div class="md:col-span-8 flex flex-col bg-[var(--bg-card)] seo-editor-panel relative min-h-[450px]">
+          <!-- Window Header bar -->
+          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm select-none">
+            <!-- Left spacer to center the tab -->
+            <div></div>
+            
+            <!-- File Name Tab -->
+            <div class="justify-self-center flex items-center gap-1.5 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
+              <span class="text-blue-500 font-mono">{}</span>
+              <span id="active-file-name-no">finance</span>
+            </div>
+            
+            <!-- Actions -->
+            <div class="justify-self-end text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded px-2 py-1 uppercase tracking-wide">
+              Skrivebeskyttet
+            </div>
+          </div>
+          
+          <!-- Content View Area -->
+          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px]">
+            
+            <!-- Tab 1: Finance Content -->
+            <div id="seo-tab-finance-no" class="seo-tab-content-no block prose-seo space-y-4">
+              <p>
+                Vår samling av <strong>Økonomiske kalkulatorer</strong> er en av de største på nett. Planlegger du boligkjøp? Bruk vår <strong>boliglånskalkulator</strong>, <strong>nedbetalingsplan</strong>, <strong>egenkapitalkalkulator</strong> eller <strong>refinansieringskalkulator</strong>.
+              </p>
+              <p>
+                Gjeldsstyring er enklere med våre verktøy: <strong>Lånekalkulator</strong>, <strong>Billånskalkulator</strong>, <strong>forbrukslån-kalkulator</strong> og <strong>studentlån-kalkulator</strong> hjelper deg å beregne kostnadene. Med <strong>Kontant vs. Finansiering</strong> kan du raskt se hvilken løsning som lønner seg.
+              </p>
+              <p>
+                Planlegger du pensjon eller investeringer? Vår <strong>rentesrentekalkulator</strong>, <strong>pensjonskalkulator</strong> og <strong>investeringskalkulator</strong> gir deg rask oversikt. Kombinert med <strong>sparekalkulatoren</strong> og <strong>ROI-kalkulatoren</strong> får du full kontroll over fremtidsøkonomien din.
+              </p>
+              <p>
+                Skatt og lønn gjort enkelt: <strong>Inntektsskatt-kalkulator</strong> og <strong>MVA-kalkulator</strong> forenkler beregninger for privatpersoner og bedrifter. Lønnsberegning løser du raskt med <strong>lønnskalkulator</strong> og <strong>nettolønn-kalkulator</strong>.
+              </p>
+              <p>
+                Daglige verktøy som <strong>budsjettkalkulator</strong>, <strong>valutakalkulator</strong>, <strong>inflasjonskalkulator</strong>, <strong>rabattkalkulator</strong> og <strong>margin-kalkulator</strong> hjelper deg i hverdagen.
+              </p>
+            </div>
+            
+            <!-- Tab 2: Health Content -->
+            <div id="seo-tab-health-no" class="seo-tab-content-no hidden prose-seo space-y-4">
+              <p>
+                Ta vare på helsen din med våre <strong>helsekalkulatorer</strong>. Sjekk kroppssammensetningen med <strong>BMI-kalkulator</strong>, <strong>kroppsfett-kalkulator</strong>, <strong>idealvekt-kalkulator</strong> og <strong>fettfri kroppsmasse-kalkulator</strong>.
+              </p>
+              <p>
+                For løpere og aktive har vi en <strong>tempo-kalkulator (Pace)</strong>. For svangerskap og fertilitet kan du bruke vår <strong>terminkalkulator</strong> og <strong>ovulasjonskalkulator</strong> for pålitelig veiledning.
+              </p>
+            </div>
+            
+            <!-- Tab 3: Math Content -->
+            <div id="seo-tab-math-no" class="seo-tab-content-no hidden prose-seo space-y-4">
+              <p>
+                Både for skolen og laboratoriet er våre matteverktøy perfekte. Bruk <strong>brøkkalkulator</strong>, <strong>prosentkalkulator</strong>, <strong>gjennomsnittskalkulator</strong> og <strong>teilerkalkulator</strong> for daglige oppgaver.
+              </p>
+              <p>
+                For statistikk har vi <strong>stikkprøvestørrelse</strong>, <strong>Z-score-kalkulator</strong>, <strong>standardavvikskalkulator</strong> og <strong>sannsynlighetskalkulator</strong>. Innen geometri tilbyr vi <strong>arealkalkulator</strong>, <strong>volumkalkulator</strong> og trekantberegninger.
+              </p>
+            </div>
+            
+            <!-- Tab 4: General Content -->
+            <div id="seo-tab-general-no" class="seo-tab-content-no hidden prose-seo space-y-4">
+              <p>
+                Hold orden på timeplanen. Vår <strong>datokalkulator</strong>, <strong>alderskalkulator</strong>, <strong>tidskalkulator</strong> og <strong>dagersteller</strong> sørger for at du har kontroll. For bygg- og anlegg kan du beregne betongmengde og areal direkte.
+              </p>
+            </div>
+            
+            <!-- Tab 5: About Content -->
+            <div id="seo-tab-about-no" class="seo-tab-content-no hidden prose-seo space-y-4">
+              <p>
+                Hver kalkulator på Hola Calculator leverer resultater uten at du må klikke: Verdiene oppdateres i sanntid mens du skriver, uten at du må trykke på en "Beregn"-knapp. Alle verktøy er <strong>100% gratis</strong> og krever verken e-post eller registrering. Takket være statisk nettstedsgenerering (SSG) laster sidene lynraskt. Med over 150 verktøy er Hola Calculator den eneste kalkulatorsiden du trenger.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Section: FAQ -->
+    <section id="section-faq" class="scroll-mt-20 border-t border-[var(--border-hairline)] pt-16">
+      <div class="mb-10 text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">Ofte stilte spørsmål (FAQ)</h2>
+        <p class="mt-3 text-base text-[var(--text-body)]">Alt du trenger å vite om Hola Calculator</p>
+      </div>
+
+      <div class="mx-auto max-w-4xl divide-y divide-[var(--border-hairline)]">
+        {faqsNo.map((faq, index) => (
+          <div class="py-6" class="faq-item">
+            <details class="group">
+              <summary class="flex justify-between items-center font-semibold text-[var(--text-ink)] cursor-pointer list-none text-base">
+                <span>{faq.q}</span>
+                <span class="transition group-open:rotate-180">
+                  <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="h-5 w-5 text-[var(--text-muted)]"><path d="M6 9l6 6 6-6"></path></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-[var(--text-body)] leading-relaxed pl-1">
+                {faq.a}
+              </p>
+            </details>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Layout>
+
+<script>
+  const searchInputNo = document.getElementById('global-search-input-no') as HTMLInputElement;
+  const toolItemsNo = document.querySelectorAll('.tool-item');
+
+  searchInputNo?.addEventListener('input', () => {
+    const q = searchInputNo.value.toLowerCase().trim();
+
+    toolItemsNo.forEach((item) => {
+      const parentLi = item.closest('li');
+      const text = item.textContent?.toLowerCase() || '';
+
+      if (text.includes(q)) {
+        if (parentLi) parentLi.style.display = 'block';
+      } else {
+        if (parentLi) parentLi.style.display = 'none';
+      }
+    });
+  });
+
+  // Category Explorer Tab Switcher
+  const explorerButtonsNo = document.querySelectorAll('#seo-explorer-nav-no button');
+  const explorerContentsNo = document.querySelectorAll('.seo-tab-content-no');
+  const activeFileNameNo = document.getElementById('active-file-name-no');
+
+  explorerButtonsNo.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      // Toggle active classes on tabs
+      explorerButtonsNo.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Toggle active contents
+      explorerContentsNo.forEach(content => {
+        if (content.id === `seo-tab-${tabId}-no`) {
+          content.classList.remove('hidden');
+          content.classList.add('block');
+        } else {
+          content.classList.remove('block');
+          content.classList.add('hidden');
+        }
+      });
+
+      // Update Header active tab text
+      if (activeFileNameNo && tabId) {
+        activeFileNameNo.textContent = tabId;
+      }
+    });
+  });
+</script>

@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { Sun, Moon, Globe, Menu, X, Calculator } from 'lucide-astro';
+import { languages } from '../i18n/ui';
 
 const url = Astro.url;
 const currentLang = getLangFromUrl(url);
@@ -8,14 +9,11 @@ const t = useTranslations(currentLang);
 
 const currentPath = url.pathname;
 
-const targetLang = currentLang === 'en' ? 'es' : 'en';
-const langSwitchPath = getLocalizedPath(currentPath, targetLang);
-
 const navLinks = [
-  { name: 'Finance', path: currentLang === 'en' ? '/#section-finance' : '/es/#section-finance', anchor: 'section-finance' },
-  { name: 'Math', path: currentLang === 'en' ? '/#section-math' : '/es/#section-math', anchor: 'section-math' },
-  { name: 'Health', path: currentLang === 'en' ? '/#section-health' : '/es/#section-health', anchor: 'section-health' },
-  { name: 'Other', path: currentLang === 'en' ? '/#section-other' : '/es/#section-other', anchor: 'section-other' },
+  { name: currentLang === 'en' ? 'Finance' : currentLang === 'es' ? 'Finanzas' : currentLang === 'fr' ? 'Finance' : currentLang === 'de' ? 'Finanzen' : 'Finans', path: currentLang === 'en' ? '/#section-finance' : `/${currentLang}/#section-finance`, anchor: 'section-finance' },
+  { name: currentLang === 'en' ? 'Math' : currentLang === 'es' ? 'Matemáticas' : currentLang === 'fr' ? 'Maths' : currentLang === 'de' ? 'Mathematik' : 'Matematikk', path: currentLang === 'en' ? '/#section-math' : `/${currentLang}/#section-math`, anchor: 'section-math' },
+  { name: currentLang === 'en' ? 'Health' : currentLang === 'es' ? 'Salud' : currentLang === 'fr' ? 'Santé' : currentLang === 'de' ? 'Gesundheit' : 'Helse', path: currentLang === 'en' ? '/#section-health' : `/${currentLang}/#section-health`, anchor: 'section-health' },
+  { name: currentLang === 'en' ? 'Other' : currentLang === 'es' ? 'Otros' : currentLang === 'fr' ? 'Autres' : currentLang === 'de' ? 'Sonstige' : 'Andre', path: currentLang === 'en' ? '/#section-other' : `/${currentLang}/#section-other`, anchor: 'section-other' },
 ];
 ---
 
@@ -24,7 +22,7 @@ const navLinks = [
 
     <!-- Logo & Brand -->
     <div class="flex items-center gap-5">
-      <a href={currentLang === 'en' ? '/' : '/es/'} class="group flex items-center gap-2.5 shrink-0">
+      <a href={currentLang === 'en' ? '/' : `/${currentLang}/`} class="group flex items-center gap-2.5 shrink-0">
         <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--text-ink)] text-[var(--bg-canvas)] shadow-sm transition-transform duration-200 group-hover:scale-105">
           <Calculator class="h-3.5 w-3.5" />
         </div>
@@ -63,15 +61,33 @@ const navLinks = [
         <kbd class="ml-1 text-[9px] font-sans px-1.5 py-0.5 rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] bg-[var(--bg-canvas)] leading-none">⌘K</kbd>
       </button>
 
-      <!-- Language Switcher -->
-      <a
-        href={langSwitchPath}
-        aria-label="Switch language"
-        class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition-all duration-150"
-      >
-        <Globe class="h-3.5 w-3.5" />
-        <span>{currentLang === 'en' ? 'ES' : 'EN'}</span>
-      </a>
+      <!-- Language Switcher Dropdown (Pure CSS Hover) -->
+      <div class="relative inline-block text-left group/lang" id="lang-dropdown-wrapper">
+        <button
+          type="button"
+          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition-all duration-150 cursor-pointer"
+        >
+          <Globe class="h-3.5 w-3.5" />
+          <span>{currentLang.toUpperCase()}</span>
+        </button>
+
+        <div
+          class="hidden group-hover/lang:block absolute right-0 mt-0 pt-1.5 w-36 rounded-xl z-50"
+          role="menu"
+        >
+          <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-lg overflow-hidden py-1">
+            {Object.entries(languages).map(([code, name]) => (
+              <a
+                href={getLocalizedPath(currentPath, code as any)}
+                class={`block px-4 py-2 text-xs text-[var(--text-body)] hover:bg-[var(--bg-soft)] hover:text-[var(--text-ink)] transition-colors ${currentLang === code ? 'font-bold bg-[var(--bg-soft)] text-[var(--text-ink)]' : ''}`}
+                role="menuitem"
+              >
+                {name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <!-- Theme Toggle -->
       <button
@@ -108,11 +124,15 @@ const navLinks = [
           {link.name}
         </a>
       ))}
-      <div class="mt-2 pt-2 border-t border-[var(--border-hairline)] flex items-center gap-2">
-        <a href={langSwitchPath} class="flex items-center gap-1.5 px-3 py-2 text-sm font-mono text-[var(--text-body)] hover:text-[var(--text-ink)]">
-          <Globe class="h-4 w-4" />
-          {currentLang === 'en' ? 'Español' : 'English'}
-        </a>
+      <div class="mt-2 pt-2 border-t border-[var(--border-hairline)] flex flex-wrap gap-2">
+        {Object.entries(languages).map(([code, name]) => (
+          <a
+            href={getLocalizedPath(currentPath, code as any)}
+            class={`px-3 py-1.5 text-xs font-mono rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-[var(--text-ink)] ${currentLang === code ? 'font-bold bg-[var(--text-ink)] text-[var(--bg-canvas)]' : ''}`}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))}
       </div>
     </nav>
   </div>

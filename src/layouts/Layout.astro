@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import { getLangFromUrl } from '../i18n/utils';
+import { languages } from '../i18n/ui';
 import '../styles/global.css';
 
 interface Props {
@@ -34,17 +35,48 @@ const {
   structuredData,
 } = Astro.props;
 
-// Compute hreflang alternates
-const isEsPage = Astro.url.pathname.startsWith('/es');
-const enPath = isEsPage ? Astro.url.pathname.replace(/^\/es/, '') || '/' : Astro.url.pathname;
-const esPath = isEsPage ? Astro.url.pathname : `/es${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`;
-const hreflangEn = `${siteUrl}${enPath}`;
-const hreflangEs = `${siteUrl}${esPath}`;
+// Compute clean path without language prefix
+let cleanPath = url.pathname;
+for (const lang of Object.keys(languages)) {
+  if (cleanPath.startsWith(`/${lang}/`)) {
+    cleanPath = cleanPath.substring(lang.length + 1);
+    break;
+  } else if (cleanPath === `/${lang}`) {
+    cleanPath = '/';
+    break;
+  }
+}
+if (!cleanPath.startsWith('/')) {
+  cleanPath = '/' + cleanPath;
+}
+
+// Generate alternates
+const hreflangAlternates = Object.keys(languages).map(lang => {
+  const localizedPath = lang === 'en' ? cleanPath : `/${lang}${cleanPath === '/' ? '' : cleanPath}`;
+  return {
+    lang,
+    href: `${siteUrl}${localizedPath}`
+  };
+});
+const xDefaultHref = `${siteUrl}${cleanPath}`;
 ---
 
 <!doctype html>
 <html lang={currentLang} class="dark">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N77T7FK4R"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1N77T7FK4R');
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1747821589612929" crossorigin="anonymous"></script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -61,10 +93,11 @@ const hreflangEs = `${siteUrl}${esPath}`;
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
     <link rel="canonical" href={canonical} />
 
-    <!-- Hreflang for multilingual SEO (en / es) -->
-    <link rel="alternate" hreflang="en" href={hreflangEn} />
-    <link rel="alternate" hreflang="es" href={hreflangEs} />
-    <link rel="alternate" hreflang="x-default" href={hreflangEn} />
+    <!-- Hreflang for multilingual SEO -->
+    {hreflangAlternates.map(alt => (
+      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
@@ -77,11 +110,10 @@ const hreflangEs = `${siteUrl}${esPath}`;
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content="Hola Calculator" />
-    <meta property="og:locale" content={currentLang === 'es' ? 'es_ES' : 'en_US'} />
-    {currentLang === 'es'
-      ? <meta property="og:locale:alternate" content="en_US" />
-      : <meta property="og:locale:alternate" content="es_ES" />
-    }
+    <meta property="og:locale" content={currentLang === 'es' ? 'es_ES' : currentLang === 'fr' ? 'fr_FR' : currentLang === 'de' ? 'de_DE' : currentLang === 'no' ? 'nb_NO' : 'en_US'} />
+    {Object.keys(languages).filter(l => l !== currentLang).map(l => (
+      <meta property="og:locale:alternate" content={l === 'es' ? 'es_ES' : l === 'fr' ? 'fr_FR' : l === 'de' ? 'de_DE' : l === 'no' ? 'nb_NO' : 'en_US'} />
+    ))}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

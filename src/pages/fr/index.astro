@@ -1,0 +1,608 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StandardCalculator from '../../components/StandardCalculator.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2 } from 'lucide-astro';
+import { faqsFr } from '../../utils/faqs';
+
+const url = Astro.url;
+const currentLang = getLangFromUrl(url);
+const t = useTranslations(currentLang);
+
+const popularChips = [
+  { name: 'Hypothèques', path: '/fr/finance/mortgage/' },
+  { name: 'Intérêt Composé', path: '/fr/finance/compound-interest/' },
+  { name: 'Pourcentages', path: '/fr/math/percentage/' },
+  { name: 'Calculatrice d\'IMC', path: '/fr/health/bmi/' },
+  { name: 'Prêt Auto', path: '/fr/finance/auto-loan/' },
+  { name: 'Calories', path: '/fr/health/calorie/' },
+  { name: 'Moyenne / GPA', path: '/fr/other/gpa/' },
+  { name: 'Scientifique', path: '/fr/math/scientific/' },
+];
+
+const financialCategories = [
+  {
+    subcategory: 'Immobilier et Prêts Hypothécaires',
+    tools: [
+      { name: 'Calculatrice d\'Hypothèques', path: '/fr/finance/mortgage/', active: true },
+      { name: 'Calculatrice d\'Amortissement', path: '/fr/finance/amortization/' },
+      { name: 'Paiement Anticipé d\'Hypothèque', path: '/fr/finance/mortgage-payoff/' },
+      { name: 'Aptitude à l\'Achat de Logement', path: '/fr/finance/house-affordability/' },
+      { name: 'Calculatrice de Loyer', path: '/fr/finance/rent/' },
+      { name: 'Rapport Dette-Revenu (DTI)', path: '/fr/finance/dti/' },
+      { name: 'Calculatrice Immobilière', path: '/fr/finance/real-estate/' },
+      { name: 'Refinancement d\'Hypothèque', path: '/fr/finance/refinance/' },
+      { name: 'Propriétés de Location', path: '/fr/finance/rental-property/' },
+      { name: 'Calculatrice de TAEG', path: '/fr/finance/apr/' },
+      { name: 'Prêt FHA', path: '/fr/finance/fha-loan/' },
+      { name: 'Hypothèque VA', path: '/fr/finance/va-mortgage/' },
+      { name: 'Prêt sur Valeur Nette', path: '/fr/finance/home-equity/' },
+      { name: 'Calculatrice HELOC', path: '/fr/finance/heloc/' },
+      { name: 'Apport / Acompte', path: '/fr/finance/down-payment/' },
+      { name: 'Louer vs. Acheter', path: '/fr/finance/rent-vs-buy/' },
+    ]
+  },
+  {
+    subcategory: 'Véhicules et Prêts Auto',
+    tools: [
+      { name: 'Calculatrice de Prêt Auto', path: '/fr/finance/auto-loan/' },
+      { name: 'Calculatrice de Location Auto', path: '/fr/finance/auto-lease/' },
+      { name: 'Remboursement vs. Intérêt Faible', path: '/fr/finance/cash-back-vs-low-interest/' },
+    ]
+  },
+  {
+    subcategory: 'Investissement et Retraite',
+    tools: [
+      { name: 'Calculatrice d\'Intérêt Composé', path: '/fr/finance/compound-interest/', active: true },
+      { name: 'Calculatrice d\'Intérêts', path: '/fr/finance/interest/' },
+      { name: 'Calculatrice d\'Investissement', path: '/fr/finance/investment/' },
+      { name: 'Calculatrice de Retraite', path: '/fr/finance/retirement/' },
+      { name: 'Calculatrice 401K', path: '/fr/finance/401k/' },
+      { name: 'Calculatrice de Pension', path: '/fr/finance/pension/' },
+      { name: 'Sécurité Sociale', path: '/fr/finance/social-security/' },
+      { name: 'Calculatrice d\'Annuités', path: '/fr/finance/annuity/' },
+      { name: 'Versement d\'Annuités', path: '/fr/finance/annuity-payout/' },
+      { name: 'Calculatrice Roth IRA', path: '/fr/finance/roth-ira/' },
+      { name: 'Calculatrice IRA', path: '/fr/finance/ira/' },
+      { name: 'Distribution Minimale RMD', path: '/fr/finance/rmd/' },
+    ]
+  },
+  {
+    subcategory: 'Impôts, Dettes et Salaire',
+    tools: [
+      { name: 'Impôt sur le Revenu', path: '/fr/finance/income-tax/' },
+      { name: 'Calculatrice de Salaire', path: '/fr/finance/salary/' },
+      { name: 'Salaire Net / Chèque', path: '/fr/finance/take-home-paycheck/' },
+      { name: 'Impôt sur le Mariage', path: '/fr/finance/marriage-tax/' },
+      { name: 'Impôt sur les Successions', path: '/fr/finance/estate-tax/' },
+      { name: 'Calculatrice de Commissions', path: '/fr/finance/commission/' },
+      { name: 'Calculatrice de Prêts', path: '/fr/finance/loan/' },
+      { name: 'Paiement de Cartes de Crédit', path: '/fr/finance/credit-card-payoff/' },
+      { name: 'Consolidation de Dettes', path: '/fr/finance/debt-consolidation/' },
+      { name: 'Prêts Étudiants', path: '/fr/finance/student-loan/' },
+      { name: 'Convertisseur de Devises', path: '/fr/finance/currency/' },
+      { name: 'Calculatrice d\'Inflation', path: '/fr/finance/inflation/' },
+      { name: 'Taxe sur les Ventes', path: '/fr/finance/sales-tax/' },
+    ]
+  }
+];
+
+const mathCategories = [
+  {
+    subcategory: 'Mathématiques Standard',
+    tools: [
+      { name: 'Calculatrice Basique', path: '/fr/math/basic/' },
+      { name: 'Calculatrice Scientifique', path: '/fr/math/scientific/' },
+      { name: 'Calculatrice de Fractions', path: '/fr/math/fraction/' },
+      { name: 'Calculatrice de Pourcentages', path: '/fr/math/percentage/', active: true },
+      { name: 'Générateur de Nombres Aléatoires', path: '/fr/math/rng/' },
+      { name: 'Pourcentage d\'Erreur', path: '/fr/math/percent-error/' },
+      { name: 'Calculatrice d\'Exposants', path: '/fr/math/exponent/' },
+      { name: 'Calculatrice Binaire', path: '/fr/math/binary/' },
+      { name: 'Calculatrice Hexadécimale', path: '/fr/math/hex/' },
+      { name: 'Séquence Numérique', path: '/fr/math/number-sequence/' },
+    ]
+  },
+  {
+    subcategory: 'Statistiques',
+    tools: [
+      { name: 'Taille de l\'Échantillon', path: '/fr/math/sample-size/' },
+      { name: 'Calculatrice de Probabilités', path: '/fr/math/probability/' },
+      { name: 'Calculatrice Statistique', path: '/fr/math/statistics/' },
+      { name: 'Moyenne / Médiane / Mode / Étendue', path: '/fr/math/mean-median-mode/' },
+      { name: 'Permutations et Combinaisons', path: '/fr/math/permutation-combination/' },
+      { name: 'Score Z (Z-Score)', path: '/fr/math/z-score/' },
+      { name: 'Intervalle de Confiance', path: '/fr/math/confidence-interval/' },
+      { name: 'Écart Type', path: '/fr/math/standard-deviation/' },
+    ]
+  },
+  {
+    subcategory: 'Géométrie',
+    tools: [
+      { name: 'Calculatrice de Triangles', path: '/fr/math/triangle/' },
+      { name: 'Calculatrice de Volume', path: '/fr/math/volume/' },
+      { name: 'Calculatrice de Pentes', path: '/fr/math/slope/' },
+      { name: 'Calculatrice d\'Aire', path: '/fr/math/area/' },
+      { name: 'Calculatrice de Distance', path: '/fr/math/distance/' },
+    ]
+  }
+];
+
+const healthCategories = [
+  {
+    subcategory: 'Métriques Corporelles',
+    tools: [
+      { name: 'Indice de Masse Corporelle (IMC)', path: '/fr/health/bmi/', active: true },
+      { name: 'Calculatrice de Calories', path: '/fr/health/calorie/' },
+      { name: 'Grasse Corporelle', path: '/fr/health/body-fat/' },
+      { name: 'Taux Métabolique Basal (BMR)', path: '/fr/health/bmr/' },
+      { name: 'Poids Idéal', path: '/fr/health/ideal-weight/' },
+      { name: 'Masse Corporelle Maigre', path: '/fr/health/lean-body-mass/' },
+      { name: 'Poids Santé', path: '/fr/health/healthy-weight/' },
+      { name: 'Graisse Corporelle Militaire', path: '/fr/health/army-body-fat/' },
+    ]
+  },
+  {
+    subcategory: 'Sport et Fitness',
+    tools: [
+      { name: 'Calculatrice de Rythme (Pace)', path: '/fr/health/pace/' },
+    ]
+  }
+];
+
+const otherCategories = [
+  {
+    subcategory: 'Autres Utilitaires Généraux',
+    tools: [
+      { name: 'Calculatrice de Moyenne / GPA', path: '/fr/other/gpa/' },
+      { name: 'Calculatrice de Kilométrage', path: '/fr/other/mileage/' },
+      { name: 'Calculatrice de Temps', path: '/fr/other/time/' },
+      { name: 'Calculatrice de Dates', path: '/fr/other/date/' },
+      { name: 'Calculatrice d\'Âge', path: '/fr/other/age/' },
+      { name: 'Calculatrice de Béton / Construction', path: '/fr/other/concrete/' },
+    ]
+  }
+];
+---
+
+<Layout
+  title="Calculatrice en Ligne — Calculatrices Gratuites de Finance, Mathématiques et Santé"
+  description="Calculatrices gratuites en ligne pour la finance, les mathématiques, la santé et plus encore. Obtenez des résultats instantanés avec nos 150+ outils interactifs."
+  keywords="calculatrice en ligne, calculatrice, hypothèque, intérêt composé, IMC, prêt, impôts, salaire"
+  canonical="https://holacalculator.com/fr/"
+  ogImageAlt="Hola Calculator — Calculatrices Gratuites en Ligne"
+>
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        
+        <div class="lg:col-span-5 w-full">
+          <div class="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider mb-2">
+            <Calculator class="h-4 w-4 text-blue-500" />
+            <span>Calculatrice Interactive</span>
+          </div>
+          <StandardCalculator />
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+              Calculatrices Gratuites en Ligne
+            </h1>
+            <p class="text-sm text-[var(--text-body)] leading-relaxed">
+              Outils réactifs sans backend avec mise à jour en temps réel, curseurs de réglage interactifs et liens de partage rapides.
+            </p>
+          </div>
+
+          <div class="relative w-full">
+            <div class="relative flex items-center">
+              <Search class="absolute left-4 h-5 w-5 text-[var(--text-muted)] pointer-events-none" />
+              <input
+                id="global-search-input-fr"
+                type="text"
+                placeholder="Rechercher une calculatrice (ex. compound interest, percentage, BMI)..."
+                class="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] py-3.5 pl-12 pr-4 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 shadow-sm transition-all"
+              />
+            </div>
+            
+            <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[var(--text-muted)] font-medium mr-1">Populaire :</span>
+              {popularChips.map(chip => (
+                <a
+                  href={chip.path}
+                  class="px-2.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-soft)] text-[var(--text-body)] hover:text-blue-500 hover:border-blue-500/30 transition-all font-medium"
+                >
+                  {chip.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories sections -->
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-20">
+    
+    <!-- Section: Finance -->
+    <section id="section-finance" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <TrendingUp class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Financières</h2>
+            <p class="text-xs text-[var(--text-body)]">Hypothèques, investissements et prêts</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {financialCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-blue-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Math -->
+    <section id="section-math" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+            <Percent class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Mathématiques</h2>
+            <p class="text-xs text-[var(--text-body)]">Géométrie, statistiques et algèbre</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {mathCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-purple-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Health -->
+    <section id="section-health" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <HeartPulse class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices de Santé</h2>
+            <p class="text-xs text-[var(--text-body)]">Métriques physiques et de fitness</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {healthCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-emerald-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Other -->
+    <section id="section-other" class="scroll-mt-20">
+      <div class="mb-8 flex items-center justify-between border-b border-[var(--border-hairline)] pb-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <Wrench class="h-4.5 w-4.5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-[var(--text-ink)]">Calculatrices Générales</h2>
+            <p class="text-xs text-[var(--text-body)]">Dates, temps, et construction</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {otherCategories.map(cat => (
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-hairline)] pb-2 mb-4">
+              {cat.subcategory}
+            </h3>
+            <ul class="space-y-2.5">
+              {cat.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.path}
+                    class="tool-item text-sm font-medium text-[var(--text-ink)] hover:text-amber-500 transition-colors flex items-center justify-between"
+                  >
+                    <span>{tool.name}</span>
+                    <span class="text-[10px] font-mono text-[var(--text-muted)] opacity-50">Calculer →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Interactive Explorer Panel (SEO content blocks in premium IDE style) -->
+    <section id="developer-explorer-section" class="scroll-mt-20 border-t border-[var(--border-hairline)] pt-16">
+      <div class="mb-6">
+        <h2 class="text-xl font-extrabold text-[var(--text-ink)] tracking-tight">Index de la Base d'Outils</h2>
+        <p class="text-xs text-[var(--text-muted)]">Consultez notre documentation complète sur les outils et utilitaires intégrés.</p>
+      </div>
+
+      <div class="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12 min-h-[480px]">
+        
+        <!-- Sidebar File Tree -->
+        <div class="md:col-span-4 border-r border-[var(--border-hairline)] bg-[var(--bg-soft)]/50 p-4 sm:p-5 flex flex-col justify-between select-none">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mb-4 px-2">
+              <span>EXPLORATEUR</span>
+              <span class="text-blue-500">v4.0.0</span>
+            </div>
+            
+            <nav id="seo-explorer-nav-fr" class="space-y-1">
+              <!-- Tab 1 -->
+              <button data-tab="finance" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer active">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-blue-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">finance</span>
+                </div>
+                <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full font-mono-numbers">50+ outils</span>
+              </button>
+              
+              <!-- Tab 2 -->
+              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">health</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">20+ outils</span>
+              </button>
+              
+              <!-- Tab 3 -->
+              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-purple-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">math</span>
+                </div>
+                <span class="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400 px-2 py-0.5 rounded-full font-mono-numbers">30+ outils</span>
+              </button>
+              
+              <!-- Tab 4 -->
+              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">general</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">15+ outils</span>
+              </button>
+              
+              <!-- Tab 5 -->
+              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-amber-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">about</span>
+                </div>
+                <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full font-mono-numbers">Info</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+        
+        <!-- Code Editor Panel -->
+        <div class="md:col-span-8 flex flex-col bg-[var(--bg-card)] seo-editor-panel relative min-h-[450px]">
+          <!-- Window Header bar -->
+          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm select-none">
+            <!-- Left spacer to center the tab -->
+            <div></div>
+            
+            <!-- File Name Tab -->
+            <div class="justify-self-center flex items-center gap-1.5 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
+              <span class="text-blue-500 font-mono">{}</span>
+              <span id="active-file-name-fr">finance</span>
+            </div>
+            
+            <!-- Actions -->
+            <div class="justify-self-end text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded px-2 py-1 uppercase tracking-wide">
+              Lecture seule
+            </div>
+          </div>
+          
+          <!-- Content View Area -->
+          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px]">
+            
+            <!-- Tab 1: Finance Content -->
+            <div id="seo-tab-finance-fr" class="seo-tab-content-fr block prose-seo space-y-4">
+              <p>
+                Notre suite de <strong>Calculatrices Financières</strong> est l'une des plus vastes collections disponibles en ligne. Vous prévoyez d'acheter une maison ? Utilisez notre <strong>Calculatrice d'Hypothèques</strong>, <strong>Calculatrice d'Amortissement</strong>, <strong>Calculatrice de Remboursement Anticipé d'Hypothèque</strong>, <strong>Calculatrice d'Aptitude d'Achat Immobilier</strong>, ou <strong>Calculatrice d'Apport</strong>. Pour des prêts garantis, essayez notre <strong>Calculatrice de Prêt FHA</strong> ou <strong>Calculatrice de Prêt VA</strong>.
+              </p>
+              <p>
+                Gérer vos dettes devient plus facile grâce à nos outils : <strong>Calculatrice de Prêts</strong>, <strong>Calculatrice de Prêt Auto</strong>, <strong>Calculatrice de Prêt Personnel</strong>, <strong>Calculatrice de Prêt Professionnel</strong> et <strong>Calculatrice de Prêt Étudiant</strong>. Pour le leasing, découvrez notre <strong>Calculatrice de Location de Véhicule</strong>. Si vous hésitez sur le financement, notre outil <strong>Remboursement vs. Intérêt Faible</strong> vous aide à prendre la bonne décision.
+              </p>
+              <p>
+                Vous préparez votre retraite ou planifiez des placements ? Nos outils <strong>Calculatrice de Retraite</strong>, <strong>Calculatrice 401K</strong>, <strong>Calculatrice IRA</strong>, <strong>Calculatrice Roth IRA</strong> et <strong>Calculatrice d'Annuités</strong> couvrent toutes les situations. Associez-les à nos outils de projection comme la <strong>Calculatrice d'Investissement</strong>, <strong>Calculatrice d'Épargne</strong>, <strong>Calculatrice de CD</strong>, <strong>Calculatrice de Valeur Future</strong>, <strong>Calculatrice de Valeur Présente</strong> et <strong>Calculatrice de ROI</strong> pour obtenir une vue d'ensemble de votre patrimoine.
+              </p>
+              <p>
+                Simplifiez votre fiscalité : notre <strong>Calculatrice d'Impôt sur le Revenu</strong>, <strong>Calculatrice de Taxe sur les Ventes</strong>, <strong>Calculatrice de TVA</strong> et <strong>Calculatrice d'Impôt sur les Successions</strong> gèrent chaque obligation fiscale. Pour vos calculs de salaire, tournez-vous vers la <strong>Calculatrice de Salaire</strong> et la <strong>Calculatrice de Salaire Net</strong>.
+              </p>
+              <p>
+                Les outils financiers quotidiens incluent également : <strong>Calculatrice de Budget</strong>, <strong>Convertisseur de Devises</strong>, <strong>Calculatrice d'Inflation</strong>, <strong>Calculatrice de Descompte / Remise</strong>, <strong>Calculatrice de Marge</strong> et <strong>Calculatrice de Remboursement de Cartes de Crédit</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 2: Health Content -->
+            <div id="seo-tab-health-fr" class="seo-tab-content-fr hidden prose-seo space-y-4">
+              <p>
+                Prenez soin de votre bien-être grâce à notre suite complète de <strong>Calculatrices de Santé</strong>. Suivez votre composition corporelle à l'aide de la <strong>Calculatrice d'IMC</strong>, <strong>Calculatrice de Graisse Corporelle</strong>, <strong>Calculatrice de Surface Corporelle</strong> et <strong>Calculatrice de Poids Idéal</strong>. Évaluez vos besoins en énergie avec la <strong>Calculatrice de BMR</strong>, <strong>Calculatrice de TDEE</strong>, <strong>Calculatrice de Calories</strong>, <strong>Calculatrice de Calories Brûlées</strong> et <strong>Calculatrice de Macros</strong>.
+              </p>
+              <p>
+                Les sportifs apprécieront nos outils spécialisés comme la <strong>Calculatrice de Rythme (Pace)</strong> et de métriques d'entraînement. Pour le suivi de la grossesse et de la fertilité, nos outils d'estimation de <strong>Calculatrice de Grossesse</strong>, <strong>Calculatrice d'Ovulation</strong> et <strong>Calculatrice de Date d'Accouchement</strong> vous apportent une aide précieuse au quotidien.
+              </p>
+            </div>
+            
+            <!-- Tab 3: Math Content -->
+            <div id="seo-tab-math-fr" class="seo-tab-content-fr hidden prose-seo space-y-4">
+              <p>
+                De l'école au laboratoire, nos outils mathématiques vous accompagnent. Utilisez la <strong>Calculatrice Basique</strong>, <strong>Calculatrice Scientifique</strong>, <strong>Calculatrice de Fractions</strong>, <strong>Calculatrice de Pourcentages</strong>, <strong>Calculatrice de Moyenne</strong> et la <strong>Calculatrice de Division Larga</strong> pour vos calculs quotidiens. Pour l'arithmétique avancée, explorez notre <strong>Calculatrice de Facteurs</strong>, <strong>Calculatrice de Factorisation Première</strong>, <strong>Calculatrice Binare</strong> et <strong>Calculatrice Hexadécimale</strong>.
+              </p>
+              <p>
+                Les étudiants et chercheurs en statistiques pourront s'appuyer sur notre <strong>Calculatrice de Taille d'Échantillon</strong>, <strong>Calculatrice de Probabilités</strong>, <strong>Score Z (Z-score)</strong>, <strong>Intervalle de Confiance</strong> et <strong>Écart Type</strong>. Les outils géométriques couvrent le calcul d'<strong>Aire</strong>, de <strong>Volume</strong>, de <strong>Pentes</strong>, la <strong>Calculatrice de Triangles</strong> et le <strong>Théorème de Pythagore</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 4: General Content -->
+            <div id="seo-tab-general-fr" class="seo-tab-content-fr hidden prose-seo space-y-4">
+              <p>
+                Gérez votre temps efficacement. Nos outils <strong>Calculatrice de Dates</strong>, <strong>Calculatrice d'Âge</strong>, <strong>Compteur de Jours</strong>, <strong>Calculatrice de Temps</strong> et <strong>Calculatrice d'Heures</strong> vous aident à rester organisé. Pour vos travaux de rénovation et projets de bricolage, utilisez les modules de <strong>Calculatrice de Béton / Construction</strong>, de mètres carrés et d'estimation de matériaux.
+              </p>
+            </div>
+            
+            <!-- Tab 5: About Content -->
+            <div id="seo-tab-about-fr" class="seo-tab-content-fr hidden prose-seo space-y-4">
+              <p>
+                Chaque <strong>calculatrice en ligne</strong> sur Hola Calculator est conçue pour des résultats instantanés et sans clic : vos calculs s'actualisent en direct au fur et à mesure de votre saisie, sans besoin d'appuyer sur un bouton. Nos outils sont <strong>100% gratuits</strong>, sans inscription ni e-mail requis. Grâce au rendu statique SSG, le site offre une vitesse d'affichage ultra-rapide. Avec plus de 150 calculateurs disponibles, Hola Calculator est le compagnon idéal pour tous vos calculs.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Section: FAQ -->
+    <section id="section-faq" class="scroll-mt-20 border-t border-[var(--border-hairline)] pt-16">
+      <div class="mb-10 text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">Questions Fréquentes (FAQ)</h2>
+        <p class="mt-3 text-base text-[var(--text-body)]">Tout ce que vous devez savoir sur Hola Calculator</p>
+      </div>
+
+      <div class="mx-auto max-w-4xl divide-y divide-[var(--border-hairline)]">
+        {faqsFr.map((faq, index) => (
+          <div class="py-6" class="faq-item">
+            <details class="group">
+              <summary class="flex justify-between items-center font-semibold text-[var(--text-ink)] cursor-pointer list-none text-base">
+                <span>{faq.q}</span>
+                <span class="transition group-open:rotate-180">
+                  <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24" class="h-5 w-5 text-[var(--text-muted)]"><path d="M6 9l6 6 6-6"></path></svg>
+                </span>
+              </summary>
+              <p class="mt-3 text-sm text-[var(--text-body)] leading-relaxed pl-1">
+                {faq.a}
+              </p>
+            </details>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Layout>
+
+<script>
+  const searchInputFr = document.getElementById('global-search-input-fr') as HTMLInputElement;
+  const toolItemsFr = document.querySelectorAll('.tool-item');
+
+  searchInputFr?.addEventListener('input', () => {
+    const q = searchInputFr.value.toLowerCase().trim();
+
+    toolItemsFr.forEach((item) => {
+      const parentLi = item.closest('li');
+      const text = item.textContent?.toLowerCase() || '';
+
+      if (text.includes(q)) {
+        if (parentLi) parentLi.style.display = 'block';
+      } else {
+        if (parentLi) parentLi.style.display = 'none';
+      }
+    });
+  });
+
+  // Category Explorer Tab Switcher
+  const explorerButtonsFr = document.querySelectorAll('#seo-explorer-nav-fr button');
+  const explorerContentsFr = document.querySelectorAll('.seo-tab-content-fr');
+  const activeFileNameFr = document.getElementById('active-file-name-fr');
+
+  explorerButtonsFr.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      // Toggle active classes on tabs
+      explorerButtonsFr.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Toggle active contents
+      explorerContentsFr.forEach(content => {
+        if (content.id === `seo-tab-${tabId}-fr`) {
+          content.classList.remove('hidden');
+          content.classList.add('block');
+        } else {
+          content.classList.remove('block');
+          content.classList.add('hidden');
+        }
+      });
+
+      // Update Header active tab text
+      if (activeFileNameFr && tabId) {
+        activeFileNameFr.textContent = tabId;
+      }
+    });
+  });
+</script>

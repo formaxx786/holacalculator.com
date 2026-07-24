@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FileQuestion, ArrowLeft, Search, DollarSign, HeartPulse, Percent, Calendar, TrendingUp, Globe } from 'lucide-astro';
+
+const quickLinks = [
+  { href: '/finance/mortgage', label: 'Mortgage Calculator', icon: DollarSign },
+  { href: '/health/bmi', label: 'BMI Calculator', icon: HeartPulse },
+  { href: '/math/percentage', label: 'Percentage Calculator', icon: Percent },
+  { href: '/finance/compound-interest', label: 'Compound Interest', icon: TrendingUp },
+  { href: '/other/age', label: 'Age Calculator', icon: Calendar },
+  { href: '/finance/currency', label: 'Currency Calculator', icon: Globe },
+];
+---
+
+<Layout title="Page Not Found (404) — Hola Calculator" description="The page you are looking for does not exist." noindex={true}>
+  <div class="relative min-h-[85vh] flex items-center justify-center py-16 px-4 sm:px-6 hero-mesh-bg overflow-hidden fade-in">
+
+    <!-- Floating decorative symbols -->
+    <div class="pointer-events-none absolute inset-0 z-0 hidden sm:block" aria-hidden="true">
+      <span class="float-symbol float-1 font-mono-numbers">%</span>
+      <span class="float-symbol float-2 font-mono-numbers">+</span>
+      <span class="float-symbol float-3 font-mono-numbers">÷</span>
+      <span class="float-symbol float-4 font-mono-numbers">=</span>
+      <span class="float-symbol float-5 font-mono-numbers">×</span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center text-center">
+
+      <div class="glass p-10 md:p-16 rounded-[var(--radius-xl)] shadow-[var(--shadow-lg)] border border-[var(--border-hairline)] flex flex-col items-center w-full relative overflow-hidden group">
+        <!-- Subtle gradient overlay that reveals on hover -->
+        <div class="absolute inset-0 bg-[linear-gradient(120deg,var(--accent-blue-dim),transparent,transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-out pointer-events-none"></div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-dim)] text-[var(--accent-blue)] text-xs font-semibold tracking-wide font-mono-numbers mb-6 fade-in">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]"></span>
+          ERROR 404
+        </div>
+
+        <div class="flex items-center justify-center w-20 h-20 rounded-[var(--radius-lg)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] mb-8 shadow-sm text-[var(--accent-blue)] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+          <FileQuestion class="h-10 w-10 stroke-[1.5]" />
+        </div>
+
+        <h1 class="text-7xl md:text-9xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-[linear-gradient(135deg,var(--text-ink),var(--text-muted))] mb-4 font-mono-numbers drop-shadow-sm select-none">
+          404
+        </h1>
+
+        <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-ink)] mb-4">
+          This calculator doesn't add up
+        </h2>
+
+        <p class="text-lg text-[var(--text-body)] leading-relaxed mb-8 max-w-md mx-auto">
+          The page you're looking for might have been removed, renamed, or never existed. Try searching, or jump to one of our most-used tools below.
+        </p>
+
+        <!-- Inline search trigger -->
+        <button
+          type="button"
+          onclick="document.getElementById('search-overlay')?.classList.remove('is-hidden'); document.getElementById('search-input')?.focus();"
+          class="search-glow w-full max-w-md flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3.5 text-sm text-[var(--text-muted)] mb-8 hover:border-[var(--border-strong)] transition-colors"
+        >
+          <Search class="h-4 w-4 shrink-0" />
+          <span>Search 80+ calculators (mortgage, BMI, percentage...)</span>
+        </button>
+
+        <!-- Quick links to popular calculators -->
+        <div class="w-full mb-10">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)] mb-3 text-left">
+            Popular calculators
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            {quickLinks.map((link) => (
+              <a
+                href={link.href}
+                class="popular-chip inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-body)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]"
+              >
+                <link.icon class="h-3.5 w-3.5" />
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+          <button onclick="window.history.back()" class="calc-btn inline-flex items-center justify-center rounded-[var(--radius-md)] bg-[var(--text-ink)] text-[var(--bg-card)] px-6 py-3.5 text-sm font-semibold shadow-md hover:opacity-90 gap-2 w-full sm:w-auto">
+            <ArrowLeft class="h-4 w-4" />
+            Go Back
+          </button>
+          <a href="/" class="calc-btn inline-flex items-center justify-center rounded-[var(--radius-md)] bg-[var(--bg-canvas)] border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--text-ink)] shadow-sm hover:bg-[var(--bg-soft)] gap-2 w-full sm:w-auto">
+            Browse All Calculators
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .float-symbol {
+    position: absolute;
+    font-weight: 700;
+    color: var(--text-muted);
+    opacity: 0.12;
+    user-select: none;
+    animation: float-drift 9s ease-in-out infinite;
+  }
+  .float-1 { top: 12%; left: 8%;  font-size: 3rem;   animation-delay: 0s; }
+  .float-2 { top: 68%; left: 12%; font-size: 2.25rem; animation-delay: 1.2s; }
+  .float-3 { top: 20%; left: 88%; font-size: 2.75rem; animation-delay: 2.4s; }
+  .float-4 { top: 78%; left: 85%; font-size: 2.25rem; animation-delay: 3.6s; }
+  .float-5 { top: 46%; left: 5%;  font-size: 2rem;    animation-delay: 4.8s; }
+
+  @keyframes float-drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-14px) rotate(6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float-symbol { animation: none; }
+  }
+</style>

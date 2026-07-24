@@ -183,6 +183,11 @@
       return;
     }
 
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const possibleLang = parts[0];
+    const isLang = ['es', 'fr', 'de', 'no'].includes(possibleLang);
+    const langPrefix = isLang ? `/${possibleLang}` : '';
+
     const label = q ? `${currentResults.length} result${currentResults.length !== 1 ? 's' : ''}` : 'Popular';
     resultsContainer.innerHTML = `
       <div class="px-4 pb-1 pt-1">
@@ -190,7 +195,7 @@
       </div>
       ${currentResults.map((c, i) => `
         <a
-          href="${c.path}"
+          href="${langPrefix}${c.path}"
           data-result-index="${i}"
           class="search-result-item flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--bg-soft)] transition-colors group"
         >
@@ -251,7 +256,13 @@
     if (e.key === 'Enter' && activeIndex >= 0) {
       e.preventDefault();
       const target = currentResults[activeIndex];
-      if (target) window.location.href = target.path;
+      if (target) {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const possibleLang = parts[0];
+        const isLang = ['es', 'fr', 'de', 'no'].includes(possibleLang);
+        const langPrefix = isLang ? `/${possibleLang}` : '';
+        window.location.href = `${langPrefix}${target.path}`;
+      }
     }
   });
 

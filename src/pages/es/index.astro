@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StandardCalculator from '../../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench } from 'lucide-astro';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, Zap, Shield, Share2 } from 'lucide-astro';
 import { faqsEs } from '../../utils/faqs';
 
 const url = Astro.url;
@@ -386,7 +386,7 @@ const otherCategories = [
   </section>
 
   <!-- FAQ Section (Spanish) -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)]">
     <div class="mb-8">
       <h2 class="text-2xl font-extrabold text-[var(--text-ink)]">Preguntas Frecuentes</h2>
       <p class="mt-2 text-sm text-[var(--text-body)]">Todo lo que necesitas saber sobre Hola Calculator.</p>
@@ -415,61 +415,255 @@ const otherCategories = [
   </section>
 
   <!-- SEO Content Section (Spanish) -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-10 prose-section">
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)]">
+    <div class="relative overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-12 shadow-xl">
+      <!-- Glow decorations -->
+      <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl"></div>
+      <div class="absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl"></div>
 
-      <h2 class="text-2xl font-extrabold text-[var(--text-ink)] mb-4">La Calculadora en Línea Gratuita en la que Puedes Confiar</h2>
+      <!-- Header Section -->
+      <div class="relative mb-12 border-b border-[var(--border-hairline)] pb-8">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <Zap class="h-3.5 w-3.5" />
+          Plataforma Todo en Uno
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+          La Calculadora en Línea Gratuita <span class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">en la que Puedes Confiar</span>
+        </h2>
+        <div class="prose-seo mt-4 max-w-4xl">
+          <p>
+            Bienvenido a <strong>Hola Calculator</strong> — tu plataforma de <strong>calculadora en línea</strong> todo en uno, diseñada para ofrecer velocidad, precisión y simplicidad. Tanto si necesitas una rápida <strong>Calculadora de Hipotecas</strong> para estimar tu próxima compra de vivienda, una <strong>Calculadora de IMC</strong> para monitorear tu salud, o una <strong>Calculadora de Interés Compuesto</strong> para proyectar tus inversiones, encontrarás todas las herramientas que necesitas aquí — completamente gratis, sin necesidad de registro.
+          </p>
+        </div>
 
-      <div class="text-sm text-[var(--text-body)] leading-relaxed space-y-4">
-        <p>
-          Bienvenido a <strong>Hola Calculator</strong> — tu plataforma de <strong>calculadora en línea</strong> todo en uno, diseñada para ofrecer velocidad, precisión y simplicidad. Tanto si necesitas una rápida <strong>Calculadora de Hipotecas</strong> para estimar tu próxima compra de vivienda, una <strong>Calculadora de IMC</strong> para monitorear tu salud, o una <strong>Calculadora de Interés Compuesto</strong> para proyectar tus inversiones, encontrarás todas las herramientas que necesitas aquí — completamente gratis, sin necesidad de registro.
-        </p>
+        <!-- Platform Highlight Cards -->
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-blue-500/10 p-2 text-blue-600 dark:text-blue-400">
+                <Calculator class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">150+</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Calculadoras disponibles</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-green-500/10 p-2 text-green-600 dark:text-green-400">
+                <Zap class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Instantánea</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Cálculos en tiempo real</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-purple-500/10 p-2 text-purple-600 dark:text-purple-400">
+                <Shield class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Privada</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Sin registro ni login</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
+                <Share2 class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Compartible</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Enlaces compartibles</p>
+          </div>
+        </div>
+      </div>
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Calculadoras Financieras para Cada Decisión Económica</h3>
-        <p>
-          Nuestra suite de <strong>Calculadoras Financieras</strong> es una de las colecciones más completas disponibles en línea. ¿Planeas comprar una casa? Usa nuestra <strong>Calculadora de Hipotecas</strong>, <strong>Calculadora de Amortización</strong>, <strong>Calculadora de Pago Anticipado de Hipoteca</strong>, <strong>Calculadora de Asequibilidad de Vivienda</strong> o <strong>Calculadora de Pago Inicial</strong>. Para préstamos con respaldo gubernamental, prueba nuestra <strong>Calculadora de Préstamo FHA</strong> o <strong>Calculadora de Hipoteca VA</strong>.
-        </p>
-        <p>
-          Gestionar deudas es más fácil con nuestra <strong>Calculadora de Préstamos</strong>, <strong>Calculadora de Préstamo Auto</strong>, <strong>Calculadora de Préstamos Personales</strong>, <strong>Calculadora de Préstamos para Negocios</strong>, <strong>Calculadora de Préstamos Estudiantiles</strong> y <strong>Calculadora de Préstamo para Bote</strong>. Para arrendamientos, consulta la <strong>Calculadora de Arrendamiento Auto</strong> o la <strong>Calculadora de Arrendamiento</strong>. Si comparas opciones de financiamiento, la <strong>Calculadora de Reembolso vs. Bajo Interés</strong> te ayuda a decidir.
-        </p>
-        <p>
-          ¿Planificando la jubilación e inversiones? Nuestra <strong>Calculadora de Jubilación</strong>, <strong>Calculadora 401K</strong>, <strong>Calculadora IRA</strong>, <strong>Calculadora Roth IRA</strong>, <strong>Calculadora de Pensión</strong>, <strong>Calculadora RMD</strong> y <strong>Calculadora de Anualidades</strong> cubren todos los escenarios. Combínalas con la <strong>Calculadora de Pago de Anualidades</strong>, <strong>Calculadora de Inversión</strong>, <strong>Calculadora de Ahorros</strong>, <strong>Calculadora de CD</strong>, <strong>Calculadora de Fondos Mutuos</strong>, <strong>Calculadora de Rendimiento Promedio</strong>, <strong>Calculadora de Valor Futuro</strong>, <strong>Calculadora de Valor Presente</strong>, <strong>Calculadora de ROI</strong>, <strong>Calculadora de TIR</strong> y <strong>Calculadora de Período de Recuperación</strong>.
-        </p>
-        <p>
-          La temporada de impuestos se simplifica: nuestra <strong>Calculadora de Impuesto sobre la Renta</strong>, <strong>Calculadora de Impuesto sobre Ventas</strong>, <strong>Calculadora de IVA</strong>, <strong>Calculadora de Impuesto por Matrimonio</strong> y <strong>Calculadora de Impuesto sobre Herencias</strong> manejan cada obligación. Para nómina, recurre a la <strong>Calculadora de Salario</strong> y la <strong>Calculadora de Salario Neto</strong>. ¿Necesitas conocer tu tasa APR o la <strong>Calculadora de Tasa de Interés</strong>? También las tenemos.
-        </p>
-        <p>
-          Las herramientas financieras cotidianas incluyen la <strong>Calculadora de Presupuesto</strong>, <strong>Calculadora de Divisas</strong>, <strong>Calculadora de Inflación</strong>, <strong>Calculadora de Descuento</strong>, <strong>Calculadora de Porcentaje de Descuento</strong>, <strong>Calculadora de Margen</strong>, <strong>Calculadora de Comisiones</strong>, <strong>Calculadora de Depreciación</strong>, <strong>Calculadora de Bonos</strong>, <strong>Calculadora de Tarjetas de Crédito</strong>, <strong>Calculadora de Pago de Tarjetas</strong>, <strong>Calculadora de Consolidación de Deudas</strong>, <strong>Calculadora de Pago de Deuda</strong>, <strong>Calculadora de Relación Deuda-Ingreso</strong>, <strong>Calculadora de Pagos</strong>, <strong>Calculadora de Reembolso</strong>, <strong>Calculadora de Refinanciación</strong>, <strong>Calculadora HELOC</strong>, <strong>Calculadora de Préstamo sobre Valor Acumulado</strong>, <strong>Calculadora Inmobiliaria</strong>, <strong>Calculadora de Propiedades de Alquiler</strong>, <strong>Calculadora de Alquiler</strong> y <strong>Calculadora de Alquilar vs. Comprar</strong>.
-        </p>
+      <!-- Interactive Explorer Section -->
+      <div class="grid grid-cols-1 md:grid-cols-12 border border-[var(--border-hairline)] rounded-3xl overflow-hidden bg-[var(--bg-card)] shadow-2xl relative z-10">
+        
+        <!-- Sidebar (Category File List) -->
+        <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 flex flex-col justify-between select-none">
+          <div>
+            <div class="flex items-center justify-between mb-4 px-2 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              <span>Explorer</span>
+              <span class="font-mono text-[10px] bg-[var(--border-hairline)] px-1.5 py-0.5 rounded">5 Files</span>
+            </div>
+            
+            <nav class="space-y-1" id="seo-explorer-nav-es">
+              <!-- Tab 1 -->
+              <button data-tab="finance" class="seo-tab-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer font-sans">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-blue-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">finance</span>
+                </div>
+                <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full font-mono-numbers">125+ tools</span>
+              </button>
+              
+              <!-- Tab 2 -->
+              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer font-sans">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-rose-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">health</span>
+                </div>
+                <span class="text-[10px] bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-full font-mono-numbers">40+ tools</span>
+              </button>
+              
+              <!-- Tab 3 -->
+              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer font-sans">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-indigo-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">math</span>
+                </div>
+                <span class="text-[10px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-mono-numbers">35+ tools</span>
+              </button>
+              
+              <!-- Tab 4 -->
+              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer font-sans">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">general</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">15+ tools</span>
+              </button>
+              
+              <!-- Tab 5 -->
+              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer font-sans">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-amber-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">about</span>
+                </div>
+                <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full font-mono-numbers">Info</span>
+              </button>
+            </nav>
+          </div>
+          
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Calculadoras de Salud y Fitness</h3>
-        <p>
-          Toma el control de tu bienestar con nuestra colección completa de <strong>Calculadoras de Salud</strong>. Monitorea tu composición corporal con la <strong>Calculadora de IMC</strong>, <strong>Calculadora de Grasa Corporal</strong>, <strong>Calculadora de Superficie Corporal</strong>, <strong>Calculadora de Tipo Corporal</strong> y la <strong>Calculadora de Grasa Corporal Militar</strong>. Comprende tus necesidades energéticas con la <strong>Calculadora de BMR</strong>, <strong>Calculadora TDEE</strong>, <strong>Calculadora de Calorías</strong>, <strong>Calculadora de Calorías Quemadas</strong>, <strong>Calculadora de Macros</strong>, <strong>Calculadora de Proteínas</strong>, <strong>Calculadora de Carbohidratos</strong> y <strong>Calculadora de Ingesta de Grasas</strong>. Establece objetivos de peso con nuestra <strong>Calculadora de Peso Ideal</strong>, <strong>Calculadora de Peso Saludable</strong>, <strong>Calculadora de Masa Corporal Magra</strong>.
-        </p>
-        <p>
-          Los atletas amarán la <strong>Calculadora de Una Repetición Máxima</strong>, <strong>Calculadora de Frecuencia Cardíaca Objetivo</strong>, <strong>Calculadora de Ritmo (Pace)</strong> y la <strong>Calculadora de Puntos Weight Watcher</strong>. Monitorea indicadores de salud con la <strong>Calculadora de BAC</strong> y la <strong>Calculadora de TFG</strong>. Para el embarazo y la fertilidad, nuestra <strong>Calculadora de Embarazo</strong>, <strong>Calculadora de Fecha de Parto</strong>, <strong>Calculadora de Concepción</strong>, <strong>Calculadora de Aumento de Peso en el Embarazo</strong>, <strong>Calculadora de Ovulación</strong> y <strong>Calculadora de Período</strong> ofrecen orientación confiable.
-        </p>
+        </div>
+        
+        <!-- Code Editor Panel -->
+        <div class="md:col-span-8 flex flex-col bg-[var(--bg-card)] seo-editor-panel relative min-h-[450px]">
+          <!-- Window Header bar -->
+          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm select-none">
+            <!-- Left spacer to center the tab -->
+            <div></div>
+            
+            <!-- File Name Tab -->
+            <div class="justify-self-center flex items-center gap-1.5 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
+              <span class="text-blue-500 font-mono">{}</span>
+              <span id="active-file-name-es">finance</span>
+            </div>
+            
+            <!-- Actions -->
+            <div class="justify-self-end text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded px-2 py-1 uppercase tracking-wide">
+              Read-Only
+            </div>
+          </div>
+          
+          <!-- Content View Area -->
+          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px]">
+            
+            <!-- Tab 1: Finance Content -->
+            <div id="seo-tab-finance-es" class="seo-tab-content-es block prose-seo space-y-4">
+              <p>
+                Nuestra suite de <strong>Calculadoras Financieras</strong> es una de las colecciones más completas disponibles en línea. ¿Planeas comprar una casa? Usa nuestra <strong>Calculadora de Hipotecas</strong>, <strong>Calculadora de Amortización</strong>, <strong>Calculadora de Pago Anticipado de Hipoteca</strong>, <strong>Calculadora de Asequibilidad de Vivienda</strong> o <strong>Calculadora de Pago Inicial</strong>. Para préstamos con respaldo gubernamental, prueba nuestra <strong>Calculadora de Préstamo FHA</strong> o <strong>Calculadora de Hipoteca VA</strong>.
+              </p>
+              <p>
+                Gestionar deudas es más fácil con nuestra <strong>Calculadora de Préstamos</strong>, <strong>Calculadora de Préstamo Auto</strong>, <strong>Calculadora de Préstamos Personales</strong>, <strong>Calculadora de Préstamos para Negocios</strong>, <strong>Calculadora de Préstamos Estudiantiles</strong> y <strong>Calculadora de Préstamo para Bote</strong>. Para arrendamientos, consulta la <strong>Calculadora de Arrendamiento Auto</strong> o la <strong>Calculadora de Arrendamiento</strong>. Si comparas opciones de financiamiento, la <strong>Calculadora de Reembolso vs. Bajo Interés</strong> te ayuda a decidir.
+              </p>
+              <p>
+                ¿Planificando la jubilación e inversiones? Nuestra <strong>Calculadora de Jubilación</strong>, <strong>Calculadora 401K</strong>, <strong>Calculadora IRA</strong>, <strong>Calculadora Roth IRA</strong>, <strong>Calculadora de Pensión</strong>, <strong>Calculadora RMD</strong> y <strong>Calculadora de Anualidades</strong> cubren todos los escenarios. Combínalas con la <strong>Calculadora de Pago de Anualidades</strong>, <strong>Calculadora de Inversión</strong>, <strong>Calculadora de Ahorros</strong>, <strong>Calculadora de CD</strong>, <strong>Calculadora de Fondos Mutuos</strong>, <strong>Calculadora de Rendimiento Promedio</strong>, <strong>Calculadora de Valor Futuro</strong>, <strong>Calculadora de Valor Presente</strong>, <strong>Calculadora de ROI</strong>, <strong>Calculadora de TIR</strong> y <strong>Calculadora de Período de Recuperación</strong>.
+              </p>
+              <p>
+                La temporada de impuestos se simplifica: nuestra <strong>Calculadora de Impuesto sobre la Renta</strong>, <strong>Calculadora de Impuesto sobre Ventas</strong>, <strong>Calculadora de IVA</strong>, <strong>Calculadora de Impuesto por Matrimonio</strong> y <strong>Calculadora de Impuesto sobre Herencias</strong> manejan cada obligación. Para nómina, recurre a la <strong>Calculadora de Salario</strong> y la <strong>Calculadora de Salario Neto</strong>. ¿Necesitas conocer tu tasa APR o la <strong>Calculadora de Tasa de Interés</strong>? También las tenemos.
+              </p>
+              <p>
+                Las herramientas financieras cotidianas incluyen la <strong>Calculadora de Presupuesto</strong>, <strong>Calculadora de Divisas</strong>, <strong>Calculadora de Inflación</strong>, <strong>Calculadora de Descuento</strong>, <strong>Calculadora de Porcentaje de Descuento</strong>, <strong>Calculadora de Margen</strong>, <strong>Calculadora de Comisiones</strong>, <strong>Calculadora de Depreciación</strong>, <strong>Calculadora de Bonos</strong>, <strong>Calculadora de Tarjetas de Crédito</strong>, <strong>Calculadora de Pago de Tarjetas</strong>, <strong>Calculadora de Consolidación de Deudas</strong>, <strong>Calculadora de Pago de Deuda</strong>, <strong>Calculadora de Relación Deuda-Ingreso</strong>, <strong>Calculadora de Pagos</strong>, <strong>Calculadora de Reembolso</strong>, <strong>Calculadora de Refinanciación</strong>, <strong>Calculadora HELOC</strong>, <strong>Calculadora de Préstamo sobre Valor Acumulado</strong>, <strong>Calculadora Inmobiliaria</strong>, <strong>Calculadora de Propiedades de Alquiler</strong>, <strong>Calculadora de Alquiler</strong> y <strong>Calculadora de Alquilar vs. Comprar</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 2: Health Content -->
+            <div id="seo-tab-health-es" class="seo-tab-content-es hidden prose-seo space-y-4">
+              <p>
+                Toma el control de tu bienestar con nuestra colección completa de <strong>Calculadoras de Salud</strong>. Monitorea tu composición corporal con la <strong>Calculadora de IMC</strong>, <strong>Calculadora de Grasa Corporal</strong>, <strong>Calculadora de Superficie Corporal</strong>, <strong>Calculadora de Tipo Corporal</strong> y la <strong>Calculadora de Grasa Corporal Militar</strong>. Comprende tus necesidades energéticas con la <strong>Calculadora de BMR</strong>, <strong>Calculadora TDEE</strong>, <strong>Calculadora de Calorías</strong>, <strong>Calculadora de Calorías Quemadas</strong>, <strong>Calculadora de Macros</strong>, <strong>Calculadora de Proteínas</strong>, <strong>Calculadora de Carbohidratos</strong> y <strong>Calculadora de Ingesta de Grasas</strong>. Establece objetivos de peso con nuestra <strong>Calculadora de Peso Ideal</strong>, <strong>Calculadora de Peso Saludable</strong>, <strong>Calculadora de Masa Corporal Magra</strong>.
+              </p>
+              <p>
+                Los atletas amarán la <strong>Calculadora de Una Repetición Máxima</strong>, <strong>Calculadora de Frecuencia Cardíaca Objetivo</strong>, <strong>Calculadora de Ritmo (Pace)</strong> y la <strong>Calculadora de Puntos Weight Watcher</strong>. Monitorea indicadores de salud con la <strong>Calculadora de BAC</strong> y la <strong>Calculadora de TFG</strong>. Para el embarazo y la fertilidad, nuestra <strong>Calculadora de Embarazo</strong>, <strong>Calculadora de Fecha de Parto</strong>, <strong>Calculadora de Concepción</strong>, <strong>Calculadora de Aumento de Peso en el Embarazo</strong>, <strong>Calculadora de Ovulación</strong> y <strong>Calculadora de Período</strong> ofrecen orientación confiable.
+              </p>
+            </div>
+            
+            <!-- Tab 3: Math Content -->
+            <div id="seo-tab-math-es" class="seo-tab-content-es hidden prose-seo space-y-4">
+              <p>
+                Desde el salón de clases hasta el laboratorio, nuestras herramientas matemáticas te tienen cubierto. Usa la <strong>Calculadora Básica</strong>, <strong>Calculadora Científica</strong>, <strong>Calculadora de Fracciones</strong>, <strong>Calculadora de Porcentajes</strong>, <strong>Calculadora de Promedio</strong>, <strong>Calculadora de Razones</strong>, <strong>Calculadora de Exponentes</strong>, <strong>Calculadora de Raíces</strong>, <strong>Calculadora de Logaritmos</strong>, <strong>Calculadora de Redondeo</strong>, <strong>Calculadora de División Larga</strong> y la <strong>Calculadora de Números Grandes</strong> para aritmética cotidiana. Para teoría de números, explora la <strong>Calculadora de Factores</strong>, <strong>Calculadora de Factorización Prima</strong>, <strong>Calculadora del Máximo Común Factor</strong>, <strong>Calculadora del Mínimo Común Múltiplo</strong>, <strong>Calculadora Binaria</strong>, <strong>Calculadora Hexadecimal</strong>, <strong>Calculadora de Notación Científica</strong> y la <strong>Calculadora de Secuencias Numéricas</strong>.
+              </p>
+              <p>
+                Los estudiantes e investigadores de estadística se apoyarán en nuestra <strong>Calculadora de Tamaño de Muestra</strong>, <strong>Calculadora de Probabilidad</strong>, <strong>Calculadora Estadística</strong>, <strong>Calculadora de Media, Mediana, Moda y Rango</strong>, <strong>Calculadora de Permutación y Combinación</strong>, <strong>Calculadora de Puntuación Z</strong>, <strong>Calculadora de Intervalo de Confianza</strong>, <strong>Calculadora de Desviación Estándar</strong>, <strong>Calculadora de Valor P</strong> y la <strong>Calculadora de Matrices</strong>. La geometría está cubierta con la <strong>Calculadora de Área</strong>, <strong>Calculadora de Volumen</strong>, <strong>Calculadora de Área de Superficie</strong>, <strong>Calculadora de Triángulos</strong>, <strong>Calculadora del Teorema de Pitágoras</strong>, <strong>Calculadora de Círculos</strong>, <strong>Calculadora de Pendientes</strong>, <strong>Calculadora de Distancia</strong>, <strong>Calculadora de Fórmula Cuadrática</strong> y el <strong>Generador de Números Aleatorios</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 4: General Content -->
+            <div id="seo-tab-general-es" class="seo-tab-content-es hidden prose-seo space-y-4">
+              <p>
+                La vida depende de los horarios. Nuestra <strong>Calculadora de Fechas</strong>, <strong>Calculadora de Edad</strong>, <strong>Contador de Días</strong>, <strong>Calculadora del Día de la Semana</strong>, <strong>Calculadora de Tiempo</strong>, <strong>Calculadora de Duración de Tiempo</strong>, <strong>Calculadora de Tarjeta de Tiempo</strong>, <strong>Calculadora de Zona Horaria</strong> y <strong>Calculadora de Horas</strong> te mantienen organizado. Para proyectos de mejora del hogar y construcción, confía en la <strong>Calculadora de Concreto / Hormigón</strong>, <strong>Calculadora de Techos</strong>, <strong>Calculadora de Metros Cuadrados</strong>, <strong>Calculadora de Escaleras</strong>, <strong>Calculadora de Azulejos</strong> y la <strong>Calculadora de BTU</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 5: About Content -->
+            <div id="seo-tab-about-es" class="seo-tab-content-es hidden prose-seo space-y-4">
+              <p>
+                Cada <strong>calculadora</strong> en Hola Calculator está construida para ofrecer resultados instantáneos — tu respuesta se actualiza mientras escribes, sin necesidad de presionar ningún botón. Todas las herramientas son <strong>100% gratuitas</strong>, no requieren cuenta ni correo electrónico, y funcionan perfectamente en dispositivos móviles y de escritorio. Utilizamos generación de sitios estáticos para tiempos de carga ultrarrápidos, y cada URL de calculadora es compartible, para que puedas enviar resultados directamente a un colega o guardarlos para más tarde. Con más de 150 herramientas de finanzas, salud, matemáticas y utilidades generales, Hola Calculator es la única <strong>calculadora en línea</strong> que necesitarás.
+              </p>
+            </div>
+            
+          </div>
+          
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Calculadoras de Matemáticas y Estadística</h3>
-        <p>
-          Desde el salón de clases hasta el laboratorio, nuestras herramientas matemáticas te tienen cubierto. Usa la <strong>Calculadora Básica</strong>, <strong>Calculadora Científica</strong>, <strong>Calculadora de Fracciones</strong>, <strong>Calculadora de Porcentajes</strong>, <strong>Calculadora de Promedio</strong>, <strong>Calculadora de Razones</strong>, <strong>Calculadora de Exponentes</strong>, <strong>Calculadora de Raíces</strong>, <strong>Calculadora de Logaritmos</strong>, <strong>Calculadora de Redondeo</strong>, <strong>Calculadora de División Larga</strong> y la <strong>Calculadora de Números Grandes</strong> para aritmética cotidiana. Para teoría de números, explora la <strong>Calculadora de Factores</strong>, <strong>Calculadora de Factorización Prima</strong>, <strong>Calculadora del Máximo Común Factor</strong>, <strong>Calculadora del Mínimo Común Múltiplo</strong>, <strong>Calculadora Binaria</strong>, <strong>Calculadora Hexadecimal</strong>, <strong>Calculadora de Notación Científica</strong> y la <strong>Calculadora de Secuencias Numéricas</strong>.
-        </p>
-        <p>
-          Los estudiantes e investigadores de estadística se apoyarán en nuestra <strong>Calculadora de Tamaño de Muestra</strong>, <strong>Calculadora de Probabilidad</strong>, <strong>Calculadora Estadística</strong>, <strong>Calculadora de Media, Mediana, Moda y Rango</strong>, <strong>Calculadora de Permutación y Combinación</strong>, <strong>Calculadora de Puntuación Z</strong>, <strong>Calculadora de Intervalo de Confianza</strong>, <strong>Calculadora de Desviación Estándar</strong>, <strong>Calculadora de Valor P</strong> y la <strong>Calculadora de Matrices</strong>. La geometría está cubierta con la <strong>Calculadora de Área</strong>, <strong>Calculadora de Volumen</strong>, <strong>Calculadora de Área de Superficie</strong>, <strong>Calculadora de Triángulos</strong>, <strong>Calculadora del Teorema de Pitágoras</strong>, <strong>Calculadora de Círculos</strong>, <strong>Calculadora de Pendientes</strong>, <strong>Calculadora de Distancia</strong>, <strong>Calculadora de Fórmula Cuadrática</strong> y el <strong>Generador de Números Aleatorios</strong>.
-        </p>
-
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Calculadoras de Fechas, Tiempo y Herramientas Generales</h3>
-        <p>
-          La vida depende de los horarios. Nuestra <strong>Calculadora de Fechas</strong>, <strong>Calculadora de Edad</strong>, <strong>Contador de Días</strong>, <strong>Calculadora del Día de la Semana</strong>, <strong>Calculadora de Tiempo</strong>, <strong>Calculadora de Duración de Tiempo</strong>, <strong>Calculadora de Tarjeta de Tiempo</strong>, <strong>Calculadora de Zona Horaria</strong> y <strong>Calculadora de Horas</strong> te mantienen organizado. Para proyectos de mejora del hogar y construcción, confía en la <strong>Calculadora de Concreto / Hormigón</strong>, <strong>Calculadora de Techos</strong>, <strong>Calculadora de Metros Cuadrados</strong>, <strong>Calculadora de Escaleras</strong>, <strong>Calculadora de Azulejos</strong> y la <strong>Calculadora de BTU</strong>.
-        </p>
-
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">¿Por Qué Elegir Hola Calculator?</h3>
-        <p>
-          Cada <strong>calculadora</strong> en Hola Calculator está construida para ofrecer resultados instantáneos — tu respuesta se actualiza mientras escribes, sin necesidad de presionar ningún botón. Todas las herramientas son <strong>100% gratuitas</strong>, no requieren cuenta ni correo electrónico, y funcionan perfectamente en dispositivos móviles y de escritorio. Utilizamos generación de sitios estáticos para tiempos de carga ultrarrápidos, y cada URL de calculadora es compartible, para que puedas enviar resultados directamente a un colega o guardarlos para más tarde. Con más de 150 herramientas de finanzas, salud, matemáticas y utilidades generales, Hola Calculator es la única <strong>calculadora en línea</strong> que necesitarás.
-        </p>
+        </div>
+        
       </div>
     </div>
   </section>
+
+  <style>
+    /* Scoped Styles for SEO Content Section */
+    .seo-tab-btn {
+      border: 1px solid transparent;
+      color: var(--text-body);
+      background-color: transparent;
+      outline: none;
+    }
+    .seo-tab-btn:hover {
+      background-color: var(--bg-soft);
+      color: var(--text-ink);
+    }
+    .seo-tab-btn.active {
+      background-color: var(--bg-card);
+      border-color: var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      color: var(--text-ink);
+    }
+    
+    .seo-editor-panel {
+      background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-color: var(--bg-card);
+    }
+    html.dark .seo-editor-panel {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    .prose-seo p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+    .prose-seo strong {
+      font-weight: inherit;
+      color: inherit;
+    }
+  </style>
 
 </Layout>
 
@@ -534,6 +728,37 @@ const otherCategories = [
         if (parentLi) parentLi.style.display = 'block';
       } else {
         if (parentLi) parentLi.style.display = 'none';
+      }
+    });
+  });
+
+  // Category Explorer Tab Switcher
+  const explorerButtonsEs = document.querySelectorAll('#seo-explorer-nav-es button');
+  const explorerContentsEs = document.querySelectorAll('.seo-tab-content-es');
+  const activeFileNameEs = document.getElementById('active-file-name-es');
+
+  explorerButtonsEs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      // Toggle active classes on tabs
+      explorerButtonsEs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Toggle active contents
+      explorerContentsEs.forEach(content => {
+        if (content.id === `seo-tab-${tabId}-es`) {
+          content.classList.remove('hidden');
+          content.classList.add('block');
+        } else {
+          content.classList.remove('block');
+          content.classList.add('hidden');
+        }
+      });
+
+      // Update Header active tab text
+      if (activeFileNameEs && tabId) {
+        activeFileNameEs.textContent = tabId;
       }
     });
   });

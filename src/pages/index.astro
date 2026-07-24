@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import StandardCalculator from '../components/StandardCalculator.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, ArrowRight } from 'lucide-astro';
+import { Search, TrendingUp, Percent, HeartPulse, Calculator, Wrench, ArrowRight, Zap, Shield, Share2 } from 'lucide-astro';
 import { faqsEn } from '../utils/faqs';
 
 const url = Astro.url;
@@ -523,7 +523,7 @@ const otherCategories = [
   </section>
 
   <!-- FAQ Section -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)]">
     <div class="mb-8">
       <h2 class="text-2xl font-extrabold text-[var(--text-ink)]">Frequently Asked Questions</h2>
       <p class="mt-2 text-sm text-[var(--text-body)]">Everything you need to know about HolaCalculator.</p>
@@ -552,61 +552,255 @@ const otherCategories = [
   </section>
 
   <!-- SEO Content Section -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-10 prose-section">
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)]">
+    <div class="relative overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-8 sm:p-12 shadow-xl">
+      <!-- Glow decorations -->
+      <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl"></div>
+      <div class="absolute -left-10 -bottom-10 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl"></div>
 
-      <h2 class="text-2xl font-extrabold text-[var(--text-ink)] mb-4">The Free Online Calculator You Can Count On</h2>
+      <!-- Header Section -->
+      <div class="relative mb-12 border-b border-[var(--border-hairline)] pb-8">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <Zap class="h-3.5 w-3.5" />
+          All-In-One Platform
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-ink)] sm:text-4xl">
+          The Free Online Calculator <span class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">You Can Count On</span>
+        </h2>
+        <div class="prose-seo mt-4 max-w-4xl">
+          <p>
+            Welcome to <strong>Hola Calculator</strong> — your all-in-one <strong>online calculator</strong> platform built for speed, accuracy, and simplicity. Whether you need a quick <strong>Mortgage Calculator</strong> to estimate your next home purchase, a <strong>BMI Calculator</strong> to track your health, or a <strong>Compound Interest Calculator</strong> to project your investments, you will find every tool you need here — completely free, with no sign-up required.
+          </p>
+        </div>
 
-      <div class="text-sm text-[var(--text-body)] leading-relaxed space-y-4">
-        <p>
-          Welcome to <strong>Hola Calculator</strong> — your all-in-one <strong>online calculator</strong> platform built for speed, accuracy, and simplicity. Whether you need a quick <strong>Mortgage Calculator</strong> to estimate your next home purchase, a <strong>BMI Calculator</strong> to track your health, or a <strong>Compound Interest Calculator</strong> to project your investments, you will find every tool you need here — completely free, with no sign-up required.
-        </p>
+        <!-- Platform Highlight Cards -->
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-blue-500/10 p-2 text-blue-600 dark:text-blue-400">
+                <Calculator class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">150+</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Calculators available</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-green-500/10 p-2 text-green-600 dark:text-green-400">
+                <Zap class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Instant</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Real-time calculations</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-purple-500/10 p-2 text-purple-600 dark:text-purple-400">
+                <Shield class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Private</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">No login or signup</p>
+          </div>
+          
+          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-2">
+              <div class="rounded-lg bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
+                <Share2 class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[var(--text-ink)]">Shareable</span>
+            </div>
+            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Instant URL sharing</p>
+          </div>
+        </div>
+      </div>
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Financial Calculators for Every Money Decision</h3>
-        <p>
-          Our <strong>Financial Calculator</strong> suite is one of the largest collections available online. Planning to buy a home? Use our <strong>Mortgage Calculator</strong>, <strong>Amortization Calculator</strong>, <strong>Mortgage Payoff Calculator</strong>, <strong>House Affordability Calculator</strong>, or <strong>Down Payment Calculator</strong>. Thinking international? Try the <strong>Mortgage Calculator UK</strong> or <strong>Canadian Mortgage Calculator</strong>. For government-backed loans, use our <strong>FHA Loan Calculator</strong> or <strong>VA Mortgage Calculator</strong>.
-        </p>
-        <p>
-          Managing debt is easier with our <strong>Loan Calculator</strong>, <strong>Auto Loan Calculator</strong>, <strong>Personal Loan Calculator</strong>, <strong>Business Loan Calculator</strong>, <strong>Student Loan Calculator</strong>, and <strong>Boat Loan Calculator</strong>. For leasing, check out the <strong>Auto Lease Calculator</strong> or <strong>Lease Calculator</strong>. If you are comparing financing options, the <strong>Cash Back or Low Interest Calculator</strong> helps you decide.
-        </p>
-        <p>
-          Planning for retirement and investments? Our <strong>Retirement Calculator</strong>, <strong>401K Calculator</strong>, <strong>IRA Calculator</strong>, <strong>Roth IRA Calculator</strong>, <strong>Pension Calculator</strong>, <strong>RMD Calculator</strong>, and <strong>Annuity Calculator</strong> cover every scenario. Pair them with the <strong>Annuity Payout Calculator</strong>, <strong>Investment Calculator</strong>, <strong>Savings Calculator</strong>, <strong>CD Calculator</strong>, <strong>Mutual Fund Calculator</strong>, <strong>Average Return Calculator</strong>, <strong>Future Value Calculator</strong>, <strong>Present Value Calculator</strong>, <strong>ROI Calculator</strong>, <strong>IRR Calculator</strong>, and <strong>Payback Period Calculator</strong> for a complete financial picture.
-        </p>
-        <p>
-          Tax season made simple: our <strong>Income Tax Calculator</strong>, <strong>Sales Tax Calculator</strong>, <strong>VAT Calculator</strong>, <strong>Marriage Tax Calculator</strong>, and <strong>Estate Tax Calculator</strong> handle every obligation. For payroll, turn to the <strong>Salary Calculator</strong> and <strong>Take-Home-Paycheck Calculator</strong>. Need to know your <strong>APR Calculator</strong> rate or <strong>Interest Rate Calculator</strong>? We have those too.
-        </p>
-        <p>
-          Day-to-day money tools include the <strong>Budget Calculator</strong>, <strong>Currency Calculator</strong>, <strong>Inflation Calculator</strong>, <strong>Discount Calculator</strong>, <strong>Percent Off Calculator</strong>, <strong>Margin Calculator</strong>, <strong>Commission Calculator</strong>, <strong>Depreciation Calculator</strong>, <strong>Bond Calculator</strong>, <strong>Credit Card Calculator</strong>, <strong>Credit Cards Payoff Calculator</strong>, <strong>Debt Consolidation Calculator</strong>, <strong>Debt Payoff Calculator</strong>, <strong>Debt-to-Income Ratio Calculator</strong>, <strong>Payment Calculator</strong>, <strong>Repayment Calculator</strong>, <strong>Refinance Calculator</strong>, <strong>HELOC Calculator</strong>, <strong>Home Equity Loan Calculator</strong>, <strong>Real Estate Calculator</strong>, <strong>Rental Property Calculator</strong>, <strong>Rent Calculator</strong>, <strong>Rent vs. Buy Calculator</strong>, and <strong>College Cost Calculator</strong>.
-        </p>
+      <!-- Interactive Explorer Section -->
+      <div class="grid grid-cols-1 md:grid-cols-12 border border-[var(--border-hairline)] rounded-3xl overflow-hidden bg-[var(--bg-card)] shadow-2xl relative z-10">
+        
+        <!-- Sidebar (Category File List) -->
+        <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 flex flex-col justify-between select-none">
+          <div>
+            <div class="flex items-center justify-between mb-4 px-2 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              <span>Explorer</span>
+              <span class="font-mono text-[10px] bg-[var(--border-hairline)] px-1.5 py-0.5 rounded">5 Files</span>
+            </div>
+            
+            <nav class="space-y-1" id="seo-explorer-nav">
+              <!-- Tab 1 -->
+              <button data-tab="finance" class="seo-tab-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-blue-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">finance</span>
+                </div>
+                <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full font-mono-numbers">125+ tools</span>
+              </button>
+              
+              <!-- Tab 2 -->
+              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-rose-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">health</span>
+                </div>
+                <span class="text-[10px] bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-full font-mono-numbers">40+ tools</span>
+              </button>
+              
+              <!-- Tab 3 -->
+              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-indigo-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">math</span>
+                </div>
+                <span class="text-[10px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-mono-numbers">35+ tools</span>
+              </button>
+              
+              <!-- Tab 4 -->
+              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">general</span>
+                </div>
+                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">15+ tools</span>
+              </button>
+              
+              <!-- Tab 5 -->
+              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs text-amber-500 group-hover:scale-110 transition-transform">{}</span>
+                  <span class="text-[var(--text-ink)]">about</span>
+                </div>
+                <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full font-mono-numbers">Info</span>
+              </button>
+            </nav>
+          </div>
+          
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Health & Fitness Calculators</h3>
-        <p>
-          Take charge of your well-being with our complete <strong>Health Calculator</strong> collection. Track your body composition with the <strong>BMI Calculator</strong>, <strong>Anorexic BMI Calculator</strong>, <strong>Army Body Fat Calculator</strong>, <strong>Body Fat Calculator</strong>, <strong>Body Surface Area Calculator</strong>, and <strong>Body Type Calculator</strong>. Understand your energy needs with the <strong>BMR Calculator</strong>, <strong>TDEE Calculator</strong>, <strong>Calorie Calculator</strong>, <strong>Calories Burned Calculator</strong>, <strong>Macro Calculator</strong>, <strong>Protein Calculator</strong>, <strong>Carbohydrate Calculator</strong>, and <strong>Fat Intake Calculator</strong>. Set weight goals using our <strong>Ideal Weight Calculator</strong>, <strong>Healthy Weight Calculator</strong>, <strong>Lean Body Mass Calculator</strong>, and <strong>Overweight Calculator</strong>.
-        </p>
-        <p>
-          Athletes will love the <strong>One Rep Max Calculator</strong>, <strong>Target Heart Rate Calculator</strong>, <strong>Pace Calculator</strong>, and <strong>Weight Watcher Points Calculator</strong>. Monitor health markers with the <strong>BAC Calculator</strong> and <strong>GFR Calculator</strong>. For pregnancy and fertility, our <strong>Pregnancy Calculator</strong>, <strong>Due Date Calculator</strong>, <strong>Conception Calculator</strong>, <strong>Pregnancy Conception Calculator</strong>, <strong>Pregnancy Weight Gain Calculator</strong>, <strong>Ovulation Calculator</strong>, and <strong>Period Calculator</strong> offer trusted guidance.
-        </p>
+        </div>
+        
+        <!-- Code Editor Panel -->
+        <div class="md:col-span-8 flex flex-col bg-[var(--bg-card)] seo-editor-panel relative min-h-[450px]">
+          <!-- Window Header bar -->
+          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm select-none">
+            <!-- Left spacer to center the tab -->
+            <div></div>
+            
+            <!-- File Name Tab -->
+            <div class="justify-self-center flex items-center gap-1.5 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
+              <span class="text-blue-500 font-mono">{}</span>
+              <span id="active-file-name">finance</span>
+            </div>
+            
+            <!-- Actions -->
+            <div class="justify-self-end text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded px-2 py-1 uppercase tracking-wide">
+              Read-Only
+            </div>
+          </div>
+          
+          <!-- Content View Area -->
+          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px]">
+            
+            <!-- Tab 1: Finance Content -->
+            <div id="seo-tab-finance" class="seo-tab-content prose-seo space-y-4 block">
+              <p>
+                Our <strong>Financial Calculator</strong> suite is one of the largest collections available online. Planning to buy a home? Use our <strong>Mortgage Calculator</strong>, <strong>Amortization Calculator</strong>, <strong>Mortgage Payoff Calculator</strong>, <strong>House Affordability Calculator</strong>, or <strong>Down Payment Calculator</strong>. Thinking international? Try the <strong>Mortgage Calculator UK</strong> or <strong>Canadian Mortgage Calculator</strong>. For government-backed loans, use our <strong>FHA Loan Calculator</strong> or <strong>VA Mortgage Calculator</strong>.
+              </p>
+              <p>
+                Managing debt is easier with our <strong>Loan Calculator</strong>, <strong>Auto Loan Calculator</strong>, <strong>Personal Loan Calculator</strong>, <strong>Business Loan Calculator</strong>, <strong>Student Loan Calculator</strong>, and <strong>Boat Loan Calculator</strong>. For leasing, check out the <strong>Auto Lease Calculator</strong> or <strong>Lease Calculator</strong>. If you are comparing financing options, the <strong>Cash Back or Low Interest Calculator</strong> helps you decide.
+              </p>
+              <p>
+                Planning for retirement and investments? Our <strong>Retirement Calculator</strong>, <strong>401K Calculator</strong>, <strong>IRA Calculator</strong>, <strong>Roth IRA Calculator</strong>, <strong>Pension Calculator</strong>, <strong>RMD Calculator</strong>, and <strong>Annuity Calculator</strong> cover every scenario. Pair them with the <strong>Annuity Payout Calculator</strong>, <strong>Investment Calculator</strong>, <strong>Savings Calculator</strong>, <strong>CD Calculator</strong>, <strong>Mutual Fund Calculator</strong>, <strong>Average Return Calculator</strong>, <strong>Future Value Calculator</strong>, <strong>Present Value Calculator</strong>, <strong>ROI Calculator</strong>, <strong>IRR Calculator</strong>, and <strong>Payback Period Calculator</strong> for a complete financial picture.
+              </p>
+              <p>
+                Tax season made simple: our <strong>Income Tax Calculator</strong>, <strong>Sales Tax Calculator</strong>, <strong>VAT Calculator</strong>, <strong>Marriage Tax Calculator</strong>, and <strong>Estate Tax Calculator</strong> handle every obligation. For payroll, turn to the <strong>Salary Calculator</strong> and <strong>Take-Home-Paycheck Calculator</strong>. Need to know your <strong>APR Calculator</strong> rate or <strong>Interest Rate Calculator</strong>? We have those too.
+              </p>
+              <p>
+                Day-to-day money tools include the <strong>Budget Calculator</strong>, <strong>Currency Calculator</strong>, <strong>Inflation Calculator</strong>, <strong>Discount Calculator</strong>, <strong>Percent Off Calculator</strong>, <strong>Margin Calculator</strong>, <strong>Commission Calculator</strong>, <strong>Depreciation Calculator</strong>, <strong>Bond Calculator</strong>, <strong>Credit Card Calculator</strong>, <strong>Credit Cards Payoff Calculator</strong>, <strong>Debt Consolidation Calculator</strong>, <strong>Debt Payoff Calculator</strong>, <strong>Debt-to-Income Ratio Calculator</strong>, <strong>Payment Calculator</strong>, <strong>Repayment Calculator</strong>, <strong>Refinance Calculator</strong>, <strong>HELOC Calculator</strong>, <strong>Home Equity Loan Calculator</strong>, <strong>Real Estate Calculator</strong>, <strong>Rental Property Calculator</strong>, <strong>Rent Calculator</strong>, <strong>Rent vs. Buy Calculator</strong>, and <strong>College Cost Calculator</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 2: Health Content -->
+            <div id="seo-tab-health" class="seo-tab-content prose-seo space-y-4 hidden">
+              <p>
+                Take charge of your well-being with our complete <strong>Health Calculator</strong> collection. Track your body composition with the <strong>BMI Calculator</strong>, <strong>Anorexic BMI Calculator</strong>, <strong>Army Body Fat Calculator</strong>, <strong>Body Fat Calculator</strong>, <strong>Body Surface Area Calculator</strong>, and <strong>Body Type Calculator</strong>. Understand your energy needs with the <strong>BMR Calculator</strong>, <strong>TDEE Calculator</strong>, <strong>Calorie Calculator</strong>, <strong>Calories Burned Calculator</strong>, <strong>Macro Calculator</strong>, <strong>Protein Calculator</strong>, <strong>Carbohydrate Calculator</strong>, and <strong>Fat Intake Calculator</strong>. Set weight goals using our <strong>Ideal Weight Calculator</strong>, <strong>Healthy Weight Calculator</strong>, <strong>Lean Body Mass Calculator</strong>, and <strong>Overweight Calculator</strong>.
+              </p>
+              <p>
+                Athletes will love the <strong>One Rep Max Calculator</strong>, <strong>Target Heart Rate Calculator</strong>, <strong>Pace Calculator</strong>, and <strong>Weight Watcher Points Calculator</strong>. Monitor health markers with the <strong>BAC Calculator</strong> and <strong>GFR Calculator</strong>. For pregnancy and fertility, our <strong>Pregnancy Calculator</strong>, <strong>Due Date Calculator</strong>, <strong>Conception Calculator</strong>, <strong>Pregnancy Conception Calculator</strong>, <strong>Pregnancy Weight Gain Calculator</strong>, <strong>Ovulation Calculator</strong>, and <strong>Period Calculator</strong> offer trusted guidance.
+              </p>
+            </div>
+            
+            <!-- Tab 3: Math Content -->
+            <div id="seo-tab-math" class="seo-tab-content prose-seo space-y-4 hidden">
+              <p>
+                From the classroom to the lab, our math tools have you covered. Use the <strong>Basic Calculator</strong>, <strong>Scientific Calculator</strong>, <strong>Fraction Calculator</strong>, <strong>Percentage Calculator</strong>, <strong>Average Calculator</strong>, <strong>Ratio Calculator</strong>, <strong>Exponent Calculator</strong>, <strong>Root Calculator</strong>, <strong>Log Calculator</strong>, <strong>Rounding Calculator</strong>, <strong>Long Division Calculator</strong>, and <strong>Big Number Calculator</strong> for everyday arithmetic. For number theory, explore the <strong>Factor Calculator</strong>, <strong>Prime Factorization Calculator</strong>, <strong>Greatest Common Factor Calculator</strong>, <strong>Least Common Multiple Calculator</strong>, <strong>Common Factor Calculator</strong>, <strong>Binary Calculator</strong>, <strong>Hex Calculator</strong>, <strong>Scientific Notation Calculator</strong>, <strong>Number Sequence Calculator</strong>, and <strong>Half-Life Calculator</strong>.
+              </p>
+              <p>
+                Statistics students and researchers will rely on our <strong>Sample Size Calculator</strong>, <strong>Probability Calculator</strong>, <strong>Statistics Calculator</strong>, <strong>Mean Median Mode Range Calculator</strong>, <strong>Permutation and Combination Calculator</strong>, <strong>Z-score Calculator</strong>, <strong>Confidence Interval Calculator</strong>, <strong>Standard Deviation Calculator</strong>, <strong>P-value Calculator</strong>, and <strong>Matrix Calculator</strong>. Geometry is covered with the <strong>Area Calculator</strong>, <strong>Volume Calculator</strong>, <strong>Surface Area Calculator</strong>, <strong>Triangle Calculator</strong>, <strong>Right Triangle Calculator</strong>, <strong>Pythagorean Theorem Calculator</strong>, <strong>Circle Calculator</strong>, <strong>Slope Calculator</strong>, <strong>Distance Calculator</strong>, <strong>Quadratic Formula Calculator</strong>, <strong>Random Number Generator</strong>, and <strong>Percent Error Calculator</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 4: General Content -->
+            <div id="seo-tab-general" class="seo-tab-content prose-seo space-y-4 hidden">
+              <p>
+                Life runs on schedules. Our <strong>Date Calculator</strong>, <strong>Age Calculator</strong>, <strong>Day Counter</strong>, <strong>Day of the Week Calculator</strong>, <strong>Time Calculator</strong>, <strong>Time Duration Calculator</strong>, <strong>Time Card Calculator</strong>, <strong>Time Zone Calculator</strong>, and <strong>Hours Calculator</strong> keep you on track. For home improvement and construction projects, rely on the <strong>Concrete Calculator</strong>, <strong>Roofing Calculator</strong>, <strong>Square Footage Calculator</strong>, <strong>Stair Calculator</strong>, <strong>Tile Calculator</strong>, and <strong>BTU Calculator</strong>.
+              </p>
+            </div>
+            
+            <!-- Tab 5: About Content -->
+            <div id="seo-tab-about" class="seo-tab-content prose-seo space-y-4 hidden">
+              <p>
+                Every <strong>calculator</strong> on Hola Calculator is built for instant, zero-click results — your answer updates as you type, without pressing any button. All tools are <strong>100% free</strong>, require no account or email, and work seamlessly on mobile and desktop. We use static-site generation for blazing-fast load times, and every calculator URL is shareable, so you can send results directly to a colleague or save them for later. With 150+ tools across finance, health, math, and general utilities, Hola Calculator is the only <strong>online calculator</strong> you'll ever need.
+              </p>
+            </div>
+            
+          </div>
+          
 
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Math & Statistics Calculators</h3>
-        <p>
-          From the classroom to the lab, our math tools have you covered. Use the <strong>Basic Calculator</strong>, <strong>Scientific Calculator</strong>, <strong>Fraction Calculator</strong>, <strong>Percentage Calculator</strong>, <strong>Average Calculator</strong>, <strong>Ratio Calculator</strong>, <strong>Exponent Calculator</strong>, <strong>Root Calculator</strong>, <strong>Log Calculator</strong>, <strong>Rounding Calculator</strong>, <strong>Long Division Calculator</strong>, and <strong>Big Number Calculator</strong> for everyday arithmetic. For number theory, explore the <strong>Factor Calculator</strong>, <strong>Prime Factorization Calculator</strong>, <strong>Greatest Common Factor Calculator</strong>, <strong>Least Common Multiple Calculator</strong>, <strong>Common Factor Calculator</strong>, <strong>Binary Calculator</strong>, <strong>Hex Calculator</strong>, <strong>Scientific Notation Calculator</strong>, <strong>Number Sequence Calculator</strong>, and <strong>Half-Life Calculator</strong>.
-        </p>
-        <p>
-          Statistics students and researchers will rely on our <strong>Sample Size Calculator</strong>, <strong>Probability Calculator</strong>, <strong>Statistics Calculator</strong>, <strong>Mean Median Mode Range Calculator</strong>, <strong>Permutation and Combination Calculator</strong>, <strong>Z-score Calculator</strong>, <strong>Confidence Interval Calculator</strong>, <strong>Standard Deviation Calculator</strong>, <strong>P-value Calculator</strong>, and <strong>Matrix Calculator</strong>. Geometry is covered with the <strong>Area Calculator</strong>, <strong>Volume Calculator</strong>, <strong>Surface Area Calculator</strong>, <strong>Triangle Calculator</strong>, <strong>Right Triangle Calculator</strong>, <strong>Pythagorean Theorem Calculator</strong>, <strong>Circle Calculator</strong>, <strong>Slope Calculator</strong>, <strong>Distance Calculator</strong>, <strong>Quadratic Formula Calculator</strong>, <strong>Random Number Generator</strong>, and <strong>Percent Error Calculator</strong>.
-        </p>
-
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Date, Time & General Tools</h3>
-        <p>
-          Life runs on schedules. Our <strong>Date Calculator</strong>, <strong>Age Calculator</strong>, <strong>Day Counter</strong>, <strong>Day of the Week Calculator</strong>, <strong>Time Calculator</strong>, <strong>Time Duration Calculator</strong>, <strong>Time Card Calculator</strong>, <strong>Time Zone Calculator</strong>, and <strong>Hours Calculator</strong> keep you on track. For home improvement and construction projects, rely on the <strong>Concrete Calculator</strong>, <strong>Roofing Calculator</strong>, <strong>Square Footage Calculator</strong>, <strong>Stair Calculator</strong>, <strong>Tile Calculator</strong>, and <strong>BTU Calculator</strong>.
-        </p>
-
-        <h3 class="text-lg font-bold text-[var(--text-ink)] mt-6 mb-2">Why Choose Hola Calculator?</h3>
-        <p>
-          Every <strong>calculator</strong> on Hola Calculator is built for instant, zero-click results — your answer updates as you type, without pressing any button. All tools are <strong>100% free</strong>, require no account or email, and work seamlessly on mobile and desktop. We use static-site generation for blazing-fast load times, and every calculator URL is shareable, so you can send results directly to a colleague or save them for later. With 150+ tools across finance, health, math, and general utilities, Hola Calculator is the only <strong>online calculator</strong> you'll ever need.
-        </p>
+        </div>
+        
       </div>
     </div>
   </section>
+
+  <style>
+    /* Scoped Styles for SEO Content Section */
+    .seo-tab-btn {
+      border: 1px solid transparent;
+      color: var(--text-body);
+      background-color: transparent;
+      outline: none;
+    }
+    .seo-tab-btn:hover {
+      background-color: var(--bg-soft);
+      color: var(--text-ink);
+    }
+    .seo-tab-btn.active {
+      background-color: var(--bg-card);
+      border-color: var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      color: var(--text-ink);
+    }
+    
+    .seo-editor-panel {
+      background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-color: var(--bg-card);
+    }
+    html.dark .seo-editor-panel {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    .prose-seo p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+    .prose-seo strong {
+      font-weight: inherit;
+      color: inherit;
+    }
+  </style>
 
 </Layout>
 
@@ -682,5 +876,36 @@ const otherCategories = [
       e.preventDefault();
       searchInput?.focus();
     }
+  });
+
+  // Category Explorer Tab Switcher
+  const explorerButtons = document.querySelectorAll('#seo-explorer-nav button');
+  const explorerContents = document.querySelectorAll('.seo-tab-content');
+  const activeFileName = document.getElementById('active-file-name');
+
+  explorerButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      // Toggle active classes on tabs
+      explorerButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Toggle active contents
+      explorerContents.forEach(content => {
+        if (content.id === `seo-tab-${tabId}`) {
+          content.classList.remove('hidden');
+          content.classList.add('block');
+        } else {
+          content.classList.remove('block');
+          content.classList.add('hidden');
+        }
+      });
+
+      // Update Header active tab text
+      if (activeFileName && tabId) {
+        activeFileName.textContent = tabId;
+      }
+    });
   });
 </script>

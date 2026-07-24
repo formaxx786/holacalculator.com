@@ -9,14 +9,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "npm run build && wrangler pages deploy dist/client --project-name holacalculator --branch main --commit-dirty=true"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.1.4",
+    "@astrojs/sitemap": "^3.7.3",
     "@lucide/astro": "^1.25.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.3",
     "chart.js": "^4.5.1",
     "lucide-astro": "^0.556.0",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.113.0"
   }
 }

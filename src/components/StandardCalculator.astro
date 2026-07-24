@@ -41,7 +41,7 @@ import { Delete, RotateCcw, Copy, Check } from 'lucide-astro';
 
   <!-- Scientific Functions Panel -->
   <div id="scientific-panel" class="hidden grid-cols-4 gap-1.5 p-3 border-b border-[var(--border-hairline)] bg-[var(--bg-soft)]">
-    {['sin','cos','tan','√','x²','ln','log','π'].map(fn => (
+    {['sin','cos','tan','asin','acos','atan','√','x²','x³','1/x','ln','log','e^x','x!','π','e'].map(fn => (
       <button type="button" class="sci-btn py-2.5 text-xs font-mono rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-violet-500/10 hover:border-violet-500/30 transition-all active:scale-90">
         {fn}
       </button>
@@ -209,21 +209,53 @@ import { Delete, RotateCcw, Copy, Check } from 'lucide-astro';
   }
 
   function handleSciFunction(func: string) {
+    if (func === 'π') {
+      currentInput = String(Math.PI);
+      shouldResetDisplay = true;
+      updateDisplay();
+      return;
+    }
+    if (func === 'e') {
+      currentInput = String(Math.E);
+      shouldResetDisplay = true;
+      updateDisplay();
+      return;
+    }
+
     const val = parseFloat(currentInput);
     if (isNaN(val)) return;
+    
     let res = 0;
     switch (func) {
       case 'sin': res = Math.sin((val * Math.PI) / 180); break;
       case 'cos': res = Math.cos((val * Math.PI) / 180); break;
       case 'tan': res = Math.tan((val * Math.PI) / 180); break;
+      case 'asin': res = Math.asin(val) * 180 / Math.PI; break;
+      case 'acos': res = Math.acos(val) * 180 / Math.PI; break;
+      case 'atan': res = Math.atan(val) * 180 / Math.PI; break;
       case '√': res = Math.sqrt(val); break;
       case 'x²': res = val * val; break;
+      case 'x³': res = val * val * val; break;
+      case '1/x': res = 1 / val; break;
       case 'ln': res = Math.log(val); break;
       case 'log': res = Math.log10(val); break;
-      case 'π': res = Math.PI; break;
+      case 'e^x': res = Math.exp(val); break;
+      case 'x!': 
+        if (val < 0 || !Number.isInteger(val)) {
+          currentInput = "Error";
+          shouldResetDisplay = true;
+          updateDisplay();
+          return;
+        }
+        res = 1;
+        for(let i = 2; i <= val; i++) res *= i;
+        break;
     }
+    
+    if (Math.abs(res) < 1e-10) res = 0;
     res = Math.round(res * 1e9) / 1e9;
-    if (historyEl) historyEl.textContent = `${func}(${val}) =`;
+    
+    if (historyEl) historyEl.textContent = func === 'x²' ? `${val}² =` : func === 'x³' ? `${val}³ =` : func === 'x!' ? `${val}! =` : `${func}(${val}) =`;
     currentInput = String(res);
     shouldResetDisplay = true;
     updateDisplay();

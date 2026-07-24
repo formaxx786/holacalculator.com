@@ -137,12 +137,72 @@ export const calculatorRegistry = {
   "scientific": {
     category: "math",
     title: "Scientific",
+    description: "Perform advanced mathematical operations including trigonometry, logarithms, and exponentiation.",
     inputs: [
-      { id: "val", label: "Value (x)", type: "number", default: 2 }
+      { id: "x", label: "Value (x)", type: "number", default: 45 },
+      { id: "y", label: "Value (y) - used for x^y, y√x", type: "number", default: 2 },
+      { 
+        id: "op", 
+        label: "Operation", 
+        type: "select", 
+        default: "sin",
+        options: [
+          { label: "sin(x) - Sine (degrees)", value: "sin" },
+          { label: "cos(x) - Cosine (degrees)", value: "cos" },
+          { label: "tan(x) - Tangent (degrees)", value: "tan" },
+          { label: "asin(x) - Arc Sine", value: "asin" },
+          { label: "acos(x) - Arc Cosine", value: "acos" },
+          { label: "atan(x) - Arc Tangent", value: "atan" },
+          { label: "ln(x) - Natural Log", value: "ln" },
+          { label: "log10(x) - Base 10 Log", value: "log10" },
+          { label: "sqrt(x) - Square Root", value: "sqrt" },
+          { label: "x^2 - Square", value: "square" },
+          { label: "x^y - Exponentiation", value: "power" },
+          { label: "y√x - y-th Root of x", value: "nth_root" },
+          { label: "e^x - Exponential", value: "exp" },
+          { label: "x! - Factorial", value: "factorial" }
+        ]
+      }
     ],
     calculate: (values) => {
-      const x = values.val;
-      return `x² = ${x*x}, √x = ${x>=0 ? Math.sqrt(x).toFixed(4) : 'NaN'}, ln(x) = ${x>0 ? Math.log(x).toFixed(4) : 'NaN'}`;
+      const x = values.x;
+      const y = values.y;
+      const op = values.op;
+      
+      const degToRad = Math.PI / 180;
+      let res = 0;
+      let label = "";
+      
+      try {
+        switch(op) {
+          case "sin": res = Math.sin(x * degToRad); label = `sin(${x}°)`; break;
+          case "cos": res = Math.cos(x * degToRad); label = `cos(${x}°)`; break;
+          case "tan": res = Math.tan(x * degToRad); label = `tan(${x}°)`; break;
+          case "asin": res = Math.asin(x) / degToRad; label = `asin(${x})`; break;
+          case "acos": res = Math.acos(x) / degToRad; label = `acos(${x})`; break;
+          case "atan": res = Math.atan(x) / degToRad; label = `atan(${x})`; break;
+          case "ln": res = Math.log(x); label = `ln(${x})`; break;
+          case "log10": res = Math.log10(x); label = `log10(${x})`; break;
+          case "sqrt": res = Math.sqrt(x); label = `√${x}`; break;
+          case "square": res = Math.pow(x, 2); label = `${x}²`; break;
+          case "power": res = Math.pow(x, y); label = `${x}^${y}`; break;
+          case "nth_root": res = Math.pow(x, 1/y); label = `${y}√${x}`; break;
+          case "exp": res = Math.exp(x); label = `e^${x}`; break;
+          case "factorial": 
+            if (x < 0 || !Number.isInteger(x)) return "Factorial is only defined for non-negative integers.";
+            res = 1;
+            for(let i = 2; i <= x; i++) res *= i;
+            label = `${x}!`;
+            break;
+        }
+        
+        if (isNaN(res) || !isFinite(res)) return `${label} = Undefined / Error`;
+        const formattedRes = parseFloat(res.toFixed(10)).toString();
+        
+        return `${label} = ${formattedRes}`;
+      } catch (e) {
+        return "Mathematical error. Please check your inputs.";
+      }
     }
   },
   "amortization": {
