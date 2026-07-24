@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { 
   Volume2, 
   VolumeX, 
@@ -153,6 +153,34 @@ export default function PowerCalculator() {
 
   // Memory function (simulating classic calculator memory storage)
   const [memory, setMemory] = useState<number>(0);
+
+  // 3D Mouse Parallax Tilt and Specular Highlight Setup
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateXSpring = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { stiffness: 150, damping: 15 });
+  const rotateYSpring = useSpring(useTransform(x, [-0.5, 0.5], [-15, 15]), { stiffness: 150, damping: 15 });
+
+  const glareOpacity = useSpring(useTransform(y, [-0.5, 0.5], [0.35, 0.05]), { stiffness: 150, damping: 15 });
+  const glareX = useSpring(useTransform(x, [-0.5, 0.5], ['-30%', '130%']), { stiffness: 150, damping: 15 });
+  const glareY = useSpring(useTransform(y, [-0.5, 0.5], ['-30%', '130%']), { stiffness: 150, damping: 15 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = event.clientX - rect.left - width / 2;
+    const mouseY = event.clientY - rect.top - height / 2;
+    x.set(mouseX / width);
+    y.set(mouseY / height);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   // Load state from localStorage on load
   useEffect(() => {
@@ -549,154 +577,212 @@ export default function PowerCalculator() {
           ))}
         </div>
 
-        {/* Realistic Interactive Calculator Device Case */}
-        <div className={`w-full max-w-md relative ${
-          theme === 'neubrutalism' ? 'bg-white border-[3px] border-black shadow-[10px_10px_0px_#000000] rounded-none p-6' :
-          theme === 'retro' ? 'bg-[#EAE4D8] border-2 border-t-[#FAF8F5] border-l-[#FAF8F5] border-r-[#C5BFB5] border-b-[#C5BFB5] shadow-[0_20px_50px_rgba(0,0,0,0.12),inset_0_2px_4px_#fff] rounded-[1.5rem] p-6' :
-          theme === 'cyberpunk' ? 'bg-[#050505] border-[2px] border-[#00F0FF] shadow-[0_0_40px_rgba(0,240,255,0.25)] rounded-2xl p-6 border-glow' :
-          'bg-[#FAF6EF] border border-[#E9E1D2] shadow-[15px_15px_40px_#e5dfd4,-15px_-15px_40px_#ffffff] rounded-[2.5rem] p-7'
-        }`}>
-          
-          {/* Brand Logo & SOLAR CELL (Immense visual value addition) */}
-          <div className="flex items-center justify-between mb-5 px-1">
-            <div className="flex flex-col">
-              <span className={`text-[8px] tracking-wider uppercase font-mono ${theme === 'cyberpunk' ? 'text-[#FF007A]' : 'text-neutral-400'}`}>
-                12-digit mathematical engine
-              </span>
-              <span className={`text-xs font-bold tracking-tight ${theme === 'neubrutalism' ? 'text-black' : theme === 'cyberpunk' ? 'text-white' : 'text-[#5B5045]'}`}>
-                {theme === 'neubrutalism' ? 'HOLA SCIENTIFIC' : theme === 'retro' ? 'Braun Style' : theme === 'cyberpunk' ? 'NEON GRID' : 'Organic Sand'}
-              </span>
-            </div>
+        {/* 3D Perspective Wrapper */}
+        <div style={{ perspective: 1000 }} className="w-full max-w-md relative">
+
+          {/* Realistic Interactive Calculator Device Case */}
+          <motion.div
+            ref={cardRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{
+              rotateX: rotateXSpring,
+              rotateY: rotateYSpring,
+              transformStyle: 'preserve-3d'
+            }}
+            className={`w-full relative overflow-hidden ${
+              theme === 'neubrutalism' ? 'bg-white border-[3px] border-black shadow-[10px_10px_0px_#000000] rounded-none p-6' :
+              theme === 'retro' ? 'bg-[#EAE4D8] border-2 border-t-[#FAF8F5] border-l-[#FAF8F5] border-r-[#C5BFB5] border-b-[#C5BFB5] shadow-[0_20px_50px_rgba(0,0,0,0.12),inset_0_2px_4px_#fff] rounded-[1.5rem] p-6' :
+              theme === 'cyberpunk' ? 'bg-[#050505] border-[2px] border-[#00F0FF] shadow-[0_0_40px_rgba(0,240,255,0.25)] rounded-2xl p-6 border-glow' :
+              'bg-[#FAF6EF] border border-[#E9E1D2] shadow-[15px_15px_40px_#e5dfd4,-15px_-15px_40px_#ffffff] rounded-[2.5rem] p-7'
+            }`}
+          >
             
-            {/* Fake Solar Cell (Dynamic visual feature) */}
-            <div className={`w-14 h-5 border flex justify-around p-0.5 relative overflow-hidden ${
-              theme === 'neubrutalism' ? 'bg-black border-black' :
-              theme === 'retro' ? 'bg-[#4B3728] border-[#A89D8E] rounded-xs shadow-inner' :
-              theme === 'cyberpunk' ? 'bg-zinc-950 border-[#FF007A]/50 shadow-[0_0_10px_rgba(255,0,122,0.2)] rounded-xs' :
-              'bg-[#D8CDBC] border-transparent rounded-lg shadow-inner'
-            }`}>
-              <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
-              <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
-              <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
-              <div className="w-[20%] h-full bg-[#BF8E61]/40" />
-            </div>
-          </div>
-
-          {/* Dynamic LED/LCD Screen Frame */}
-          <div className={`relative ${
-            theme === 'neubrutalism' ? 'border-[3px] border-black bg-[#00F0FF]/10 shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)] p-5' :
-            theme === 'retro' ? 'bg-[#98A393] border-4 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] p-5 text-[#242A22] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.4)] rounded-md font-mono' :
-            theme === 'cyberpunk' ? 'bg-[#09090D] border border-[#FF007A]/50 p-5 text-[#00F0FF] shadow-[inset_0_0_15px_rgba(0,240,255,0.15)] rounded-xl font-mono' :
-            'bg-[#EADFCF] p-6 text-[#4F473E] shadow-[inset_4px_4px_10px_#ded6cb,inset_-4px_-4px_10px_rgba(255,255,255,0.4)] rounded-[1.75rem]'
-          } mb-6`}>
+            {/* Glare specular highlight overlay */}
+            <motion.div
+              style={{
+                opacity: glareOpacity,
+                left: glareX,
+                top: glareY,
+                background: 'radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%)',
+              }}
+              className="absolute w-[200%] h-[200%] pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30 mix-blend-overlay transition-opacity duration-300"
+            />
             
-            {/* Tiny LCD Status Indicators */}
-            <div className="absolute top-2 left-3 flex gap-2 text-[8px] font-mono tracking-widest opacity-60">
-              <span className={input.includes('√') ? 'opacity-100 font-bold' : 'opacity-20'}>RAD</span>
-              <span className={!input.includes('√') ? 'opacity-100 font-bold' : 'opacity-20'}>DEG</span>
-              <span className={memory !== 0 ? 'opacity-100 font-bold' : 'opacity-20'}>M</span>
-              <span className="opacity-100 animate-pulse text-emerald-600 dark:text-emerald-400">● LIVE</span>
-            </div>
-
-            {/* Error Message display */}
-            <AnimatePresence>
-              {errorMsg && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="absolute top-2 right-3 font-mono text-[9px] font-bold text-red-600 tracking-wider flex items-center gap-1"
-                >
-                  <Info className="w-2.5 h-2.5" />
-                  {errorMsg}
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Secondary Display (Current Equation Stack) */}
-            <div className={`text-right text-xs pr-1 font-mono-numbers opacity-50 min-h-[1.25rem] truncate mb-2 mt-2 select-all ${
-              theme === 'cyberpunk' ? 'text-glow-cyber text-[#00F0FF]' : ''
-            }`}>
-              {input || ' '}
-            </div>
-
-            {/* Primary Value Display */}
-            <div className="flex flex-col items-end">
-              <div className={`text-right w-full text-4xl font-extrabold font-mono tracking-tight break-all leading-tight ${
-                theme === 'cyberpunk' ? 'text-glow-cyber text-[#00F0FF]' : ''
-              }`}>
-                {input || '0'}
+            {/* Brand Logo & SOLAR CELL (Immense visual value addition) */}
+            <div className="flex items-center justify-between mb-5 px-1">
+              <div className="flex flex-col">
+                <span className={`text-[8px] tracking-wider uppercase font-mono ${theme === 'cyberpunk' ? 'text-[#FF007A]' : 'text-neutral-400'}`}>
+                  12-digit mathematical engine
+                </span>
+                <span className={`text-xs font-bold tracking-tight ${theme === 'neubrutalism' ? 'text-black' : theme === 'cyberpunk' ? 'text-white' : 'text-[#5B5045]'}`}>
+                  {theme === 'neubrutalism' ? 'HOLA SCIENTIFIC' : theme === 'retro' ? 'Braun Style' : theme === 'cyberpunk' ? 'NEON GRID' : 'Organic Sand'}
+                </span>
               </div>
               
-              {/* Reactive Live Output preview */}
-              {livePreview && (
-                <motion.div 
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.5 }}
-                  className={`text-right w-full text-lg mt-1 pr-1 font-mono-numbers ${
-                    theme === 'cyberpunk' ? 'text-glow-cyber-magenta text-[#FF007A]' : ''
-                  }`}
-                >
-                  = {livePreview}
-                </motion.div>
-              )}
+              {/* Fake Solar Cell (Dynamic visual feature) */}
+              <div className={`w-14 h-5 border flex justify-around p-0.5 relative overflow-hidden ${
+                theme === 'neubrutalism' ? 'bg-black border-black' :
+                theme === 'retro' ? 'bg-[#4B3728] border-[#A89D8E] rounded-xs shadow-inner' :
+                theme === 'cyberpunk' ? 'bg-zinc-950 border-[#FF007A]/50 shadow-[0_0_10px_rgba(255,0,122,0.2)] rounded-xs' :
+                'bg-[#D8CDBC] border-transparent rounded-lg shadow-inner'
+              }`}>
+                <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
+                <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
+                <div className="w-[20%] h-full bg-[#BF8E61]/40 border-r border-[#6B4B32]/30" />
+                <div className="w-[20%] h-full bg-[#BF8E61]/40" />
+              </div>
             </div>
-          </div>
 
-          {/* Calculator Tactile Keypad */}
-          <div className="grid grid-cols-4 gap-3.5">
-            
-            {/* First utility row */}
-            {['AC', 'DEL', '±', '÷'].map((char) => (
-              <motion.button
-                key={char}
-                whileTap={{ scale: 0.92, y: 1 }}
-                onClick={() => handleKeyPress(char)}
-                className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
-                  theme === 'neubrutalism' ? 'bg-[#00F0FF] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
-                  theme === 'retro' ? 'bg-[#8E9B9A] text-white border border-[#7F8A89] hover:bg-[#859291] rounded-lg shadow-md active:shadow-inner' :
-                  theme === 'cyberpunk' ? 'bg-zinc-950 border border-[#00F0FF]/35 text-[#00F0FF] hover:border-[#00F0FF] hover:bg-zinc-900 hover:shadow-[0_0_12px_rgba(0,240,255,0.25)] rounded-xl' :
-                  'bg-[#EAE4DA] text-[#6E6459] rounded-2xl shadow-[inset_1px_1px_2px_#ffffff] hover:bg-[#ded6cc]'
-                }`}
-              >
-                <span>{char}</span>
-                {keyBindings[char] && (
-                  <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>
-                    {keyBindings[char]}
-                  </span>
+            {/* Dynamic LED/LCD Screen Frame */}
+            <div className={`relative ${
+              theme === 'neubrutalism' ? 'border-[3px] border-black bg-[#00F0FF]/10 shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)] p-5' :
+              theme === 'retro' ? 'bg-[#98A393] border-4 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] p-5 text-[#242A22] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.4)] rounded-md font-mono' :
+              theme === 'cyberpunk' ? 'bg-[#09090D] border border-[#FF007A]/50 p-5 text-[#00F0FF] shadow-[inset_0_0_15px_rgba(0,240,255,0.15)] rounded-xl font-mono' :
+              'bg-[#EADFCF] p-6 text-[#4F473E] shadow-[inset_4px_4px_10px_#ded6cb,inset_-4px_-4px_10px_rgba(255,255,255,0.4)] rounded-[1.75rem]'
+            } mb-6`}>
+              
+              {/* Tiny LCD Status Indicators */}
+              <div className="absolute top-2 left-3 flex gap-2 text-[8px] font-mono tracking-widest opacity-60">
+                <span className={input.includes('√') ? 'opacity-100 font-bold' : 'opacity-20'}>RAD</span>
+                <span className={!input.includes('√') ? 'opacity-100 font-bold' : 'opacity-20'}>DEG</span>
+                <span className={memory !== 0 ? 'opacity-100 font-bold' : 'opacity-20'}>M</span>
+                <span className="opacity-100 animate-pulse text-emerald-600 dark:text-emerald-400">● LIVE</span>
+              </div>
+
+              {/* Error Message display */}
+              <AnimatePresence>
+                {errorMsg && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    className="absolute top-2 right-3 font-mono text-[9px] font-bold text-red-600 tracking-wider flex items-center gap-1"
+                  >
+                    <Info className="w-2.5 h-2.5" />
+                    {errorMsg}
+                  </motion.div>
                 )}
-              </motion.button>
-            ))}
+              </AnimatePresence>
 
-            {/* Standard Number / Operator Matrix */}
-            {[
-              ['7', '8', '9', '×'],
-              ['4', '5', '6', '-'],
-              ['1', '2', '3', '+']
-            ].map((row) => (
-              row.map((char) => (
+              {/* Secondary Display (Current Equation Stack) */}
+              <div className={`text-right text-xs pr-1 font-mono-numbers opacity-50 min-h-[1.25rem] truncate mb-2 mt-2 select-all ${
+                theme === 'cyberpunk' ? 'text-glow-cyber text-[#00F0FF]' : ''
+              }`}>
+                {input || ' '}
+              </div>
+
+              {/* Primary Value Display */}
+              <div className="flex flex-col items-end">
+                <div className={`text-right w-full text-4xl font-extrabold font-mono tracking-tight break-all leading-tight ${
+                  theme === 'cyberpunk' ? 'text-glow-cyber text-[#00F0FF]' : ''
+                }`}>
+                  {input || '0'}
+                </div>
+                
+                {/* Reactive Live Output preview */}
+                {livePreview && (
+                  <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 0.5 }}
+                    className={`text-right w-full text-lg mt-1 pr-1 font-mono-numbers ${
+                      theme === 'cyberpunk' ? 'text-glow-cyber-magenta text-[#FF007A]' : ''
+                    }`}
+                  >
+                    = {livePreview}
+                  </motion.div>
+                )}
+              </div>
+            </div>
+
+            {/* Calculator Tactile Keypad */}
+            <div className="grid grid-cols-4 gap-3.5">
+              
+              {/* First utility row */}
+              {['AC', 'DEL', '±', '÷'].map((char) => (
                 <motion.button
                   key={char}
                   whileTap={{ scale: 0.92, y: 1 }}
                   onClick={() => handleKeyPress(char)}
                   className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
-                    // Neubrutalism styling
+                    theme === 'neubrutalism' ? 'bg-[#00F0FF] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
+                    theme === 'retro' ? 'bg-[#8E9B9A] text-white border border-[#7F8A89] hover:bg-[#859291] rounded-lg shadow-md active:shadow-inner' :
+                    theme === 'cyberpunk' ? 'bg-zinc-950 border border-[#00F0FF]/35 text-[#00F0FF] hover:border-[#00F0FF] hover:bg-zinc-900 hover:shadow-[0_0_12px_rgba(0,240,255,0.25)] rounded-xl' :
+                    'bg-[#EAE4DA] text-[#6E6459] rounded-2xl shadow-[inset_1px_1px_2px_#ffffff] hover:bg-[#ded6cc]'
+                  }`}
+                >
+                  <span>{char}</span>
+                  {keyBindings[char] && (
+                    <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>
+                      {keyBindings[char]}
+                    </span>
+                  )}
+                </motion.button>
+              ))}
+
+              {/* Standard Number / Operator Matrix */}
+              {[
+                ['7', '8', '9', '×'],
+                ['4', '5', '6', '-'],
+                ['1', '2', '3', '+']
+              ].map((row) => (
+                row.map((char) => (
+                  <motion.button
+                    key={char}
+                    whileTap={{ scale: 0.92, y: 1 }}
+                    onClick={() => handleKeyPress(char)}
+                    className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
+                      // Neubrutalism styling
+                      theme === 'neubrutalism'
+                        ? ['×', '-', '+'].includes(char)
+                          ? 'bg-[#FFE600] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
+                          : 'bg-white border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
+                      // Retro styling
+                        : theme === 'retro'
+                        ? ['×', '-', '+'].includes(char)
+                          ? 'bg-[#CBBFB0] text-black border border-[#B5AB9C] hover:bg-[#C2B5A5] rounded-lg shadow-md active:shadow-inner'
+                          : 'bg-[#FAF8F5] text-[#332E27] border border-[#E0DACE] hover:bg-[#FAF8F5]/90 rounded-lg shadow-md active:shadow-inner'
+                      // Cyberpunk styling
+                        : theme === 'cyberpunk'
+                        ? ['×', '-', '+'].includes(char)
+                          ? 'bg-[#150F15] text-[#FF007A] border border-[#FF007A]/40 hover:bg-[#1E111E] hover:border-[#FF007A] hover:shadow-[0_0_12px_rgba(255,0,122,0.25)] rounded-xl text-glow-cyber-magenta'
+                          : 'bg-[#0E0E0E] text-zinc-300 border border-zinc-800 hover:border-[#00F0FF] hover:text-[#00F0FF] hover:shadow-[0_0_12px_rgba(0,240,255,0.2)] rounded-xl'
+                      // Cozy styling
+                        : ['×', '-', '+'].includes(char)
+                        ? 'bg-[#92A79C] text-white shadow-[2px_2px_5px_rgba(0,0,0,0.05)] hover:bg-[#859B8F] rounded-2xl'
+                        : 'bg-[#FAF6EF] text-[#4F473E] shadow-[3px_3px_8px_#e5dfd4,-3px_-3px_8px_#ffffff] hover:bg-[#FAF6EF]/70 rounded-2xl'
+                    }`}
+                  >
+                    <span>{char}</span>
+                    {keyBindings[char] && (
+                      <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>
+                        {keyBindings[char]}
+                      </span>
+                    )}
+                  </motion.button>
+                ))
+              ))}
+
+              {/* Bottom Row */}
+              {['0', '.', '√', '^'].map((char) => (
+                <motion.button
+                  key={char}
+                  whileTap={{ scale: 0.92, y: 1 }}
+                  onClick={() => handleKeyPress(char)}
+                  className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
                     theme === 'neubrutalism'
-                      ? ['×', '-', '+'].includes(char)
+                      ? ['√', '^'].includes(char)
                         ? 'bg-[#FFE600] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
                         : 'bg-white border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
-                    // Retro styling
                       : theme === 'retro'
-                      ? ['×', '-', '+'].includes(char)
+                      ? ['√', '^'].includes(char)
                         ? 'bg-[#CBBFB0] text-black border border-[#B5AB9C] hover:bg-[#C2B5A5] rounded-lg shadow-md active:shadow-inner'
                         : 'bg-[#FAF8F5] text-[#332E27] border border-[#E0DACE] hover:bg-[#FAF8F5]/90 rounded-lg shadow-md active:shadow-inner'
-                    // Cyberpunk styling
                       : theme === 'cyberpunk'
-                      ? ['×', '-', '+'].includes(char)
+                      ? ['√', '^'].includes(char)
                         ? 'bg-[#150F15] text-[#FF007A] border border-[#FF007A]/40 hover:bg-[#1E111E] hover:border-[#FF007A] hover:shadow-[0_0_12px_rgba(255,0,122,0.25)] rounded-xl text-glow-cyber-magenta'
                         : 'bg-[#0E0E0E] text-zinc-300 border border-zinc-800 hover:border-[#00F0FF] hover:text-[#00F0FF] hover:shadow-[0_0_12px_rgba(0,240,255,0.2)] rounded-xl'
-                    // Cozy styling
-                      : ['×', '-', '+'].includes(char)
+                      : ['√', '^'].includes(char)
                       ? 'bg-[#92A79C] text-white shadow-[2px_2px_5px_rgba(0,0,0,0.05)] hover:bg-[#859B8F] rounded-2xl'
                       : 'bg-[#FAF6EF] text-[#4F473E] shadow-[3px_3px_8px_#e5dfd4,-3px_-3px_8px_#ffffff] hover:bg-[#FAF6EF]/70 rounded-2xl'
                   }`}
@@ -708,73 +794,40 @@ export default function PowerCalculator() {
                     </span>
                   )}
                 </motion.button>
-              ))
-            ))}
+              ))}
 
-            {/* Bottom Row */}
-            {['0', '.', '√', '^'].map((char) => (
+              {/* Percent key */}
               <motion.button
-                key={char}
                 whileTap={{ scale: 0.92, y: 1 }}
-                onClick={() => handleKeyPress(char)}
+                onClick={() => handleKeyPress('%')}
                 className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
-                  theme === 'neubrutalism'
-                    ? ['√', '^'].includes(char)
-                      ? 'bg-[#FFE600] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
-                      : 'bg-white border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
-                    : theme === 'retro'
-                    ? ['√', '^'].includes(char)
-                      ? 'bg-[#CBBFB0] text-black border border-[#B5AB9C] hover:bg-[#C2B5A5] rounded-lg shadow-md active:shadow-inner'
-                      : 'bg-[#FAF8F5] text-[#332E27] border border-[#E0DACE] hover:bg-[#FAF8F5]/90 rounded-lg shadow-md active:shadow-inner'
-                    : theme === 'cyberpunk'
-                    ? ['√', '^'].includes(char)
-                      ? 'bg-[#150F15] text-[#FF007A] border border-[#FF007A]/40 hover:bg-[#1E111E] hover:border-[#FF007A] hover:shadow-[0_0_12px_rgba(255,0,122,0.25)] rounded-xl text-glow-cyber-magenta'
-                      : 'bg-[#0E0E0E] text-zinc-300 border border-zinc-800 hover:border-[#00F0FF] hover:text-[#00F0FF] hover:shadow-[0_0_12px_rgba(0,240,255,0.2)] rounded-xl'
-                    : ['√', '^'].includes(char)
-                    ? 'bg-[#92A79C] text-white shadow-[2px_2px_5px_rgba(0,0,0,0.05)] hover:bg-[#859B8F] rounded-2xl'
-                    : 'bg-[#FAF6EF] text-[#4F473E] shadow-[3px_3px_8px_#e5dfd4,-3px_-3px_8px_#ffffff] hover:bg-[#FAF6EF]/70 rounded-2xl'
+                  theme === 'neubrutalism' ? 'bg-[#FFE600] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
+                  theme === 'retro' ? 'bg-[#CBBFB0] text-black border border-[#B5AB9C] hover:bg-[#C2B5A5] rounded-lg shadow-md active:shadow-inner' :
+                  theme === 'cyberpunk' ? 'bg-[#150F15] text-[#FF007A] border border-[#FF007A]/40 hover:bg-[#1E111E] hover:border-[#FF007A] hover:shadow-[0_0_12px_rgba(255,0,122,0.25)] rounded-xl text-glow-cyber-magenta' :
+                  'bg-[#92A79C] text-white shadow-[2px_2px_5px_rgba(0,0,0,0.05)] hover:bg-[#859B8F] rounded-2xl'
                 }`}
               >
-                <span>{char}</span>
-                {keyBindings[char] && (
-                  <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>
-                    {keyBindings[char]}
-                  </span>
-                )}
+                <span>%</span>
+                <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>%</span>
               </motion.button>
-            ))}
 
-            {/* Percent key */}
-            <motion.button
-              whileTap={{ scale: 0.92, y: 1 }}
-              onClick={() => handleKeyPress('%')}
-              className={`py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
-                theme === 'neubrutalism' ? 'bg-[#FFE600] border-[3px] border-black shadow-[3px_3px_0px_#000] text-black active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
-                theme === 'retro' ? 'bg-[#CBBFB0] text-black border border-[#B5AB9C] hover:bg-[#C2B5A5] rounded-lg shadow-md active:shadow-inner' :
-                theme === 'cyberpunk' ? 'bg-[#150F15] text-[#FF007A] border border-[#FF007A]/40 hover:bg-[#1E111E] hover:border-[#FF007A] hover:shadow-[0_0_12px_rgba(255,0,122,0.25)] rounded-xl text-glow-cyber-magenta' :
-                'bg-[#92A79C] text-white shadow-[2px_2px_5px_rgba(0,0,0,0.05)] hover:bg-[#859B8F] rounded-2xl'
-              }`}
-            >
-              <span>%</span>
-              <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-1.5 opacity-40`}>%</span>
-            </motion.button>
+              {/* Double Column Equal Key (Primary Interaction Accent) */}
+              <motion.button
+                whileTap={{ scale: 0.94, y: 1.5 }}
+                onClick={() => handleKeyPress('=')}
+                className={`col-span-2 py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
+                  theme === 'neubrutalism' ? 'bg-[#FF007A] text-white border-[3px] border-black shadow-[3px_3px_0px_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
+                  theme === 'retro' ? 'bg-[#D47E60] text-white border border-[#BA6A4E] hover:bg-[#CB7457] rounded-lg shadow-md active:shadow-inner' :
+                  theme === 'cyberpunk' ? 'bg-[#FF007A] text-black font-extrabold border border-[#FF007A] hover:bg-[#FF3399] shadow-[0_0_20px_rgba(255,0,122,0.6)] rounded-xl' :
+                  'bg-[#D6715A] text-white shadow-[4px_4px_12px_rgba(214,113,90,0.25)] hover:bg-[#C9624A] rounded-2xl'
+                }`}
+              >
+                <span>=</span>
+                <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-2 opacity-50`}>Enter</span>
+              </motion.button>
 
-            {/* Double Column Equal Key (Primary Interaction Accent) */}
-            <motion.button
-              whileTap={{ scale: 0.94, y: 1.5 }}
-              onClick={() => handleKeyPress('=')}
-              className={`col-span-2 py-4 cursor-pointer text-xl font-bold font-header transition-all flex flex-col items-center justify-center relative ${
-                theme === 'neubrutalism' ? 'bg-[#FF007A] text-white border-[3px] border-black shadow-[3px_3px_0px_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none' :
-                theme === 'retro' ? 'bg-[#D47E60] text-white border border-[#BA6A4E] hover:bg-[#CB7457] rounded-lg shadow-md active:shadow-inner' :
-                theme === 'cyberpunk' ? 'bg-[#FF007A] text-black font-extrabold border border-[#FF007A] hover:bg-[#FF3399] shadow-[0_0_20px_rgba(255,0,122,0.6)] rounded-xl' :
-                'bg-[#D6715A] text-white shadow-[4px_4px_12px_rgba(214,113,90,0.25)] hover:bg-[#C9624A] rounded-2xl'
-              }`}
-            >
-              <span>=</span>
-              <span className={`text-[8px] font-mono pointer-events-none absolute bottom-1 right-2 opacity-50`}>Enter</span>
-            </motion.button>
-
-          </div>
+            </div>
+          </motion.div>
         </div>
       </div>
 
