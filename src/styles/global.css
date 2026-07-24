@@ -3,7 +3,9 @@
 @layer base {
   :root {
     /* Light mode — higher contrast, warm off-white base */
-    --bg-canvas:       #f5f5f4;   /* warm stone-100, not blinding white */
+    --bg-canvas:       #e8ecef;   /* Casio slate-grey/light silver chassis */
+    --font-sans:       'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono:       'Share Tech Mono', monospace;
     --bg-soft:         #e7e5e4;   /* stone-200, clearly distinct from canvas */
     --bg-card:         #ffffff;   /* pure white cards pop against canvas */
     --border-hairline: #d6d3d1;   /* stone-300 — visible yet subtle */
@@ -23,7 +25,7 @@
   }
 
   html.dark {
-    --bg-canvas:       #09090b;
+    --bg-canvas:       #111418;   /* Dark matte Casio FX slate chassis background */
     --bg-soft:         #111113;
     --bg-card:         #111113;
     --border-hairline: #27272a;
@@ -41,7 +43,7 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--text-ink);
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
@@ -67,10 +69,33 @@
 
 /* ── Monospace / Number Font ───────────────────────────────── */
 .font-mono-numbers {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
   letter-spacing: -0.03em;
+}
+
+/* ── Casio Tactile Hardware UI Utilities ──────────────────── */
+.casio-lcd {
+  background-color: #0a1815;
+  font-family: var(--font-mono);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.casio-key {
+  font-family: var(--font-sans);
+  background-color: #1c222b;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 4px solid #0a0d12;
+  color: #f3f4f6;
+  transition: all 0.05s ease;
+  cursor: pointer;
+}
+.casio-key:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 /* ── Premium Range Sliders ─────────────────────────────────── */

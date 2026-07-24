@@ -163,6 +163,43 @@ const otherCategories = [
     ]
   }
 ];
+
+
+const getFeaturedInfo = (path: string) => {
+  const cleanPath = path.replace(/^\/[a-z]{2}\//, '/'); // normalize dynamic locale paths
+  if (cleanPath === '/finance/mortgage/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2 md:col-span-2 lg:col-span-2', type: 'alpha', badge: 'ALPHA [EXE]' };
+  }
+  if (cleanPath === '/finance/compound-interest/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2 md:col-span-2 lg:col-span-2', type: 'shift', badge: 'SHIFT [EXE]' };
+  }
+  if (cleanPath === '/math/scientific/' || cleanPath === '/math/percentage/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2 md:col-span-2 lg:col-span-2', type: 'alpha', badge: 'ALPHA [SCI]' };
+  }
+  if (cleanPath === '/math/basic/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2 md:col-span-2 lg:col-span-2', type: 'shift', badge: 'SHIFT [BSC]' };
+  }
+  if (cleanPath === '/health/bmi/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2', type: 'alpha', badge: 'ALPHA [BMI]' };
+  }
+  if (cleanPath === '/health/calorie/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2', type: 'shift', badge: 'SHIFT [CAL]' };
+  }
+  if (cleanPath === '/other/age/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2', type: 'alpha', badge: 'ALPHA [AGE]' };
+  }
+  if (cleanPath === '/other/gpa/') {
+    return { isFeatured: true, colSpan: 'sm:col-span-2', type: 'shift', badge: 'SHIFT [GPA]' };
+  }
+  return { isFeatured: false, colSpan: '', type: '', badge: '' };
+};
+
+const getKeyLabel = (idx: number) => {
+  if (idx === 0) return '[M+]';
+  if (idx === 1) return '[M-]';
+  if (idx === 2) return '[MR]';
+  return `[F-${idx - 2}]`;
+};
 ---
 
 <Layout
@@ -229,82 +266,136 @@ const otherCategories = [
     
     <!-- Section: Finance -->
     <section id="section-finance" class="scroll-mt-20">
-      <div id="section-finance-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
-        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
-            <TrendingUp class="h-5 w-5" />
-          </div>
-          <div class="flex-1 min-w-0">
-            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Økonomiske kalkulatorer</h2>
-            <p class="text-xs text-[var(--text-muted)] mt-0.5">Boliglån · Investering · Forbrukslån · Skatt</p>
-          </div>
+      
+    <div id="section-finance-inner" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
+        <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
+          <TrendingUp class="h-4 w-4" />
         </div>
-
-        <div class="p-6 space-y-8">
-          {financialCategories.map(sub => (
-            <div class="space-y-3">
-              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 pb-1.5 border-b border-[var(--border-hairline)]">
-                {sub.subcategory}
-              </h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
-                {sub.tools.map(tool => (
-                  <a
-                    href={tool.path}
-                    class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
-                      tool.active
-                        ? 'font-semibold border-blue-500/30 text-blue-600 dark:text-blue-400 bg-blue-500/10'
-                        : 'text-[var(--text-body)] hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/5'
-                    }`}
-                  >
-                    <span class="truncate">{tool.name}</span>
-                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-blue-500 shrink-0" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold leading-tight tracking-wide text-emerald-300">ØKONOMISKE KALKULATORER</h2>
+          <p class="text-[10px] text-emerald-500 mt-0.5">BOLIGLÅN // INVESTERING // FORBRUKSLÅN // SKATT</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end shrink-0 text-[9px] text-emerald-500/80 leading-normal">
+          <span>CASIO fx-991 // MODE: FINANCE [01]</span>
+          <span>COUNT: {financialCategories.reduce((sum, c) => sum + c.tools.length, 0)} UNITS</span>
         </div>
       </div>
+      
+      <div class="p-6 space-y-8 bg-[#141822]">
+        {financialCategories.map(sub => (
+          <div class="space-y-3">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
+              {sub.subcategory}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              {sub.tools.map((tool, idx) => {
+                const feat = getFeaturedInfo(tool.path);
+                return (
+                  <a
+                    href={tool.path}
+                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      feat.isFeatured
+                        ? feat.type === 'alpha'
+                          ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
+                          : `bg-[#1c1913] border-t border-[#e6a100]/30 border-b-2 border-black/85 text-yellow-100 hover:border-[#e6a100] hover:shadow-[0_0_15px_rgba(230,161,0,0.35)] ${feat.colSpan}`
+                        : 'bg-[#13161c] border-t border-white/10 border-b-2 border-black/85 text-neutral-300 hover:text-white hover:border-[#ff6b00]/40 hover:shadow-[0_0_12px_rgba(255,107,0,0.25)]'
+                    }`}
+                  >
+                    <div class="flex justify-between items-start w-full">
+                      <span class="text-[9px] font-mono text-neutral-500 font-medium">{getKeyLabel(idx)}</span>
+                      {feat.isFeatured && (
+                        <span class={`text-[8px] font-mono font-bold px-1 rounded-sm ${
+                          feat.type === 'alpha' ? 'bg-[#e63946]/20 text-[#e63946]' : 'bg-[#e6a100]/20 text-[#e6a100]'
+                        }`}>
+                          {feat.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5">
+                      <span class={`truncate font-semibold ${feat.isFeatured ? 'text-[13px] tracking-tight' : ''}`}>{tool.name}</span>
+                      <ArrowRight class={`h-3.5 w-3.5 opacity-30 group-hover:opacity-100 transition-all ${
+                        feat.isFeatured 
+                          ? feat.type === 'alpha' ? 'text-[#e63946]' : 'text-[#e6a100]' 
+                          : 'text-[#ff6b00]'
+                      } shrink-0`} />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
     </section>
 
     <!-- Section: Math -->
     <section id="section-math" class="scroll-mt-20">
-      <div id="section-math-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
-        <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 shrink-0">
-            <Percent class="h-5 w-5" />
-          </div>
-          <div class="flex-1 min-w-0">
-            <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Matematiske kalkulatorer</h2>
-            <p class="text-xs text-[var(--text-muted)] mt-0.5">Geometri · Statistikk · Algebra</p>
-          </div>
+      
+    <div id="section-math-inner" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
+        <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
+          <Percent class="h-4 w-4" />
         </div>
-
-        <div class="p-6 space-y-8">
-          {mathCategories.map(sub => (
-            <div class="space-y-3">
-              <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 pb-1.5 border-b border-[var(--border-hairline)]">
-                {sub.subcategory}
-              </h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
-                {sub.tools.map(tool => (
-                  <a
-                    href={tool.path}
-                    class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
-                      tool.active
-                        ? 'font-semibold border-purple-500/30 text-purple-600 dark:text-purple-400 bg-purple-500/10'
-                        : 'text-[var(--text-body)] hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-500/30 hover:bg-purple-500/5'
-                    }`}
-                  >
-                    <span class="truncate">{tool.name}</span>
-                    <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-purple-500 shrink-0" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold leading-tight tracking-wide text-emerald-300">MATEMATISKE KALKULATORER</h2>
+          <p class="text-[10px] text-emerald-500 mt-0.5">GEOMETRI // STATISTIKK // ALGEBRA</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end shrink-0 text-[9px] text-emerald-500/80 leading-normal">
+          <span>CASIO fx-991 // MODE: MATH & STATS [02]</span>
+          <span>COUNT: {mathCategories.reduce((sum, c) => sum + c.tools.length, 0)} UNITS</span>
         </div>
       </div>
+      
+      <div class="p-6 space-y-8 bg-[#141822]">
+        {mathCategories.map(sub => (
+          <div class="space-y-3">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
+              {sub.subcategory}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              {sub.tools.map((tool, idx) => {
+                const feat = getFeaturedInfo(tool.path);
+                return (
+                  <a
+                    href={tool.path}
+                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      feat.isFeatured
+                        ? feat.type === 'alpha'
+                          ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
+                          : `bg-[#1c1913] border-t border-[#e6a100]/30 border-b-2 border-black/85 text-yellow-100 hover:border-[#e6a100] hover:shadow-[0_0_15px_rgba(230,161,0,0.35)] ${feat.colSpan}`
+                        : 'bg-[#13161c] border-t border-white/10 border-b-2 border-black/85 text-neutral-300 hover:text-white hover:border-[#00a8e8]/40 hover:shadow-[0_0_12px_rgba(0,168,232,0.25)]'
+                    }`}
+                  >
+                    <div class="flex justify-between items-start w-full">
+                      <span class="text-[9px] font-mono text-neutral-500 font-medium">{getKeyLabel(idx)}</span>
+                      {feat.isFeatured && (
+                        <span class={`text-[8px] font-mono font-bold px-1 rounded-sm ${
+                          feat.type === 'alpha' ? 'bg-[#e63946]/20 text-[#e63946]' : 'bg-[#e6a100]/20 text-[#e6a100]'
+                        }`}>
+                          {feat.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5">
+                      <span class={`truncate font-semibold ${feat.isFeatured ? 'text-[13px] tracking-tight' : ''}`}>{tool.name}</span>
+                      <ArrowRight class={`h-3.5 w-3.5 opacity-30 group-hover:opacity-100 transition-all ${
+                        feat.isFeatured 
+                          ? feat.type === 'alpha' ? 'text-[#e63946]' : 'text-[#e6a100]' 
+                          : 'text-[#00a8e8]'
+                      } shrink-0`} />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
     </section>
 
     <!-- Health & Fitness + Other: side by side -->
@@ -312,78 +403,136 @@ const otherCategories = [
 
       <!-- Section: Health -->
       <section id="section-health" class="scroll-mt-20">
-        <div id="section-health-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
-          <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
-              <HeartPulse class="h-5 w-5" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Helsekalkulatorer</h2>
-              <p class="text-xs text-[var(--text-muted)] mt-0.5">Kroppssammensetning · BMI · Kalorikalkulator</p>
-            </div>
-          </div>
-
-          <div class="p-6 space-y-8">
-            {healthCategories.map(sub => (
-              <div class="space-y-3">
-                <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 pb-1.5 border-b border-[var(--border-hairline)]">
-                  {sub.subcategory}
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {sub.tools.map(tool => (
-                    <a
-                      href={tool.path}
-                      class={`tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs transition-all hover:shadow-sm ${
-                        tool.active
-                          ? 'font-semibold border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
-                          : 'text-[var(--text-body)] hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/30 hover:bg-emerald-500/5'
-                      }`}
-                    >
-                      <span class="truncate">{tool.name}</span>
-                      <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-emerald-500 shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+        
+    <div id="section-health-inner" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
+        <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
+          <HeartPulse class="h-4 w-4" />
         </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold leading-tight tracking-wide text-emerald-300">GESUNDHEITSKALKULATORER</h2>
+          <p class="text-[10px] text-emerald-500 mt-0.5">KROPPSANALYSE // BMI // KALORIER</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end shrink-0 text-[9px] text-emerald-500/80 leading-normal">
+          <span>CASIO fx-991 // MODE: HEALTH & FIT [03]</span>
+          <span>COUNT: {healthCategories.reduce((sum, c) => sum + c.tools.length, 0)} UNITS</span>
+        </div>
+      </div>
+      
+      <div class="p-6 space-y-8 bg-[#141822]">
+        {healthCategories.map(sub => (
+          <div class="space-y-3">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
+              {sub.subcategory}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              {sub.tools.map((tool, idx) => {
+                const feat = getFeaturedInfo(tool.path);
+                return (
+                  <a
+                    href={tool.path}
+                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      feat.isFeatured
+                        ? feat.type === 'alpha'
+                          ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
+                          : `bg-[#1c1913] border-t border-[#e6a100]/30 border-b-2 border-black/85 text-yellow-100 hover:border-[#e6a100] hover:shadow-[0_0_15px_rgba(230,161,0,0.35)] ${feat.colSpan}`
+                        : 'bg-[#13161c] border-t border-white/10 border-b-2 border-black/85 text-neutral-300 hover:text-white hover:border-[#10b981]/40 hover:shadow-[0_0_12px_rgba(16,185,129,0.25)]'
+                    }`}
+                  >
+                    <div class="flex justify-between items-start w-full">
+                      <span class="text-[9px] font-mono text-neutral-500 font-medium">{getKeyLabel(idx)}</span>
+                      {feat.isFeatured && (
+                        <span class={`text-[8px] font-mono font-bold px-1 rounded-sm ${
+                          feat.type === 'alpha' ? 'bg-[#e63946]/20 text-[#e63946]' : 'bg-[#e6a100]/20 text-[#e6a100]'
+                        }`}>
+                          {feat.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5">
+                      <span class={`truncate font-semibold ${feat.isFeatured ? 'text-[13px] tracking-tight' : ''}`}>{tool.name}</span>
+                      <ArrowRight class={`h-3.5 w-3.5 opacity-30 group-hover:opacity-100 transition-all ${
+                        feat.isFeatured 
+                          ? feat.type === 'alpha' ? 'text-[#e63946]' : 'text-[#e6a100]' 
+                          : 'text-[#10b981]'
+                      } shrink-0`} />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
       </section>
 
       <!-- Section: Other -->
       <section id="section-other" class="scroll-mt-20">
-        <div id="section-other-inner" class="category-section border border-[var(--border-hairline)] rounded-2xl bg-[var(--bg-card)] overflow-hidden shadow-sm">
-          <div class="flex items-center space-x-3 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-soft)]">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
-              <Wrench class="h-5 w-5" />
-            </div>
-            <div class="flex-1 min-w-0">
-              <h2 class="text-sm font-bold text-[var(--text-ink)] leading-tight">Generelle verktøy</h2>
-              <p class="text-xs text-[var(--text-muted)] mt-0.5">Karaktersnitt · Tid · Dato · Byggeprosjekter</p>
-            </div>
-          </div>
-
-          <div class="p-6 space-y-8">
-            {otherCategories.map(sub => (
-              <div class="space-y-3">
-                <h3 class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 pb-1.5 border-b border-[var(--border-hairline)]">
-                  {sub.subcategory}
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {sub.tools.map(tool => (
-                    <a
-                      href={tool.path}
-                      class="tool-item group flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 px-3.5 py-2.5 text-xs text-[var(--text-body)] hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/30 hover:bg-amber-500/5 transition-all hover:shadow-sm"
-                    >
-                      <span class="truncate">{tool.name}</span>
-                      <ArrowRight class="h-3.5 w-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-amber-500 shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+        
+    <div id="section-other-inner" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
+        <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
+          <Wrench class="h-4 w-4" />
         </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold leading-tight tracking-wide text-emerald-300">GENERELLE KALKULATORER</h2>
+          <p class="text-[10px] text-emerald-500 mt-0.5">GJENNOMSNITT // TIDSDURASJON // DATO // BYGG</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end shrink-0 text-[9px] text-emerald-500/80 leading-normal">
+          <span>CASIO fx-991 // MODE: GENERAL UTIL [04]</span>
+          <span>COUNT: {otherCategories.reduce((sum, c) => sum + c.tools.length, 0)} UNITS</span>
+        </div>
+      </div>
+      
+      <div class="p-6 space-y-8 bg-[#141822]">
+        {otherCategories.map(sub => (
+          <div class="space-y-3">
+            <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
+              {sub.subcategory}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              {sub.tools.map((tool, idx) => {
+                const feat = getFeaturedInfo(tool.path);
+                return (
+                  <a
+                    href={tool.path}
+                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      feat.isFeatured
+                        ? feat.type === 'alpha'
+                          ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
+                          : `bg-[#1c1913] border-t border-[#e6a100]/30 border-b-2 border-black/85 text-yellow-100 hover:border-[#e6a100] hover:shadow-[0_0_15px_rgba(230,161,0,0.35)] ${feat.colSpan}`
+                        : 'bg-[#13161c] border-t border-white/10 border-b-2 border-black/85 text-neutral-300 hover:text-white hover:border-[#e6a100]/40 hover:shadow-[0_0_12px_rgba(230,161,0,0.25)]'
+                    }`}
+                  >
+                    <div class="flex justify-between items-start w-full">
+                      <span class="text-[9px] font-mono text-neutral-500 font-medium">{getKeyLabel(idx)}</span>
+                      {feat.isFeatured && (
+                        <span class={`text-[8px] font-mono font-bold px-1 rounded-sm ${
+                          feat.type === 'alpha' ? 'bg-[#e63946]/20 text-[#e63946]' : 'bg-[#e6a100]/20 text-[#e6a100]'
+                        }`}>
+                          {feat.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div class="flex items-center justify-between mt-2.5">
+                      <span class={`truncate font-semibold ${feat.isFeatured ? 'text-[13px] tracking-tight' : ''}`}>{tool.name}</span>
+                      <ArrowRight class={`h-3.5 w-3.5 opacity-30 group-hover:opacity-100 transition-all ${
+                        feat.isFeatured 
+                          ? feat.type === 'alpha' ? 'text-[#e63946]' : 'text-[#e6a100]' 
+                          : 'text-[#e6a100]'
+                      } shrink-0`} />
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
       </section>
 
     </div>

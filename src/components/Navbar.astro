@@ -14,29 +14,35 @@ const navLinks = [
   { name: currentLang === 'en' ? 'Math' : currentLang === 'es' ? 'Matemáticas' : currentLang === 'fr' ? 'Maths' : currentLang === 'de' ? 'Mathematik' : 'Matematikk', path: currentLang === 'en' ? '/#section-math' : `/${currentLang}/#section-math`, anchor: 'section-math' },
   { name: currentLang === 'en' ? 'Health' : currentLang === 'es' ? 'Salud' : currentLang === 'fr' ? 'Santé' : currentLang === 'de' ? 'Gesundheit' : 'Helse', path: currentLang === 'en' ? '/#section-health' : `/${currentLang}/#section-health`, anchor: 'section-health' },
   { name: currentLang === 'en' ? 'Other' : currentLang === 'es' ? 'Otros' : currentLang === 'fr' ? 'Autres' : currentLang === 'de' ? 'Sonstige' : 'Andre', path: currentLang === 'en' ? '/#section-other' : `/${currentLang}/#section-other`, anchor: 'section-other' },
+  { name: 'Power Calc ⚡', path: '/power-calculator/' }
 ];
 ---
 
-<header id="site-header" class="site-header sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] transition-all duration-300">
+<header id="site-header" class="site-header sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] transition-all duration-300">
   <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
     <!-- Logo & Brand -->
     <div class="flex items-center gap-5">
-      <a href={currentLang === 'en' ? '/' : `/${currentLang}/`} class="group flex items-center gap-2.5 shrink-0">
-        <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--text-ink)] text-[var(--bg-canvas)] shadow-sm transition-transform duration-200 group-hover:scale-105">
-          <Calculator class="h-3.5 w-3.5" />
+      <a href={currentLang === 'en' ? '/' : `/${currentLang}/`} class="group flex items-center gap-3 shrink-0">
+        <div class="flex h-8 w-8 items-center justify-center rounded bg-[#1c222b] border-t border-white/10 border-b-2 border-black/80 text-neutral-350 shadow-sm transition-transform duration-200 group-hover:scale-105 active:translate-y-[1px]">
+          <Calculator class="h-4 w-4" />
         </div>
-        <span class="font-bold text-sm tracking-tight text-[var(--text-ink)]">
-          Hola <span class="text-blue-500">Calculator</span>
-        </span>
+        <div class="flex flex-col">
+          <span class="font-bold text-xs tracking-wider text-[var(--text-ink)] uppercase font-mono leading-none">
+            HOLA FX-991
+          </span>
+          <span class="text-[7px] text-[var(--text-muted)] tracking-widest uppercase font-mono leading-none mt-1">
+            SOLAR & BATTERY
+          </span>
+        </div>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-0.5 pl-4 border-l border-[var(--border-hairline)]">
+      <nav class="hidden md:flex items-center gap-2 pl-4 border-l border-[var(--border-hairline)]">
         {navLinks.map(link => (
           <a
             href={link.path}
-            class="px-3 py-1.5 text-xs font-medium rounded-lg text-[var(--text-body)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-soft)] transition-all duration-150"
+            class="px-2.5 py-1 text-[11px] font-bold font-mono rounded bg-[var(--bg-soft)] border border-[var(--border-hairline)] text-[var(--text-body)] shadow-[inset_1px_1px_2px_rgba(0,0,0,0.1)] hover:text-emerald-400 hover:bg-[#0c1a16] hover:border-emerald-500/20 active:translate-y-[1px] transition-all"
           >
             {link.name}
           </a>
@@ -46,6 +52,16 @@ const navLinks = [
 
     <!-- Right Controls -->
     <div class="flex items-center gap-1.5">
+
+      <!-- Solar Panel Grid -->
+      <div class="hidden sm:flex items-center gap-0.5 px-3 py-1 bg-[#4B3728] border border-[#a8a29e]/40 rounded shadow-inner mr-2 select-none shrink-0">
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-5 bg-[#BF8E61]/40"></div>
+      </div>
 
       <!-- Search Trigger -->
       <button

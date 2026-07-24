@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PowerCalculator from '../components/PowerCalculator';
+---
+
+<Layout
+  title="Power Calculator — Dynamic Multi-Theme Keyboard-First Calculator"
+  description="Experience an interactive, keyboard-first web calculator with beautiful micro-interactions, synthesis audio, persistent history drawer, and customizable themes like Neubrutalism and Cyberpunk."
+>
+  <div class="w-full min-h-[80vh] flex items-center justify-center py-6">
+    <PowerCalculator client:load />
+  </div>
+</Layout>
