@@ -156,6 +156,7 @@ export default function PowerCalculator() {
 
   // 3D Mouse Parallax Tilt and Specular Highlight Setup
   const cardRef = React.useRef<HTMLDivElement>(null);
+  const rectRef = React.useRef<DOMRect | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -168,7 +169,10 @@ export default function PowerCalculator() {
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!rectRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+    const rect = rectRef.current;
     const width = rect.width;
     const height = rect.height;
     const mouseX = event.clientX - rect.left - width / 2;
@@ -180,6 +184,7 @@ export default function PowerCalculator() {
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
+    rectRef.current = null;
   };
 
   // Load state from localStorage on load

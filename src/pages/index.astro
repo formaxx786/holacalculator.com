@@ -330,62 +330,80 @@ const getKeyLabel = (idx: number) => {
 >
 
   <!-- Hero Section -->
-  <section class="relative border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] hero-mesh-bg overflow-hidden">
+  <section class="relative border-b border-[var(--border-hairline)] bg-transparent hero-mesh-bg overflow-hidden">
     <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-
-        <!-- Left: Standard Calculator Widget -->
-        <div class="lg:col-span-5 w-full fade-in">
-          <StandardCalculator />
-        </div>
-
-        <!-- Right: Search & Popular Tools -->
-        <div class="lg:col-span-7 flex flex-col gap-6 fade-in" style="animation-delay: 0.08s">
-          <div class="space-y-2">
-            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-ink)] leading-tight">
-              Free Online Calculators
-            </h1>
-            <p class="text-sm text-[var(--text-body)] leading-relaxed max-w-md">
-              Finance, math, health and more — real-time results, no signup required.
-            </p>
-            <div class="flex flex-wrap gap-4 pt-1">
-              <a href="/about/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">About Us</a>
-              <a href="/contact/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Contact</a>
-              <a href="/privacy/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Privacy</a>
-              <a href="/terms/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Terms</a>
-            </div>
+      <!-- Vintage Casio Chassis Panel wrapper -->
+      <div class="border-2 border-t-[#FAF8F5] border-l-[#FAF8F5] border-r-[#C5BFB5] border-b-[#C5BFB5] dark:border-zinc-800 bg-[#EAE4D8]/80 dark:bg-[#181c22]/80 backdrop-blur-md rounded-3xl p-5 sm:p-8 shadow-2xl relative fade-in min-h-[480px]">
+        <!-- Chassis Badge Header -->
+        <div class="flex items-center justify-between border-b border-[#C5BFB5] dark:border-zinc-850 pb-3 mb-6 select-none font-mono">
+          <div class="flex flex-col">
+            <span class="text-[8px] tracking-widest uppercase text-neutral-500 font-semibold">12-digit scientific engine</span>
+            <span class="text-xs font-bold tracking-tight text-[#4A4339] dark:text-zinc-200 uppercase">HOLA-FX // MASTER DIRECTORY [00]</span>
           </div>
-
-          <!-- Search Bar -->
-          <div class="relative search-glow rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm transition-all duration-200">
-            <div class="flex items-center px-4">
-              <Search class="h-4 w-4 text-[var(--text-muted)] shrink-0" />
-              <input
-                type="text"
-                id="global-search-input"
-                placeholder="Search calculators — mortgage, BMI, percentage..."
-                class="w-full py-3.5 pl-3 pr-16 bg-transparent text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none"
-                autocomplete="off"
-              />
-              <kbd class="absolute right-4 text-[10px] font-mono px-2 py-1 rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] bg-[var(--bg-soft)] leading-none shrink-0 hidden sm:inline-flex items-center">/</kbd>
-            </div>
-          </div>
-
-          <!-- Popular Chips -->
-          <div>
-            <div class="flex flex-wrap gap-2">
-              {popularChips.map(chip => (
-                <a
-                  href={chip.path}
-                  class="popular-chip inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/5"
-                >
-                  {chip.name}
-                </a>
-              ))}
-            </div>
+          <!-- Solar cell decorative grid -->
+          <div class="flex items-center gap-0.5 px-2 bg-[#4B3728] border border-[#A89D8E] rounded shadow-inner shrink-0 h-5">
+            <div class="w-1.5 h-3.5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+            <div class="w-1.5 h-3.5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+            <div class="w-1.5 h-3.5 bg-[#BF8E61]/40"></div>
           </div>
         </div>
 
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+
+          <!-- Left: Standard Calculator Widget -->
+          <div class="lg:col-span-5 w-full">
+            <StandardCalculator />
+          </div>
+
+          <!-- Right: Search & Popular Tools -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="space-y-2">
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-ink)] leading-tight">
+                Free Online Calculators
+              </h1>
+              <p class="text-sm text-[var(--text-body)] leading-relaxed max-w-md">
+                Finance, math, health and more — real-time results, no signup required.
+              </p>
+              <div class="flex flex-wrap gap-4 pt-1">
+                <a href="/about/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">About Us</a>
+                <a href="/contact/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Contact</a>
+                <a href="/privacy/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Privacy</a>
+                <a href="/terms/" class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline">Terms</a>
+              </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative search-glow rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] shadow-sm transition-all duration-200">
+              <div class="flex items-center px-4">
+                <Search class="h-4 w-4 text-[var(--text-muted)] shrink-0" />
+                <input
+                  type="text"
+                  id="global-search-input"
+                  placeholder="Search calculators — mortgage, BMI, percentage..."
+                  class="w-full py-3.5 pl-3 pr-16 bg-transparent text-sm text-[var(--text-ink)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                  autocomplete="off"
+                />
+                <kbd class="absolute right-4 text-[10px] font-mono px-2 py-1 rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] bg-[var(--bg-soft)] leading-none shrink-0 hidden sm:inline-flex items-center">/</kbd>
+              </div>
+            </div>
+
+            <!-- Popular Chips -->
+            <div>
+              <div class="flex flex-wrap gap-2">
+                {popularChips.map(chip => (
+                  <a
+                    href={chip.path}
+                    class="popular-chip inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/5"
+                  >
+                    {chip.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
@@ -394,7 +412,7 @@ const getKeyLabel = (idx: number) => {
   <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
 
     <!-- Financial Calculators -->
-    <div id="section-finance" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+    <div id="section-finance" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822]/80 backdrop-blur-md overflow-hidden shadow-2xl">
       <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
         <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
         <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
@@ -410,19 +428,19 @@ const getKeyLabel = (idx: number) => {
         </div>
       </div>
       
-      <div class="p-6 space-y-8 bg-[#141822]">
+      <div class="p-6 space-y-8 bg-transparent">
         {financialCategories.map(sub => (
           <div class="space-y-3">
             <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
               {sub.subcategory}
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330]/40 p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
               {sub.tools.map((tool, idx) => {
                 const feat = getFeaturedInfo(tool.path);
                 return (
                   <a
                     href={tool.path}
-                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                    class={`tool-item group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
                       feat.isFeatured
                         ? feat.type === 'alpha'
                           ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
@@ -458,7 +476,7 @@ const getKeyLabel = (idx: number) => {
     </div>
 
     <!-- Math & Statistics -->
-    <div id="section-math" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+    <div id="section-math" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822]/80 backdrop-blur-md overflow-hidden shadow-2xl">
       <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
         <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
         <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
@@ -474,19 +492,19 @@ const getKeyLabel = (idx: number) => {
         </div>
       </div>
       
-      <div class="p-6 space-y-8 bg-[#141822]">
+      <div class="p-6 space-y-8 bg-transparent">
         {mathCategories.map(sub => (
           <div class="space-y-3">
             <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
               {sub.subcategory}
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 bg-[#1e2330]/40 p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
               {sub.tools.map((tool, idx) => {
                 const feat = getFeaturedInfo(tool.path);
                 return (
                   <a
                     href={tool.path}
-                    class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                    class={`tool-item group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
                       feat.isFeatured
                         ? feat.type === 'alpha'
                           ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
@@ -525,7 +543,7 @@ const getKeyLabel = (idx: number) => {
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
       <!-- Health & Fitness -->
-      <div id="section-health" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div id="section-health" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822]/80 backdrop-blur-md overflow-hidden shadow-2xl">
         <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
           <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
           <div class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
@@ -541,19 +559,19 @@ const getKeyLabel = (idx: number) => {
           </div>
         </div>
         
-        <div class="p-6 space-y-8 bg-[#141822]">
+        <div class="p-6 space-y-8 bg-transparent">
           {healthCategories.map(sub => (
             <div class="space-y-3">
               <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
                 {sub.subcategory}
               </h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330]/40 p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
                 {sub.tools.map((tool, idx) => {
                   const feat = getFeaturedInfo(tool.path);
                   return (
                     <a
                       href={tool.path}
-                      class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      class={`tool-item group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
                         feat.isFeatured
                           ? feat.type === 'alpha'
                             ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
@@ -589,7 +607,7 @@ const getKeyLabel = (idx: number) => {
       </div>
 
       <!-- Other Tools -->
-      <div id="section-other" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822] overflow-hidden shadow-2xl">
+      <div id="section-other" class="category-section rounded-2xl border-2 border-[#1f242e] bg-[#141822]/80 backdrop-blur-md overflow-hidden shadow-2xl">
         <div class="flex items-center gap-3 border-b border-emerald-500/20 px-6 py-4 bg-[#0c1a16] font-mono text-emerald-400 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)] relative overflow-hidden rounded-t-xl">
           <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent pointer-events-none"></div>
           <div class="flex h-8 w-8 items-center justify-center rounded-md bg-[#0c1a16] text-emerald-400 shrink-0 border border-emerald-500/20 shadow-[0_0_8px_rgba(16,185,129,0.2)]">
@@ -605,19 +623,19 @@ const getKeyLabel = (idx: number) => {
           </div>
         </div>
         
-        <div class="p-6 space-y-8 bg-[#141822]">
+        <div class="p-6 space-y-8 bg-transparent">
           {otherCategories.map(sub => (
             <div class="space-y-3">
               <h3 class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-450 pb-1 border-b border-[#242b38]">
                 {sub.subcategory}
               </h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330] p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#1e2330]/40 p-4 rounded-xl border border-[#242b38]/50 shadow-inner">
                 {sub.tools.map((tool, idx) => {
                   const feat = getFeaturedInfo(tool.path);
                   return (
                     <a
                       href={tool.path}
-                      class={`group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
+                      class={`tool-item group flex flex-col justify-between rounded-lg p-3 text-xs transition-all active:translate-y-[2px] active:border-b-0 cursor-pointer min-h-[68px] ${
                         feat.isFeatured
                           ? feat.type === 'alpha'
                             ? `bg-[#1c1316] border-t border-[#e63946]/30 border-b-2 border-black/85 text-red-100 hover:border-[#e63946] hover:shadow-[0_0_15px_rgba(230,57,70,0.35)] ${feat.colSpan}`
@@ -656,29 +674,37 @@ const getKeyLabel = (idx: number) => {
   </section>
 
   <!-- FAQ Section -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)]">
-    <div class="mb-8">
-      <h2 class="text-2xl font-extrabold text-[var(--text-ink)]">Frequently Asked Questions</h2>
-      <p class="mt-2 text-sm text-[var(--text-body)]">Everything you need to know about HolaCalculator.</p>
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 border-t border-[var(--border-hairline)] font-mono">
+    <div class="mb-8 border-b border-[#C5BFB5] dark:border-zinc-850 pb-4 flex items-center justify-between">
+      <div>
+        <span class="text-[8px] tracking-widest uppercase text-neutral-500 font-semibold font-mono">technical support database</span>
+        <h2 class="text-2xl font-bold text-[#4A4339] dark:text-zinc-200 uppercase">Frequently Asked Questions</h2>
+      </div>
+      <!-- Solar panel decoration -->
+      <div class="flex items-center gap-0.5 px-2 bg-[#4B3728] border border-[#A89D8E] rounded shadow-inner shrink-0 h-5 select-none">
+        <div class="w-1.5 h-3.5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-3.5 bg-[#BF8E61]/40 border-r border-[#6B4B32]/30"></div>
+        <div class="w-1.5 h-3.5 bg-[#BF8E61]/40"></div>
+      </div>
     </div>
     
     <div class="space-y-4">
       {faqsEn.map(faq => (
-        <details class="group rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 shadow-sm [&_summary::-webkit-details-marker]:hidden">
-          <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[var(--text-ink)]">
-            <h3 class="font-bold text-sm sm:text-base">{faq.q}</h3>
-            <span class="relative h-5 w-5 shrink-0 text-[var(--text-muted)]">
-              <svg xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-100 group-open:opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <details class="group rounded-xl border-2 border-t-[#FAF8F5] border-l-[#FAF8F5] border-r-[#C5BFB5] border-b-[#C5BFB5] dark:border-zinc-800 bg-[#EAE4D8]/80 dark:bg-[#181c22]/80 backdrop-blur-md p-5 shadow-sm transition-all [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#4A4339] dark:text-zinc-200 font-mono font-bold select-none uppercase tracking-wide">
+            <h3 class="text-xs sm:text-sm">{faq.q}</h3>
+            <span class="relative h-5 w-5 shrink-0 text-neutral-500">
+              <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-100 group-open:opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
-              <svg xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-0 group-open:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-5 w-5 opacity-0 group-open:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
               </svg>
             </span>
           </summary>
-          <p class="mt-4 leading-relaxed text-sm text-[var(--text-body)]">
+          <div class="mt-4 bg-[#98A393] dark:bg-[#0a1815] p-5 border-2 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] dark:border-emerald-500/20 shadow-[inset_1px_1px_4px_rgba(0,0,0,0.3)] rounded-xl text-[#242A22] dark:text-[#34d399] font-mono leading-relaxed text-xs">
             {faq.a}
-          </p>
+          </div>
         </details>
       ))}
     </div>
@@ -718,93 +744,103 @@ const getKeyLabel = (idx: number) => {
             <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Calculators available</p>
           </div>
           
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+          <div class="bg-[#98A393] dark:bg-[#0a1815] border-2 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] dark:border-emerald-500/20 shadow-[inset_1px_1px_4px_rgba(0,0,0,0.3)] rounded-xl p-4 select-none font-mono">
             <div class="flex items-center gap-2">
-              <div class="rounded-lg bg-green-500/10 p-2 text-green-600 dark:text-green-400">
+              <div class="text-[#242A22]/70 dark:text-emerald-400/70">
+                <Calculator class="h-5 w-5" />
+              </div>
+              <span class="text-xl font-extrabold text-[#242A22] dark:text-[#00f0ff] drop-shadow-[0_0_1px_rgba(0,240,255,0.2)]">150+</span>
+            </div>
+            <p class="mt-2 text-[10px] uppercase tracking-wide text-[#242A22]/80 dark:text-emerald-500/80">Calculators</p>
+          </div>
+          
+          <div class="bg-[#98A393] dark:bg-[#0a1815] border-2 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] dark:border-emerald-500/20 shadow-[inset_1px_1px_4px_rgba(0,0,0,0.3)] rounded-xl p-4 select-none font-mono">
+            <div class="flex items-center gap-2">
+              <div class="text-[#242A22]/70 dark:text-emerald-400/70">
                 <Zap class="h-5 w-5" />
               </div>
-              <span class="text-xl font-extrabold text-[var(--text-ink)]">Instant</span>
+              <span class="text-xl font-extrabold text-[#242A22] dark:text-[#00f0ff] drop-shadow-[0_0_1px_rgba(0,240,255,0.2)]">Instant</span>
             </div>
-            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Real-time calculations</p>
+            <p class="mt-2 text-[10px] uppercase tracking-wide text-[#242A22]/80 dark:text-emerald-500/80">Zero-click results</p>
           </div>
           
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+          <div class="bg-[#98A393] dark:bg-[#0a1815] border-2 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] dark:border-emerald-500/20 shadow-[inset_1px_1px_4px_rgba(0,0,0,0.3)] rounded-xl p-4 select-none font-mono">
             <div class="flex items-center gap-2">
-              <div class="rounded-lg bg-purple-500/10 p-2 text-purple-600 dark:text-purple-400">
+              <div class="text-[#242A22]/70 dark:text-emerald-400/70">
                 <Shield class="h-5 w-5" />
               </div>
-              <span class="text-xl font-extrabold text-[var(--text-ink)]">Private</span>
+              <span class="text-xl font-extrabold text-[#242A22] dark:text-[#00f0ff] drop-shadow-[0_0_1px_rgba(0,240,255,0.2)]">Private</span>
             </div>
-            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">No login or signup</p>
+            <p class="mt-2 text-[10px] uppercase tracking-wide text-[#242A22]/80 dark:text-emerald-500/80">No login or signup</p>
           </div>
           
-          <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-all duration-200 hover:border-[var(--border-strong)]">
+          <div class="bg-[#98A393] dark:bg-[#0a1815] border-2 border-t-[#7A8A77] border-l-[#7A8A77] border-r-[#BAC9B6] border-b-[#BAC9B6] dark:border-emerald-500/20 shadow-[inset_1px_1px_4px_rgba(0,0,0,0.3)] rounded-xl p-4 select-none font-mono">
             <div class="flex items-center gap-2">
-              <div class="rounded-lg bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
+              <div class="text-[#242A22]/70 dark:text-emerald-400/70">
                 <Share2 class="h-5 w-5" />
               </div>
-              <span class="text-xl font-extrabold text-[var(--text-ink)]">Shareable</span>
+              <span class="text-xl font-extrabold text-[#242A22] dark:text-[#00f0ff] drop-shadow-[0_0_1px_rgba(0,240,255,0.2)]">Shareable</span>
             </div>
-            <p class="mt-2 text-xs font-medium text-[var(--text-muted)]">Instant URL sharing</p>
+            <p class="mt-2 text-[10px] uppercase tracking-wide text-[#242A22]/80 dark:text-emerald-500/80">Instant sharing</p>
           </div>
         </div>
       </div>
 
       <!-- Interactive Explorer Section -->
-      <div class="grid grid-cols-1 md:grid-cols-12 border border-[var(--border-hairline)] rounded-3xl overflow-hidden bg-[var(--bg-card)] shadow-2xl relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 border-4 border-t-[#FAF8F5] border-l-[#FAF8F5] border-r-[#C5BFB5] border-b-[#C5BFB5] dark:border-zinc-800 rounded-3xl overflow-hidden bg-[#EAE4D8]/80 dark:bg-[#181c22]/80 backdrop-blur-md p-1.5 shadow-2xl relative z-10 min-h-[500px]">
         
         <!-- Sidebar (Category File List) -->
-        <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 flex flex-col justify-between select-none">
+        <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[#C5BFB5] dark:border-zinc-850 bg-[#EAE4D8]/60 dark:bg-[#181c22]/60 p-5 flex flex-col justify-between select-none">
           <div>
-            <div class="flex items-center justify-between mb-4 px-2 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+            <div class="flex items-center justify-between mb-4 px-2 text-xs font-mono font-bold tracking-wider text-[#4A4339] dark:text-zinc-400 uppercase">
               <span>Explorer</span>
-              <span class="font-mono text-[10px] bg-[var(--border-hairline)] px-1.5 py-0.5 rounded">5 Files</span>
+              <span class="font-mono text-[10px] bg-[#FAF8F5] dark:bg-zinc-800 px-1.5 py-0.5 border border-[#C5BFB5] dark:border-zinc-700 rounded text-[#4A4339] dark:text-zinc-200">5 Files</span>
             </div>
             
             <nav class="space-y-1" id="seo-explorer-nav">
               <!-- Tab 1 -->
-              <button data-tab="finance" class="seo-tab-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+              <button data-tab="finance" class="seo-tab-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs font-mono font-bold uppercase transition-all border-t border-white/10 border-b-2 border-black/85 bg-[#13161c] text-neutral-350 hover:text-white cursor-pointer active:translate-y-[2px] active:border-b-0 shadow-md">
                 <div class="flex items-center gap-2.5">
                   <span class="font-mono text-xs text-blue-500 group-hover:scale-110 transition-transform">{}</span>
-                  <span class="text-[var(--text-ink)]">finance</span>
+                  <span>finance</span>
                 </div>
-                <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full font-mono-numbers">125+ tools</span>
+                <span class="text-[9px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded font-mono-numbers">125+</span>
               </button>
               
               <!-- Tab 2 -->
-              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+              <button data-tab="health" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs font-mono font-bold uppercase transition-all border-t border-white/10 border-b-2 border-black/85 bg-[#13161c] text-neutral-350 hover:text-white cursor-pointer active:translate-y-[2px] active:border-b-0 shadow-md">
                 <div class="flex items-center gap-2.5">
                   <span class="font-mono text-xs text-rose-500 group-hover:scale-110 transition-transform">{}</span>
-                  <span class="text-[var(--text-ink)]">health</span>
+                  <span>health</span>
                 </div>
-                <span class="text-[10px] bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-full font-mono-numbers">40+ tools</span>
+                <span class="text-[9px] bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded font-mono-numbers">40+</span>
               </button>
               
               <!-- Tab 3 -->
-              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+              <button data-tab="math" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs font-mono font-bold uppercase transition-all border-t border-white/10 border-b-2 border-black/85 bg-[#13161c] text-neutral-350 hover:text-white cursor-pointer active:translate-y-[2px] active:border-b-0 shadow-md">
                 <div class="flex items-center gap-2.5">
                   <span class="font-mono text-xs text-indigo-500 group-hover:scale-110 transition-transform">{}</span>
-                  <span class="text-[var(--text-ink)]">math</span>
+                  <span>math</span>
                 </div>
-                <span class="text-[10px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-mono-numbers">35+ tools</span>
+                <span class="text-[9px] bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded font-mono-numbers">35+</span>
               </button>
               
               <!-- Tab 4 -->
-              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+              <button data-tab="general" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs font-mono font-bold uppercase transition-all border-t border-white/10 border-b-2 border-black/85 bg-[#13161c] text-neutral-350 hover:text-white cursor-pointer active:translate-y-[2px] active:border-b-0 shadow-md">
                 <div class="flex items-center gap-2.5">
                   <span class="font-mono text-xs text-emerald-500 group-hover:scale-110 transition-transform">{}</span>
-                  <span class="text-[var(--text-ink)]">general</span>
+                  <span>general</span>
                 </div>
-                <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-mono-numbers">15+ tools</span>
+                <span class="text-[9px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono-numbers">15+</span>
               </button>
               
               <!-- Tab 5 -->
-              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all group cursor-pointer">
+              <button data-tab="about" class="seo-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs font-mono font-bold uppercase transition-all border-t border-white/10 border-b-2 border-black/85 bg-[#13161c] text-neutral-350 hover:text-white cursor-pointer active:translate-y-[2px] active:border-b-0 shadow-md">
                 <div class="flex items-center gap-2.5">
                   <span class="font-mono text-xs text-amber-500 group-hover:scale-110 transition-transform">{}</span>
-                  <span class="text-[var(--text-ink)]">about</span>
+                  <span>about</span>
                 </div>
-                <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full font-mono-numbers">Info</span>
+                <span class="text-[9px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-mono-numbers">Info</span>
               </button>
             </nav>
           </div>
@@ -813,26 +849,26 @@ const getKeyLabel = (idx: number) => {
         </div>
         
         <!-- Code Editor Panel -->
-        <div class="md:col-span-8 flex flex-col bg-[var(--bg-card)] seo-editor-panel relative min-h-[450px]">
+        <div class="md:col-span-8 flex flex-col bg-[#0a1815]/90 backdrop-blur-md border-2 border-t-[#050c0a] border-l-[#050c0a] border-r-[#152e2a] border-b-[#152e2a] rounded-2xl seo-editor-panel relative min-h-[450px] shadow-[inset_0_0_15px_rgba(0,240,255,0.15)]">
           <!-- Window Header bar -->
-          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm select-none">
+          <div class="grid grid-cols-3 items-center px-5 py-3 border-b border-emerald-500/20 bg-[#0c1a16] font-mono text-emerald-400 select-none">
             <!-- Left spacer to center the tab -->
             <div></div>
             
             <!-- File Name Tab -->
-            <div class="justify-self-center flex items-center gap-1.5 text-xs font-medium text-[var(--text-ink)] bg-[var(--bg-card)] border border-[var(--border-hairline)] border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
-              <span class="text-blue-500 font-mono">{}</span>
+            <div class="justify-self-center flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-300 bg-[#0a1815] border border-emerald-500/20 border-b-transparent rounded-t-lg px-4 py-1.5 translate-y-[13px] shadow-sm">
+              <span class="text-cyan-400 font-mono">{}</span>
               <span id="active-file-name">finance</span>
             </div>
             
             <!-- Actions -->
-            <div class="justify-self-end text-[10px] font-mono text-[var(--text-muted)] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded px-2 py-1 uppercase tracking-wide">
-              Read-Only
+            <div class="justify-self-end text-[9px] font-mono text-emerald-500/80 bg-[#0c1a16] border border-emerald-500/20 rounded px-2 py-1 uppercase tracking-wide">
+              DIAGNOSTIC TRACE
             </div>
           </div>
           
           <!-- Content View Area -->
-          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px]">
+          <div class="flex-grow p-6 sm:p-8 overflow-y-auto max-h-[500px] text-[#34d399] font-mono">
             
             <!-- Tab 1: Finance Content -->
             <div id="seo-tab-finance" class="seo-tab-content prose-seo space-y-4 block">
@@ -932,6 +968,14 @@ const getKeyLabel = (idx: number) => {
     .prose-seo strong {
       font-weight: inherit;
       color: inherit;
+    }
+    .seo-editor-panel .prose-seo p {
+      color: #34d399 !important;
+      opacity: 0.9;
+    }
+    .seo-editor-panel .prose-seo strong {
+      color: #00f0ff !important;
+      font-weight: 700;
     }
   </style>
 

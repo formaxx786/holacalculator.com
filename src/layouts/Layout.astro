@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
+import CyberGrid3D from '../components/CyberGrid3D';
 import { getLangFromUrl } from '../i18n/utils';
 import { languages } from '../i18n/ui';
 import '../styles/global.css';
@@ -64,19 +65,6 @@ const xDefaultHref = `${siteUrl}${cleanPath}`;
 <!doctype html>
 <html lang={currentLang} class="dark">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N77T7FK4R"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-1N77T7FK4R');
-    </script>
-
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1747821589612929" crossorigin="anonymous"></script>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -86,10 +74,15 @@ const xDefaultHref = `${siteUrl}${cleanPath}`;
     <meta name="apple-mobile-web-app-title" content="Calculator" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Google Fonts: Space Grotesk (Sans) & Share Tech Mono (Monospace LCD) -->
+    <!-- Preconnect and DNS Prefetch Font Origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600;700&display=swap" />
+    </noscript>
 
     <!-- SEO & Metadata -->
     <title>{title}</title>
@@ -134,11 +127,6 @@ const xDefaultHref = `${siteUrl}${cleanPath}`;
     <meta name="author" content="Hola Calculator" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
     <!-- Inline Script for Theme Persistence (Prevents Flash Of Unstyled Content) -->
     <script is:inline>
       (function () {
@@ -153,14 +141,31 @@ const xDefaultHref = `${siteUrl}${cleanPath}`;
 
     <!-- Structured Data (per-page JSON-LD) -->
     {structuredData && <Fragment set:html={`<script type="application/ld+json">${structuredData}</script>`} />}
+
+    <!-- Deferred Third-Party Analytics & AdSense Scripts -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1N77T7FK4R"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1N77T7FK4R');
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1747821589612929" crossorigin="anonymous"></script>
   </head>
   <body class="bg-[var(--bg-canvas)] text-[var(--text-ink)] antialiased transition-colors duration-200">
-    <Navbar />
-    <main class="flex-1">
-      <slot />
-    </main>
-    <Footer />
-    <SearchOverlay />
+    <div class="relative z-10 min-h-screen flex flex-col">
+      <Navbar />
+      <main class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+      <SearchOverlay />
+    </div>
+
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -168,5 +173,8 @@ const xDefaultHref = `${siteUrl}${cleanPath}`;
         });
       }
     </script>
+
+    <!-- 3D Mathematical Projection Canvas Background -->
+    <CyberGrid3D client:only="react" />
   </body>
 </html>
